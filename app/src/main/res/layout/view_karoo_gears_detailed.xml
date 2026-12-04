@@ -46,7 +46,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textAlignment="center"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="3dp"
                     android:textColor="@color/white_100"
                     android:textSize="20sp"
                     android:includeFontPadding="false"
@@ -61,7 +61,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="20dp"
                     android:layout_gravity="center_vertical"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="3dp"
                     android:visibility="visible" />
 
             </androidx.appcompat.widget.LinearLayoutCompat>

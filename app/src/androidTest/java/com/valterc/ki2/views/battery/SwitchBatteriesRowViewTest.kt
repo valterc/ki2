@@ -104,6 +104,8 @@ class SwitchBatteriesRowViewTest {
         assertSwitchBatteriesNextTo(view, R.id.batteryview_karoo_gears_detailed, R.id.switchbatteriesrowview_karoo_gears_detailed, null)
         assertEquals("50%", percentage.text.toString())
         assertTrue(screenRect(percentage).right <= screenRect(row).left)
+        val gearing = view.findViewById<TextView>(R.id.textview_karoo_gears_detailed)
+        assertEquals("Detailed gearing must not be truncated (${gearing.text})", 0, gearing.layout.getEllipsisCount(0))
     }
 
     @Test
