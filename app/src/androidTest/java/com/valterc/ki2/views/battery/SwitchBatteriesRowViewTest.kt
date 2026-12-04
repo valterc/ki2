@@ -106,6 +106,8 @@ class SwitchBatteriesRowViewTest {
         assertTrue(screenRect(percentage).right <= screenRect(row).left)
         val gearing = view.findViewById<TextView>(R.id.textview_karoo_gears_detailed)
         assertEquals("Detailed gearing must not be truncated (${gearing.text})", 0, gearing.layout.getEllipsisCount(0))
+        assertBaselinesOnBatteryBottom(view, "gears_detailed", R.id.batteryview_karoo_gears_detailed,
+            R.id.textview_karoo_gears_detailed_battery, R.id.textview_karoo_gears_detailed)
     }
 
     @Test
@@ -119,6 +121,10 @@ class SwitchBatteriesRowViewTest {
         assertEquals("Hidden switch batteries must take no space",
             (5 * context.resources.displayMetrics.density).toInt().toFloat(), (text.left - battery.right).toFloat(), 1f)
         assertEquals(View.VISIBLE, noSwitches.findViewById<View>(R.id.batteryview_karoo_gears).visibility)
+        for (id in listOf(R.id.textview_karoo_gears, R.id.textview_karoo_gears_title)) {
+            assertEquals("Without switch batteries the header must be vertically centered",
+                battery.exactCenterY(), screenRect(noSwitches.findViewById(id)).exactCenterY(), 1f)
+        }
 
         val otherDevice = render("gears_other_device", switchesDeviceId = DeviceId(2, 2, 2)) { GearsExtensionView(it) }
         assertEquals(View.GONE, otherDevice.findViewById<View>(R.id.switchbatteriesrowview_karoo_gears).visibility)
@@ -165,7 +171,7 @@ class SwitchBatteriesRowViewTest {
                     assertEquals("$name switch batteries must stay bottom aligned",
                         batteryBottom, screenRect(half.findViewById<ViewGroup>(rowId).getChildAt(0)).bottom)
                     assertEquals("$name switch batteries must keep the full width spacing",
-                        5 * density, (screenRect(half.findViewById(rowId)).left - batteryRect.right).toFloat(), 1f)
+                        3 * density, (screenRect(half.findViewById(rowId)).left - batteryRect.right).toFloat(), 1f)
                 } else {
                     assertEquals("$name gearing must be vertically centered on the battery",
                         batteryRect.exactCenterY(), screenRect(gearsText).exactCenterY(), 1f)
@@ -175,6 +181,8 @@ class SwitchBatteriesRowViewTest {
 
             val full = render("${baseName}_full", provider = provider)
             assertEquals(baseName, fullSize, full.findViewById<TextView>(gearsTextId).textSize, 1f)
+            val fullBatteryId = if (gearsTextId == R.id.textview_karoo_gears) R.id.batteryview_karoo_gears else R.id.batteryview_karoo_drivetrain
+            assertBaselinesOnBatteryBottom(full, "${baseName}_full", fullBatteryId, gearsTextId, titleId)
         }
     }
 
@@ -199,6 +207,16 @@ class SwitchBatteriesRowViewTest {
         } finally {
             extensionContext.serviceClient.dispose()
             extensionContext.karooSystem.disconnect()
+        }
+    }
+
+    private fun assertBaselinesOnBatteryBottom(view: View, name: String, batteryId: Int, vararg textIds: Int) {
+        val batteryBottom = screenRect(view.findViewById(batteryId)).bottom.toFloat()
+        for (id in textIds) {
+            val text = view.findViewById<TextView>(id)
+            if (text.visibility != View.VISIBLE) continue
+            assertEquals("$name '${text.text}' baseline must be on the battery bottom",
+                batteryBottom, (screenRect(text).top + text.baseline).toFloat(), 1f)
         }
     }
 

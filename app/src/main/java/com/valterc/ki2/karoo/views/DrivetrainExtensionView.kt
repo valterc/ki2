@@ -1,10 +1,15 @@
 package com.valterc.ki2.karoo.views
 
 import android.annotation.SuppressLint
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.widget.LinearLayoutCompat
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.updateLayoutParams
 import com.valterc.ki2.R
 import com.valterc.ki2.data.connection.ConnectionInfo
 import com.valterc.ki2.data.connection.ConnectionStatus
@@ -22,6 +27,7 @@ import com.valterc.ki2.views.battery.SwitchBatteriesRowView
 import io.hammerhead.karooext.models.ViewConfig
 import java.util.function.BiConsumer
 import java.util.function.Consumer
+import kotlin.math.roundToInt
 
 class DrivetrainExtensionView(context: Ki2ExtensionContext, private val showGearSize: Boolean = false) : Ki2ExtensionView(context) {
     private val devicePreferencesConsumer =
@@ -75,7 +81,10 @@ class DrivetrainExtensionView(context: Ki2ExtensionContext, private val showGear
     private var batteryView: BatteryView? = null
     private var switchBatteriesRowView: SwitchBatteriesRowView? = null
     private var textViewGears: TextView? = null
-    private var halfWidthHeader: HalfWidthHeader? = null
+    private var headerLayouts: List<LinearLayoutCompat> = emptyList()
+    private var halfWidth = false
+    private var gearsTextSize = 0f
+    private var gearsTextMarginStart = 0
 
     init {
         serviceClient.registerDevicePreferencesWeakListener(devicePreferencesConsumer)
@@ -127,13 +136,23 @@ class DrivetrainExtensionView(context: Ki2ExtensionContext, private val showGear
         batteryView = inflatedView.findViewById(R.id.batteryview_karoo_drivetrain)
         switchBatteriesRowView = inflatedView.findViewById(R.id.switchbatteriesrowview_karoo_drivetrain)
         textViewGears = inflatedView.findViewById(R.id.textview_karoo_drivetrain)
+        headerLayouts = listOf(
+            inflatedView.findViewById(R.id.linearlayout_karoo_drivetrain_header),
+            inflatedView.findViewById(R.id.linearlayout_karoo_drivetrain_header_batteries)
+        )
 
-        if (viewConfig.isHalfWidth) {
-            halfWidthHeader = HalfWidthHeader(
-                inflatedView.findViewById(R.id.batteryview_karoo_drivetrain),
-                inflatedView.findViewById(R.id.textview_karoo_drivetrain),
-                inflatedView.findViewById(R.id.textview_karoo_drivetrain_title)
-            )
+        halfWidth = viewConfig.isHalfWidth
+        textViewGears?.let { textViewGears ->
+            gearsTextSize = textViewGears.textSize
+            gearsTextMarginStart = (textViewGears.layoutParams as ViewGroup.MarginLayoutParams).marginStart
+            if (halfWidth) {
+                inflatedView.findViewById<View>(R.id.textview_karoo_drivetrain_title).visibility = View.GONE
+                headerLayouts.last().updateLayoutParams { width = ViewGroup.LayoutParams.MATCH_PARENT }
+                textViewGears.updateLayoutParams<LinearLayoutCompat.LayoutParams> {
+                    width = 0
+                    weight = 1f
+                }
+            }
         }
 
         if (karooTheme == KarooTheme.WHITE) {
@@ -224,8 +243,61 @@ class DrivetrainExtensionView(context: Ki2ExtensionContext, private val showGear
         val switches = switchesInfo?.takeIf { switchesDeviceId == connectionDeviceId }?.switches.orEmpty()
         switchBatteriesRowView.setSwitches(switches)
         switchBatteriesRowView.visibility = if (switches.isEmpty()) View.GONE else View.VISIBLE
-        halfWidthHeader?.setCompact(switches.isNotEmpty())
+        updateHeaderLayout(switches.isNotEmpty())
 
         viewUpdated()
+    }
+
+    /**
+     * When switch batteries are displayed, the header is bottom aligned with the text baseline on the bottom of the
+     * battery graphics and, in half width views, the gearing text is smaller and aligned to the end of the view to fit
+     * next to them. Otherwise the header is vertically centered.
+     */
+    private fun updateHeaderLayout(hasSwitchBatteries: Boolean) {
+        val textViewGears = textViewGears ?: return
+        val batteryView = batteryView ?: return
+        val switchBatteriesRowView = switchBatteriesRowView ?: return
+
+        headerLayouts.forEach {
+            it.gravity = if (hasSwitchBatteries) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
+        }
+
+        if (halfWidth) {
+            if (hasSwitchBatteries) {
+                textViewGears.setTextSize(TypedValue.COMPLEX_UNIT_SP, HALF_WIDTH_COMPACT_TEXT_SIZE_SP)
+                textViewGears.textAlignment = View.TEXT_ALIGNMENT_VIEW_END
+            } else {
+                textViewGears.setTextSize(TypedValue.COMPLEX_UNIT_PX, gearsTextSize)
+                textViewGears.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            }
+            textViewGears.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                marginStart = if (hasSwitchBatteries) {
+                    (HALF_WIDTH_COMPACT_MARGIN_DP * context.resources.displayMetrics.density).roundToInt()
+                } else {
+                    gearsTextMarginStart
+                }
+            }
+        }
+
+        // Raise the battery graphics so the bottom of their outline is on the text baseline, gearing texts have no
+        // descenders. The vertical battery outline is inset from the view bottom by half the border stroke, scaled by
+        // the battery height / width ratio, minus half the stroke drawn outside of the outline.
+        val graphicsBottomMargin = if (hasSwitchBatteries) {
+            textViewGears.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            val belowBaseline = textViewGears.measuredHeight - textViewGears.baseline
+            val batteryParams = batteryView.layoutParams
+            val outlineInset = batteryView.borderStrokeWidth / 2 * (batteryParams.height.toFloat() / batteryParams.width - 1)
+            belowBaseline - outlineInset.roundToInt()
+        } else {
+            0
+        }
+        listOf(batteryView, switchBatteriesRowView).forEach {
+            it.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = graphicsBottomMargin }
+        }
+    }
+
+    private companion object {
+        const val HALF_WIDTH_COMPACT_TEXT_SIZE_SP = 18f
+        const val HALF_WIDTH_COMPACT_MARGIN_DP = 3
     }
 }

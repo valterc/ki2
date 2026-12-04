@@ -1,10 +1,14 @@
 package com.valterc.ki2.karoo.views
 
 import android.annotation.SuppressLint
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.widget.LinearLayoutCompat
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.updateLayoutParams
 import com.valterc.ki2.R
 import com.valterc.ki2.data.connection.ConnectionInfo
 import com.valterc.ki2.data.connection.ConnectionStatus
@@ -22,6 +26,7 @@ import com.valterc.ki2.views.battery.SwitchBatteriesRowView
 import io.hammerhead.karooext.models.ViewConfig
 import java.util.function.BiConsumer
 import java.util.function.Consumer
+import kotlin.math.roundToInt
 
 class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionView(context) {
     private val devicePreferencesConsumer =
@@ -76,6 +81,7 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
     private var switchBatteriesRowView: SwitchBatteriesRowView? = null
     private var textViewGears: TextView? = null
     private var textViewBattery: TextView? = null
+    private var headerLayouts: List<LinearLayoutCompat> = emptyList()
 
     init {
         serviceClient.registerDevicePreferencesWeakListener(devicePreferencesConsumer)
@@ -127,6 +133,11 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
         textViewGears = inflatedView.findViewById(R.id.textview_karoo_gears_detailed)
         textViewBattery = inflatedView.findViewById(R.id.textview_karoo_gears_detailed_battery)
         gearsView = inflatedView.findViewById(R.id.gearsview_karoo_gears_detailed)
+
+        headerLayouts = listOf(
+            inflatedView.findViewById(R.id.linearlayout_karoo_gears_detailed_header),
+            inflatedView.findViewById(R.id.linearlayout_karoo_gears_detailed_header_batteries)
+        )
 
         if (karooTheme == KarooTheme.WHITE) {
             textViewWaitingForData?.setTextColor(context.getColor(R.color.hh_black))
@@ -217,7 +228,39 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
         val switches = switchesInfo?.takeIf { switchesDeviceId == connectionDeviceId }?.switches.orEmpty()
         switchBatteriesRowView.setSwitches(switches)
         switchBatteriesRowView.visibility = if (switches.isEmpty()) View.GONE else View.VISIBLE
+        updateHeaderLayout(switches.isNotEmpty())
 
         viewUpdated()
+    }
+
+    /**
+     * When switch batteries are displayed, the header is bottom aligned with the text baseline on the bottom of the
+     * battery graphics. Otherwise the header is vertically centered.
+     */
+    private fun updateHeaderLayout(hasSwitchBatteries: Boolean) {
+        val textViewGears = textViewGears ?: return
+        val batteryView = batteryView ?: return
+        val switchBatteriesRowView = switchBatteriesRowView ?: return
+
+        headerLayouts.forEach {
+            it.gravity = if (hasSwitchBatteries) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
+        }
+
+        // Raise the battery graphics so the bottom of their outline is on the baseline of the texts, so that glyphs
+        // below the baseline (brackets) are not clipped. The vertical battery outline is inset from the view bottom by
+        // half the border stroke, scaled by the battery height / width ratio, minus half the stroke drawn outside of
+        // the outline.
+        val graphicsBottomMargin = if (hasSwitchBatteries) {
+            textViewGears.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            val belowBaseline = textViewGears.measuredHeight - textViewGears.baseline
+            val batteryParams = batteryView.layoutParams
+            val outlineInset = batteryView.borderStrokeWidth / 2 * (batteryParams.height.toFloat() / batteryParams.width - 1)
+            belowBaseline - outlineInset.roundToInt()
+        } else {
+            0
+        }
+        listOf(batteryView, switchBatteriesRowView).forEach {
+            it.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = graphicsBottomMargin }
+        }
     }
 }
