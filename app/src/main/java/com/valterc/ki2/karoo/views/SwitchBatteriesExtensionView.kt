@@ -14,6 +14,7 @@ import com.valterc.ki2.data.switches.WirelessSwitchesInfo
 import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.views.battery.BatteryView
 import com.valterc.ki2.views.battery.SwitchBatteriesView
+import com.valterc.ki2.views.battery.setSwitchBatteryLevel
 import io.hammerhead.karooext.models.ViewConfig
 import java.util.function.BiConsumer
 import kotlin.math.ceil
@@ -147,19 +148,7 @@ class SwitchBatteriesExtensionView(
             messageView.setText(R.string.text_no_switches)
         } else if (showLowestBatteryOnly) {
             val level = info.lowestBatteryLevel
-            batteryView.value = when (level) {
-                WirelessSwitchBatteryLevel.HIGH -> 1f
-                WirelessSwitchBatteryLevel.MID -> 0.5f
-                WirelessSwitchBatteryLevel.LOW -> 0.15f
-                WirelessSwitchBatteryLevel.UNKNOWN -> 0f
-            }
-            val color = context.getColor(when (level) {
-                WirelessSwitchBatteryLevel.HIGH, WirelessSwitchBatteryLevel.MID -> R.color.hh_success_green_600
-                WirelessSwitchBatteryLevel.LOW -> R.color.hh_red
-                WirelessSwitchBatteryLevel.UNKNOWN -> R.color.hh_grey
-            })
-            batteryView.setForegroundColor(color)
-            batteryView.setBorderColor(color)
+            batteryView.setSwitchBatteryLevel(level)
             batteryView.contentDescription = context.getString(when (level) {
                 WirelessSwitchBatteryLevel.LOW -> R.string.text_battery_low
                 WirelessSwitchBatteryLevel.MID -> R.string.text_battery_mid

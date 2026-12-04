@@ -1,10 +1,15 @@
 package com.valterc.ki2.karoo.views
 
 import android.annotation.SuppressLint
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.widget.LinearLayoutCompat
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.updateLayoutParams
 import com.valterc.ki2.R
 import com.valterc.ki2.data.connection.ConnectionInfo
 import com.valterc.ki2.data.connection.ConnectionStatus
@@ -13,13 +18,16 @@ import com.valterc.ki2.data.device.DeviceId
 import com.valterc.ki2.data.preferences.PreferencesView
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView
 import com.valterc.ki2.data.shifting.ShiftingInfo
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo
 import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.karoo.shifting.ShiftingGearingHelper
 import com.valterc.ki2.views.GearsView
 import com.valterc.ki2.views.battery.BatteryView
+import com.valterc.ki2.views.battery.SwitchBatteriesRowView
 import io.hammerhead.karooext.models.ViewConfig
 import java.util.function.BiConsumer
 import java.util.function.Consumer
+import kotlin.math.roundToInt
 
 class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize: Boolean = false) : Ki2ExtensionView(context) {
     private val devicePreferencesConsumer =
@@ -29,7 +37,8 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
         }
 
     private val connectionInfoConsumer =
-        BiConsumer { _: DeviceId?, connectionInfo: ConnectionInfo ->
+        BiConsumer { deviceId: DeviceId?, connectionInfo: ConnectionInfo ->
+            connectionDeviceId = deviceId
             connectionStatus = connectionInfo.connectionStatus
             updateView()
         }
@@ -52,15 +61,30 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
             updateView()
         }
 
+    private val wirelessSwitchesConsumer =
+        BiConsumer { deviceId: DeviceId?, switchesInfo: WirelessSwitchesInfo? ->
+            this.switchesDeviceId = deviceId
+            this.switchesInfo = switchesInfo
+            updateView()
+        }
+
     private val shiftingGearingHelper = ShiftingGearingHelper(context.context)
+    private var connectionDeviceId: DeviceId? = null
     private var connectionStatus: ConnectionStatus? = null
     private var batteryInfo: BatteryInfo? = null
     private var preferencesView: PreferencesView? = null
+    private var switchesDeviceId: DeviceId? = null
+    private var switchesInfo: WirelessSwitchesInfo? = null
 
     private var textViewWaitingForData: TextView? = null
     private var gearsView: GearsView? = null
     private var batteryView: BatteryView? = null
+    private var switchBatteriesRowView: SwitchBatteriesRowView? = null
     private var textViewGears: TextView? = null
+    private var headerLayouts: List<LinearLayoutCompat> = emptyList()
+    private var halfWidth = false
+    private var gearsTextSize = 0f
+    private var gearsTextMarginStart = 0
 
     init {
         serviceClient.registerDevicePreferencesWeakListener(devicePreferencesConsumer)
@@ -68,6 +92,7 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
         serviceClient.registerShiftingInfoWeakListener(shiftingInfoConsumer)
         serviceClient.registerBatteryInfoWeakListener(batteryInfoConsumer)
         serviceClient.registerPreferencesWeakListener(preferencesConsumer)
+        serviceClient.registerWirelessSwitchesWeakListener(wirelessSwitchesConsumer)
     }
 
     override fun dispose() {
@@ -77,6 +102,7 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
         serviceClient.unregisterShiftingInfoWeakListener(shiftingInfoConsumer)
         serviceClient.unregisterBatteryInfoWeakListener(batteryInfoConsumer)
         serviceClient.unregisterPreferencesWeakListener(preferencesConsumer)
+        serviceClient.unregisterWirelessSwitchesWeakListener(wirelessSwitchesConsumer)
     }
 
     @SuppressLint("InflateParams")
@@ -106,8 +132,27 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
         textViewWaitingForData =
             inflatedView.findViewById(R.id.textview_karoo_gears_waiting_for_data)
         batteryView = inflatedView.findViewById(R.id.batteryview_karoo_gears)
+        switchBatteriesRowView = inflatedView.findViewById(R.id.switchbatteriesrowview_karoo_gears)
         textViewGears = inflatedView.findViewById(R.id.textview_karoo_gears)
         gearsView = inflatedView.findViewById(R.id.gearsview_karoo_gears)
+        headerLayouts = listOf(
+            inflatedView.findViewById(R.id.linearlayout_karoo_gears_header),
+            inflatedView.findViewById(R.id.linearlayout_karoo_gears_header_batteries)
+        )
+
+        halfWidth = viewConfig.isHalfWidth
+        textViewGears?.let { textViewGears ->
+            gearsTextSize = textViewGears.textSize
+            gearsTextMarginStart = (textViewGears.layoutParams as ViewGroup.MarginLayoutParams).marginStart
+            if (halfWidth) {
+                inflatedView.findViewById<View>(R.id.textview_karoo_gears_title).visibility = View.GONE
+                headerLayouts.last().updateLayoutParams { width = ViewGroup.LayoutParams.MATCH_PARENT }
+                textViewGears.updateLayoutParams<LinearLayoutCompat.LayoutParams> {
+                    width = 0
+                    weight = 1f
+                }
+            }
+        }
 
         if (karooTheme == KarooTheme.WHITE) {
             textViewWaitingForData?.setTextColor(context.getColor(R.color.hh_black))
@@ -128,12 +173,14 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
     private fun updateView() {
         val gearsView = gearsView ?: return
         val batteryView = batteryView ?: return
+        val switchBatteriesRowView = switchBatteriesRowView ?: return
         val textViewGears = textViewGears ?: return
         val textViewWaitingForData = textViewWaitingForData ?: return
 
         if (connectionStatus != ConnectionStatus.ESTABLISHED || shiftingGearingHelper.hasInvalidGearingInfo() || preferencesView == null) {
             gearsView.visibility = View.INVISIBLE
             batteryView.visibility = View.INVISIBLE
+            switchBatteriesRowView.visibility = View.GONE
             textViewGears.visibility = View.INVISIBLE
             textViewWaitingForData.visibility = View.VISIBLE
 
@@ -192,6 +239,65 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
             batteryView.setBorderColor(context.getColor(R.color.battery_border_dark))
         }
 
+        val switches = switchesInfo?.takeIf { switchesDeviceId == connectionDeviceId }?.switches.orEmpty()
+        switchBatteriesRowView.setSwitches(switches)
+        switchBatteriesRowView.visibility = if (switches.isEmpty()) View.GONE else View.VISIBLE
+        updateHeaderLayout(switches.isNotEmpty())
+
         viewUpdated()
+    }
+
+    /**
+     * When switch batteries are displayed, the header is bottom aligned with the text baseline on the bottom of the
+     * battery graphics and, in half width views, the gearing text is smaller and aligned to the end of the view to fit
+     * next to them. Otherwise the header is vertically centered.
+     */
+    private fun updateHeaderLayout(hasSwitchBatteries: Boolean) {
+        val textViewGears = textViewGears ?: return
+        val batteryView = batteryView ?: return
+        val switchBatteriesRowView = switchBatteriesRowView ?: return
+
+        headerLayouts.forEach {
+            it.gravity = if (hasSwitchBatteries) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
+        }
+
+        if (halfWidth) {
+            if (hasSwitchBatteries) {
+                textViewGears.setTextSize(TypedValue.COMPLEX_UNIT_SP, HALF_WIDTH_COMPACT_TEXT_SIZE_SP)
+                textViewGears.textAlignment = View.TEXT_ALIGNMENT_VIEW_END
+            } else {
+                textViewGears.setTextSize(TypedValue.COMPLEX_UNIT_PX, gearsTextSize)
+                textViewGears.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            }
+            textViewGears.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                marginStart = if (hasSwitchBatteries) {
+                    (HALF_WIDTH_COMPACT_MARGIN_DP * context.resources.displayMetrics.density).roundToInt()
+                } else {
+                    gearsTextMarginStart
+                }
+            }
+        }
+
+        // Raise the battery graphics so the bottom of their outline is on the text baseline, gearing texts have no
+        // descenders. The vertical battery outline is inset from the view bottom by half the border stroke, scaled by
+        // the battery height / width ratio, minus half the stroke drawn outside of the outline.
+        val graphicsBottomMargin = if (hasSwitchBatteries) {
+            textViewGears.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            val belowBaseline = textViewGears.measuredHeight - textViewGears.baseline
+            val batteryParams = batteryView.layoutParams
+            val outlineInset = batteryView.borderStrokeWidth / 2 * (batteryParams.height.toFloat() / batteryParams.width - 1)
+            // Keep the text baseline one pixel above the battery bottom, it looks better aligned.
+            belowBaseline - outlineInset.roundToInt() - 1
+        } else {
+            0
+        }
+        listOf(batteryView, switchBatteriesRowView).forEach {
+            it.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = graphicsBottomMargin }
+        }
+    }
+
+    private companion object {
+        const val HALF_WIDTH_COMPACT_TEXT_SIZE_SP = 18f
+        const val HALF_WIDTH_COMPACT_MARGIN_DP = 3
     }
 }

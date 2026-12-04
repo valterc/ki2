@@ -35,6 +35,32 @@ public abstract class BaseRenderer implements IBatteryViewRenderer {
 
     protected abstract void generatePaths(BatteryView batteryView, int internalWidth, int internalHeight);
 
+    /**
+     * Get the length of the battery tip for a battery with the given length.
+     *
+     * @param length Length of the battery, along the axis of the tip.
+     * @return Length of the tip.
+     */
+    protected float getTipLength(int length) {
+        return Math.max(length * .1f, 2);
+    }
+
+    /**
+     * Get the horizontal tip length for paths that will be rotated 90 degrees and scaled by height / width to fill a
+     * vertical battery. The tip length is computed on the final (vertical) battery length and the scale is undone, so
+     * that the tip stays proportional to the vertical battery.
+     *
+     * @param internalWidth  Width of the vertical battery.
+     * @param internalHeight Height of the vertical battery.
+     * @return Length of the tip to use when generating the horizontal paths.
+     */
+    protected float getRotatedTipLength(int internalWidth, int internalHeight) {
+        if (internalWidth <= 0 || internalHeight <= 0) {
+            return getTipLength(internalWidth);
+        }
+        return getTipLength(internalHeight) * internalWidth / internalHeight;
+    }
+
     @Override
     public void updateSettings(BatteryView batteryView) {
         paintBorder.setStrokeWidth(batteryView.getBorderStrokeWidth());

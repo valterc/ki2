@@ -19,7 +19,8 @@ public class VerticalTopRenderer extends BaseRenderer {
     }
 
     protected void generatePaths(BatteryView batteryView, int internalWidth, int internalHeight) {
-        leftRenderer.generatePaths(batteryView, internalWidth, internalHeight);
+        float tipLength = getRotatedTipLength(internalWidth, internalHeight);
+        leftRenderer.generatePaths(batteryView, internalWidth, internalHeight, tipLength);
 
         pathBackground.set(leftRenderer.pathBackground);
         pathValue.set(leftRenderer.pathValue);
