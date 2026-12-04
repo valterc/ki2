@@ -166,8 +166,8 @@ class SwitchBatteriesRowViewTest {
                 val batteryRect = screenRect(half.findViewById(batteryId))
                 val batteryBottom = batteryRect.bottom
                 if (withSwitches) {
-                    assertEquals("$name gearing baseline must be on the battery bottom",
-                        batteryBottom.toFloat(), (screenRect(gearsText).top + gearsText.baseline).toFloat(), 1f)
+                    assertEquals("$name gearing baseline must be one pixel above the battery outline bottom",
+                        batteryBottom.toFloat() - BASELINE_ABOVE_BATTERY_VIEW_BOTTOM_PX, (screenRect(gearsText).top + gearsText.baseline).toFloat(), 0.5f)
                     assertEquals("$name switch batteries must stay bottom aligned",
                         batteryBottom, screenRect(half.findViewById<ViewGroup>(rowId).getChildAt(0)).bottom)
                     assertEquals("$name switch batteries must keep the full width spacing",
@@ -215,8 +215,8 @@ class SwitchBatteriesRowViewTest {
         for (id in textIds) {
             val text = view.findViewById<TextView>(id)
             if (text.visibility != View.VISIBLE) continue
-            assertEquals("$name '${text.text}' baseline must be on the battery bottom",
-                batteryBottom, (screenRect(text).top + text.baseline).toFloat(), 1f)
+            assertEquals("$name '${text.text}' baseline must be one pixel above the battery outline bottom",
+                batteryBottom - BASELINE_ABOVE_BATTERY_VIEW_BOTTOM_PX, (screenRect(text).top + text.baseline).toFloat(), 0.5f)
         }
     }
 
@@ -322,4 +322,9 @@ class SwitchBatteriesRowViewTest {
 
     private fun switch(slot: Int, type: SwitchType, side: SwitchSide, level: WirelessSwitchBatteryLevel) =
         WirelessSwitchInfo(slot, type, side, level)
+
+    private companion object {
+        // Battery outline inset from the view bottom (1px on the device) plus the 1px the text is placed above it.
+        const val BASELINE_ABOVE_BATTERY_VIEW_BOTTOM_PX = 2f
+    }
 }

@@ -255,7 +255,8 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
             val belowBaseline = textViewGears.measuredHeight - textViewGears.baseline
             val batteryParams = batteryView.layoutParams
             val outlineInset = batteryView.borderStrokeWidth / 2 * (batteryParams.height.toFloat() / batteryParams.width - 1)
-            belowBaseline - outlineInset.roundToInt()
+            // Keep the text baseline one pixel above the battery bottom, it looks better aligned.
+            belowBaseline - outlineInset.roundToInt() - 1
         } else {
             0
         }
