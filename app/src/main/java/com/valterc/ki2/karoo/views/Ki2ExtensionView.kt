@@ -8,6 +8,12 @@ import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.karoo.service.ServiceClient
 import io.hammerhead.karooext.models.ViewConfig
 
+// Karoo uses 60 grid columns for full width, independently of screen resolution.
+private const val FULL_WIDTH_GRID_COLUMNS = 60
+
+val ViewConfig.isHalfWidth: Boolean
+    get() = gridSize.first < FULL_WIDTH_GRID_COLUMNS
+
 abstract class Ki2ExtensionView(protected val extensionContext: Ki2ExtensionContext) {
     private var viewUpdateListener: Runnable? = null
 

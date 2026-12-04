@@ -23,14 +23,20 @@ import androidx.core.graphics.createBitmap
 open class RenderedVisualDataType(
     dataTypeId: String,
     private val extensionContext: Ki2ExtensionContext,
-    private val extensionViewProvider: (Ki2ExtensionContext) -> Ki2ExtensionView
+    private val extensionViewProvider: (Ki2ExtensionContext, ViewConfig) -> Ki2ExtensionView
 ) : DataTypeImpl(extensionContext.extension, dataTypeId) {
+
+    constructor(
+        dataTypeId: String,
+        extensionContext: Ki2ExtensionContext,
+        extensionViewProvider: (Ki2ExtensionContext) -> Ki2ExtensionView
+    ) : this(dataTypeId, extensionContext, { context, _ -> extensionViewProvider(context) })
 
     private val glance = GlanceRemoteViews()
 
     override fun startView(context: Context, config: ViewConfig, emitter: ViewEmitter) {
         val emitter = ThrottledViewEmitter(emitter)
-        val extensionView = extensionViewProvider(extensionContext)
+        val extensionView = extensionViewProvider(extensionContext, config)
         val view = extensionView.createView(config)
         val remoteViews = RemoteViews(context.packageName, R.layout.remote_view_image)
 
