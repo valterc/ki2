@@ -1,0 +1,186 @@
+<resources>
+    <string-array name="preference_titles_switch_single_press_action">
+        <item>Ninguna</item>
+        <item>Botón superior izquierdo</item>
+        <item>Botón superior derecho</item>
+        <item>Botón inferior izquierdo</item>
+        <item>Botón inferior derecho</item>
+        <item>Marcar vuelta</item>
+        <item>Alejar mapa/gráfico</item>
+        <item>Acercar mapa/gráfico</item>
+        <item>Cambiar a la página del mapa</item>
+        <item>Alternar superposición</item>
+        <item>Ocultar superposición</item>
+        <item>Mostrar superposición</item>
+        <item>Encender pantalla</item>
+        <item>Apagar pantalla</item>
+        <item>Alternar alertas de audio de cambio</item>
+        <item>Desactivar alertas de audio de cambio</item>
+        <item>Activar alertas de audio de cambio</item>
+        <item>Pitido simple</item>
+        <item>Pitido doble</item>
+        <item>Timbre (antiguo)</item>
+        <item>Timbre (nuevo)</item>
+        <item>Centro de control</item>
+        <item>Cajón</item>
+    </string-array>
+
+    <string-array name="preference_titles_switch_double_press_action">
+        <item>Ninguna</item>
+        <item>Botón superior izquierdo</item>
+        <item>Botón superior derecho</item>
+        <item>Botón inferior izquierdo</item>
+        <item>Botón inferior derecho</item>
+        <item>Marcar vuelta</item>
+        <item>Alejar mapa/gráfico</item>
+        <item>Acercar mapa/gráfico</item>
+        <item>Cambiar a la página del mapa</item>
+        <item>Duplicar pulsación simple</item>
+        <item>Alternar superposición</item>
+        <item>Ocultar superposición</item>
+        <item>Mostrar superposición</item>
+        <item>Encender pantalla</item>
+        <item>Apagar pantalla</item>
+        <item>Alternar alertas de audio de cambio</item>
+        <item>Desactivar alertas de audio de cambio</item>
+        <item>Activar alertas de audio de cambio</item>
+        <item>Pitido simple</item>
+        <item>Pitido doble</item>
+        <item>Timbre (antiguo)</item>
+        <item>Timbre (nuevo)</item>
+        <item>Centro de control</item>
+        <item>Cajón</item>
+    </string-array>
+
+    <string-array name="preference_titles_switch_hold_action">
+        <item>Ninguna</item>
+        <item>Alejar mapa/gráfico</item>
+        <item>Acercar mapa/gráfico</item>
+        <item>Alejar mapa/gráfico (un paso)</item>
+        <item>Acercar mapa/gráfico (un paso)</item>
+        <item>Alejar mapa/gráfico lentamente</item>
+        <item>Acercar mapa/gráfico lentamente</item>
+        <item>Repetir pulsación simple</item>
+        <item>Inferior izquierdo</item>
+        <item>Inferior derecho</item>
+        <item>Marcar vuelta</item>
+        <item>Cambiar a la página del mapa</item>
+        <item>Alternar superposición</item>
+        <item>Ocultar superposición</item>
+        <item>Mostrar superposición</item>
+        <item>Ver superposición</item>
+        <item>Encender pantalla</item>
+        <item>Alternar alertas de audio de cambio</item>
+        <item>Desactivar alertas de audio de cambio</item>
+        <item>Activar alertas de audio de cambio</item>
+        <item>Pitido simple</item>
+        <item>Pitido doble</item>
+        <item>Timbre (antiguo)</item>
+        <item>Timbre (nuevo)</item>
+        <item>Centro de control</item>
+        <item>Cajón</item>
+        <item>Pitido simple continuo</item>
+        <item>Timbre continuo (antiguo)</item>
+        <item>Timbre continuo (nuevo)</item>
+    </string-array>
+
+    <string-array name="preference_titles_battery_level_low">
+        <item>50%</item>
+        <item>40%</item>
+        <item>30%</item>
+        <item>20%</item>
+        <item>Desactivado</item>
+    </string-array>
+
+    <string-array name="preference_titles_battery_level_critical">
+        <item>20%</item>
+        <item>15%</item>
+        <item>10%</item>
+        <item>Desactivado</item>
+    </string-array>
+
+    <string-array name="preference_titles_audio_alert_delay">
+        <item>Sin retardo</item>
+        <item>1 segundo</item>
+        <item>2 segundos</item>
+        <item>5 segundos</item>
+        <item>10 segundos</item>
+        <item>15 segundos</item>
+    </string-array>
+
+    <string-array name="preference_titles_audio_alert_intensity">
+        <item>Silenciosa</item>
+        <item>Baja</item>
+        <item>Reducida</item>
+        <item>Normal</item>
+    </string-array>
+
+    <string-array name="preference_titles_audio_alert_type">
+        <item>Desactivada</item>
+        <item>Pitido simple</item>
+        <item>Pitido doble</item>
+        <item>Karoo - Genérico</item>
+        <item>Karoo - Timbre (antiguo)</item>
+        <item>Karoo - Timbre (nuevo)</item>
+    </string-array>
+
+    <string-array name="preference_titles_overlay_triggers">
+        <item>Conexión</item>
+        <item>Batería</item>
+        <item>Cambios</item>
+        <item>Próximo cambio Synchro</item>
+    </string-array>
+
+    <string-array name="preference_titles_secondary_overlay_triggers">
+        <item>Cuando la superposición principal está oculta</item>
+        <item>Conexión</item>
+        <item>Batería</item>
+        <item>Cambios</item>
+        <item>Próximo cambio Synchro</item>
+    </string-array>
+
+    <string-array name="preference_titles_overlay_duration">
+        <item>Sin límite - toca para descartar</item>
+        <item>1 segundo</item>
+        <item>2 segundos</item>
+        <item>3 segundos</item>
+        <item>4 segundos</item>
+        <item>5 segundos</item>
+        <item>10 segundos</item>
+    </string-array>
+
+    <string-array name="preference_titles_overlay_theme">
+        <item>Oscuro - Predeterminado (índice de marcha)</item>
+        <item>Claro - Predeterminado (índice de marcha)</item>
+        <item>Oscuro - Predeterminado (tamaño de marcha)</item>
+        <item>Claro - Predeterminado (tamaño de marcha)</item>
+        <item>Oscuro - Predeterminado (tamaño y relación de marcha)</item>
+        <item>Claro - Predeterminado (tamaño y relación de marcha)</item>
+        <item>Oscuro - Simple</item>
+        <item>Claro - Simple</item>
+        <item>Oscuro - Compacto (índice de marcha)</item>
+        <item>Claro - Compacto (índice de marcha)</item>
+        <item>Oscuro - Compacto (tamaño de marcha)</item>
+        <item>Claro - Compacto (tamaño de marcha)</item>
+        <item>Oscuro - Compacto (tamaño y relación de marcha)</item>
+        <item>Claro - Compacto (tamaño y relación de marcha)</item>
+        <item>Oscuro - Compacto (índice de piñón trasero)</item>
+        <item>Claro - Compacto (índice de piñón trasero)</item>
+        <item>Oscuro - Compacto (tamaño de piñón trasero)</item>
+        <item>Claro - Compacto (tamaño de piñón trasero)</item>
+        <item>Oscuro - Compacto (tamaño y relación de piñón trasero)</item>
+        <item>Claro - Compacto (tamaño y relación de piñón trasero)</item>
+        <item>Oscuro - Delgado</item>
+        <item>Claro - Delgado</item>
+    </string-array>
+
+    <string-array name="preference_titles_accent_color">
+        <item>Predeterminado</item>
+        <item>Azul</item>
+        <item>Verde</item>
+        <item>Naranja</item>
+        <item>Rosa</item>
+        <item>Rojo</item>
+        <item>Amarillo</item>
+    </string-array>
+</resources>

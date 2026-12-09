@@ -114,6 +114,7 @@ class SwitchBatteriesExtensionView(
             }
             view.measure(widthSpec, heightSpec)
         }
+        updateOptionalHeaderTitle(view, header)
         view.layout(0, 0, viewConfig.viewSize.first, viewConfig.viewSize.second)
     }
 

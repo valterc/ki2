@@ -81,6 +81,8 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
     private var batteryView: BatteryView? = null
     private var switchBatteriesRowView: SwitchBatteriesRowView? = null
     private var textViewGears: TextView? = null
+    private var rootView: View? = null
+    private var textViewTitle: TextView? = null
     private var headerLayouts: List<LinearLayoutCompat> = emptyList()
     private var halfWidth = false
     private var gearsTextSize = 0f
@@ -108,6 +110,7 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
     @SuppressLint("InflateParams")
     override fun createView(layoutInflater: LayoutInflater, viewConfig: ViewConfig): View {
         val inflatedView = layoutInflater.inflate(R.layout.view_karoo_gears, null)
+        rootView = inflatedView
 
         val params = ConstraintLayout.LayoutParams(
             ConstraintLayout.LayoutParams.MATCH_CONSTRAINT,
@@ -134,6 +137,7 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
         batteryView = inflatedView.findViewById(R.id.batteryview_karoo_gears)
         switchBatteriesRowView = inflatedView.findViewById(R.id.switchbatteriesrowview_karoo_gears)
         textViewGears = inflatedView.findViewById(R.id.textview_karoo_gears)
+        textViewTitle = inflatedView.findViewById(R.id.textview_karoo_gears_title)
         gearsView = inflatedView.findViewById(R.id.gearsview_karoo_gears)
         headerLayouts = listOf(
             inflatedView.findViewById(R.id.linearlayout_karoo_gears_header),
@@ -293,6 +297,10 @@ class GearsExtensionView(context: Ki2ExtensionContext, private val showGearSize:
         }
         listOf(batteryView, switchBatteriesRowView).forEach {
             it.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = graphicsBottomMargin }
+        }
+
+        if (!halfWidth) {
+            updateOptionalHeaderTitle(rootView ?: return, textViewTitle ?: return)
         }
     }
 

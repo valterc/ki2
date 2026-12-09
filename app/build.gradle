@@ -67,7 +67,9 @@ android {
 
     lint {
         checkAllWarnings true
+        lintConfig = rootProject.file('lint.xml')
         enable 'deprecation'
+        error 'MissingTranslation', 'ExtraTranslation'
     }
 
     testOptions {

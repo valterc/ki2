@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">Ki2</string>
+    <string name="app_name" translatable="false">Ki2</string>
 
-    <string name="dash">-</string>
+    <string name="dash" translatable="false">-</string>
 
     <string name="text_main_message">Di2 back to Karoo</string>
     <string name="text_param_found_devices">Found %d device(s)</string>
@@ -9,8 +9,8 @@
     <string name="text_unable_to_scan_devices">Unable to search for devices</string>
     <string name="text_no_devices_found">No devices found</string>
     <string name="text_search_for_devices">Search for devices</string>
-    <string name="text_param_di2_name">Di2 %s</string>
-    <string name="text_param_steps_name">Steps %s</string>
+    <string name="text_param_di2_name" translatable="false">Di2 %s</string>
+    <string name="text_param_steps_name" translatable="false">Steps %s</string>
     <string name="text_param_mock_name">Mock %s</string>
     <string name="text_param_sensor_name">Sensor %s</string>
     <string name="text_add">Add</string>
@@ -74,7 +74,7 @@
     <string name="text_waiting_for_data">Waiting for data…</string>
     <string name="text_short_waiting_for_data">...</string>
     <string name="text_reconnect">Reconnect</string>
-    <string name="text_param_percentage">%d%%</string>
+    <string name="text_param_percentage" translatable="false">%d%%</string>
     <string name="text_unable_to_connect">Unable to connect</string>
     <string name="text_unable_to_change_shifting_mode">Unable to change shifting mode</string>
     <string name="text_no_action">No Action</string>
@@ -83,13 +83,13 @@
     <string name="text_holding">Holding</string>
     <string name="text_na">N/A</string>
     <string name="text_waiting_for_state">Waiting for state…</string>
-    <string name="text_param_dbm">%d dBm</string>
+    <string name="text_param_dbm" translatable="false">%d dBm</string>
     <string name="text_dismiss">Dismiss</string>
     <string name="text_param_low_battery">Battery of %1$s at %2$d%%</string>
     <string name="text_di2_low_battery">Di2 low battery</string>
     <plurals name="text_low_switch_battery_header">
-        <item quantity="one">Low switch battery</item>
-        <item quantity="other">Low switch batteries</item>
+        <item quantity="one">Di2 low switch battery</item>
+        <item quantity="other">Di2 low switch batteries</item>
     </plurals>
     <string name="text_param_switch_low_battery">%1$s (%2$s)</string>
     <string name="text_update_complete">Update complete</string>
@@ -148,10 +148,10 @@
     <string name="text_invalid_gears_message">Some of the custom gears are invalid.\n\nThe latest changes might not be saved if you exit now.</string>
     <string name="text_exit">Exit</string>
     <string name="text_invalid_gear">Invalid gear</string>
-    <string name="text_param_gearing">F%1$02d - R%2$02d</string>
-    <string name="text_param_gearing_detailed">F%1$02d [%2$02d] | R%3$02d [%4$02d]</string>
-    <string name="text_param_gearing_single">%02d</string>
-    <string name="text_param_ratio">%01.2f</string>
+    <string name="text_param_gearing" translatable="false">F%1$02d - R%2$02d</string>
+    <string name="text_param_gearing_detailed" translatable="false">F%1$02d [%2$02d] | R%3$02d [%4$02d]</string>
+    <string name="text_param_gearing_single" translatable="false">%02d</string>
+    <string name="text_param_ratio" translatable="false">%01.2f</string>
     <string name="text_synchro">SYNCHRO</string>
     <string name="text_synchro_up">SYNCHRO ↑</string>
     <string name="text_synchro_down">SYNCHRO ↓</string>
@@ -172,4 +172,51 @@
     <string name="text_overlay_permission">Please allow Ki2 to <b>Display Over Other Apps</b>.</string>
     <string name="text_d_fly_channel_status">D-Fly Channel Status</string>
     <string name="text_d_fly_channel_press">Press the Di2 button associated to a D-Fly channel to see its status.</string>
+    <string name="text_app_up_to_date">App is up-to-date</string>
+    <string name="text_unable_to_check_for_updates">Unable to check for updates</string>
+    <string name="datatype_shifting_battery_percentage_description" formatted="false">Shifting battery %.</string>
+    <string name="datatype_shifting_battery_percentage_name" formatted="false">Shifting Battery %</string>
+    <string name="datatype_switch_battery_description">Lowest known battery level of wireless switches.</string>
+    <string name="datatype_switch_battery_name">Switch Battery</string>
+    <string name="datatype_shifting_mode_description">Shifting mode. Pressing the text will change the shifting mode.</string>
+    <string name="datatype_shifting_mode_name">Shifting Mode</string>
+    <string name="datatype_gear_ratio_description">Gear ratio.</string>
+    <string name="datatype_gear_ratio_name">Gear Ratio</string>
+    <string name="datatype_gears_index_description">View with gears index.</string>
+    <string name="datatype_gears_index_name">Gears</string>
+    <string name="datatype_gears_size_description">View with gears size (teeth count).</string>
+    <string name="datatype_gears_size_name">Gears T</string>
+    <string name="datatype_front_gear_index_description">View with front gear index.</string>
+    <string name="datatype_front_gear_index_name">Front Gear</string>
+    <string name="datatype_front_gear_size_description">View with front gear size (teeth count).</string>
+    <string name="datatype_front_gear_size_name">Front Gear T</string>
+    <string name="datatype_rear_gear_index_description">View with rear gear index.</string>
+    <string name="datatype_rear_gear_index_name">Rear Gear</string>
+    <string name="datatype_rear_gear_size_description">View with rear gear size (teeth count).</string>
+    <string name="datatype_rear_gear_size_name">Rear Gear T</string>
+    <string name="datatype_shift_count_description">View with total shift count.</string>
+    <string name="datatype_shift_count_name">Shift Count</string>
+    <string name="datatype_front_shift_count_description">View with front shift count.</string>
+    <string name="datatype_front_shift_count_name">F Shift Count</string>
+    <string name="datatype_rear_shift_count_description">View with rear shift count.</string>
+    <string name="datatype_rear_shift_count_name">R Shift Count</string>
+    <string name="datatype_visual_switch_batteries_description">Battery visual level of each paired wireless switch.</string>
+    <string name="datatype_visual_switch_batteries_name">Switch Batteries (visual)</string>
+    <string name="datatype_visual_switch_battery_description">Battery icon for the lowest known battery level of wireless switches.</string>
+    <string name="datatype_visual_switch_battery_name">Switch Battery (visual)</string>
+    <string name="datatype_visual_gears_index_description">Gears visual view with gear index.</string>
+    <string name="datatype_visual_gears_index_name">Gears Index (visual)</string>
+    <string name="datatype_visual_gears_size_description">Gears visual view with gear size (teeth count).</string>
+    <string name="datatype_visual_gears_size_name">Gears Size (visual)</string>
+    <string name="datatype_visual_gears_detailed_description">Gears visual view with battery percentage, gear index and size (teeth count).</string>
+    <string name="datatype_visual_gears_detailed_name">Gears Detailed (visual)</string>
+    <string name="datatype_visual_drivetrain_index_description">Drivetrain visual view with gear index.</string>
+    <string name="datatype_visual_drivetrain_index_name">Drivetrain Index (visual)</string>
+    <string name="datatype_visual_drivetrain_size_description">Drivetrain visual view with gear size (teeth count).</string>
+    <string name="datatype_visual_drivetrain_size_name">Drivetrain Size (visual)</string>
+    <string name="datatype_visual_bike_battery_description">Visual bike battery view with shifting battery percentage.</string>
+    <string name="datatype_visual_bike_battery_name">Bike Battery (visual)</string>
+    <string name="text_short_unknown">Unknown</string>
+    <string name="text_overlay_active">Overlay active</string>
+    <string name="text_notification_channel_foreground">Foreground Service</string>
 </resources>
