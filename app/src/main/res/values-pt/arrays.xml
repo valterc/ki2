@@ -1,0 +1,186 @@
+<resources>
+    <string-array name="preference_titles_switch_single_press_action">
+        <item>Nenhuma</item>
+        <item>Botão superior esquerdo</item>
+        <item>Botão superior direito</item>
+        <item>Botão inferior esquerdo</item>
+        <item>Botão inferior direito</item>
+        <item>Marcar volta</item>
+        <item>Diminuir zoom do mapa/gráfico</item>
+        <item>Aumentar zoom do mapa/gráfico</item>
+        <item>Mudar para a página do mapa</item>
+        <item>Alternar sobreposição</item>
+        <item>Ocultar sobreposição</item>
+        <item>Mostrar sobreposição</item>
+        <item>Ligar ecrã</item>
+        <item>Desligar ecrã</item>
+        <item>Alternar alertas sonoros das mudanças</item>
+        <item>Desactivar alertas sonoros das mudanças</item>
+        <item>Activar alertas sonoros das mudanças</item>
+        <item>Sinal simples</item>
+        <item>Sinal duplo</item>
+        <item>Campainha (antiga)</item>
+        <item>Campainha (nova)</item>
+        <item>Centro de controlo</item>
+        <item>Gaveta</item>
+    </string-array>
+
+    <string-array name="preference_titles_switch_double_press_action">
+        <item>Nenhuma</item>
+        <item>Botão superior esquerdo</item>
+        <item>Botão superior direito</item>
+        <item>Botão inferior esquerdo</item>
+        <item>Botão inferior direito</item>
+        <item>Marcar volta</item>
+        <item>Diminuir zoom do mapa/gráfico</item>
+        <item>Aumentar zoom do mapa/gráfico</item>
+        <item>Mudar para a página do mapa</item>
+        <item>Repetir toque simples</item>
+        <item>Alternar sobreposição</item>
+        <item>Ocultar sobreposição</item>
+        <item>Mostrar sobreposição</item>
+        <item>Ligar ecrã</item>
+        <item>Desligar ecrã</item>
+        <item>Alternar alertas sonoros das mudanças</item>
+        <item>Desactivar alertas sonoros das mudanças</item>
+        <item>Activar alertas sonoros das mudanças</item>
+        <item>Sinal simples</item>
+        <item>Sinal duplo</item>
+        <item>Campainha (antiga)</item>
+        <item>Campainha (nova)</item>
+        <item>Centro de controlo</item>
+        <item>Gaveta</item>
+    </string-array>
+
+    <string-array name="preference_titles_switch_hold_action">
+        <item>Nenhuma</item>
+        <item>Diminuir zoom do mapa/gráfico</item>
+        <item>Aumentar zoom do mapa/gráfico</item>
+        <item>Diminuir zoom do mapa/gráfico (um passo)</item>
+        <item>Aumentar zoom do mapa/gráfico (um passo)</item>
+        <item>Diminuir zoom lentamente</item>
+        <item>Aumentar zoom lentamente</item>
+        <item>Repetir toque simples</item>
+        <item>Inferior esquerdo</item>
+        <item>Inferior direito</item>
+        <item>Marcar volta</item>
+        <item>Mudar para a página do mapa</item>
+        <item>Alternar sobreposição</item>
+        <item>Ocultar sobreposição</item>
+        <item>Mostrar sobreposição</item>
+        <item>Ver sobreposição</item>
+        <item>Ligar ecrã</item>
+        <item>Alternar alertas sonoros das mudanças</item>
+        <item>Desactivar alertas sonoros das mudanças</item>
+        <item>Activar alertas sonoros das mudanças</item>
+        <item>Sinal simples</item>
+        <item>Sinal duplo</item>
+        <item>Campainha (antiga)</item>
+        <item>Campainha (nova)</item>
+        <item>Centro de controlo</item>
+        <item>Gaveta</item>
+        <item>Sinal simples contínuo</item>
+        <item>Campainha contínua (antiga)</item>
+        <item>Campainha contínua (nova)</item>
+    </string-array>
+
+    <string-array name="preference_titles_battery_level_low">
+        <item>50%</item>
+        <item>40%</item>
+        <item>30%</item>
+        <item>20%</item>
+        <item>Desactivado</item>
+    </string-array>
+
+    <string-array name="preference_titles_battery_level_critical">
+        <item>20%</item>
+        <item>15%</item>
+        <item>10%</item>
+        <item>Desactivado</item>
+    </string-array>
+
+    <string-array name="preference_titles_audio_alert_delay">
+        <item>Sem atraso</item>
+        <item>1 segundo</item>
+        <item>2 segundos</item>
+        <item>5 segundos</item>
+        <item>10 segundos</item>
+        <item>15 segundos</item>
+    </string-array>
+
+    <string-array name="preference_titles_audio_alert_intensity">
+        <item>Silenciosa</item>
+        <item>Baixa</item>
+        <item>Reduzida</item>
+        <item>Normal</item>
+    </string-array>
+
+    <string-array name="preference_titles_audio_alert_type">
+        <item>Desactivado</item>
+        <item>Sinal simples</item>
+        <item>Sinal duplo</item>
+        <item>Karoo - Genérico</item>
+        <item>Karoo - Campainha (antiga)</item>
+        <item>Karoo - Campainha (nova)</item>
+    </string-array>
+
+    <string-array name="preference_titles_overlay_triggers">
+        <item>Ligação</item>
+        <item>Bateria</item>
+        <item>Mudanças</item>
+        <item>Próxima mudança Synchro</item>
+    </string-array>
+
+    <string-array name="preference_titles_secondary_overlay_triggers">
+        <item>Quando a sobreposição principal está oculta</item>
+        <item>Ligação</item>
+        <item>Bateria</item>
+        <item>Mudanças</item>
+        <item>Próxima mudança Synchro</item>
+    </string-array>
+
+    <string-array name="preference_titles_overlay_duration">
+        <item>Sem limite - toque para fechar</item>
+        <item>1 segundo</item>
+        <item>2 segundos</item>
+        <item>3 segundos</item>
+        <item>4 segundos</item>
+        <item>5 segundos</item>
+        <item>10 segundos</item>
+    </string-array>
+
+    <string-array name="preference_titles_overlay_theme">
+        <item>Escuro - Predefinido (índice da mudança)</item>
+        <item>Claro - Predefinido (índice da mudança)</item>
+        <item>Escuro - Predefinido (tamanho da mudança)</item>
+        <item>Claro - Predefinido (tamanho da mudança)</item>
+        <item>Escuro - Predefinido (tamanho e relação da mudança)</item>
+        <item>Claro - Predefinido (tamanho e relação da mudança)</item>
+        <item>Escuro - Simples</item>
+        <item>Claro - Simples</item>
+        <item>Escuro - Compacto (índice da mudança)</item>
+        <item>Claro - Compacto (índice da mudança)</item>
+        <item>Escuro - Compacto (tamanho da mudança)</item>
+        <item>Claro - Compacto (tamanho da mudança)</item>
+        <item>Escuro - Compacto (tamanho e relação da mudança)</item>
+        <item>Claro - Compacto (tamanho e relação da mudança)</item>
+        <item>Escuro - Compacto (índice traseiro)</item>
+        <item>Claro - Compacto (índice traseiro)</item>
+        <item>Escuro - Compacto (tamanho traseiro)</item>
+        <item>Claro - Compacto (tamanho traseiro)</item>
+        <item>Escuro - Compacto (tamanho e relação traseiros)</item>
+        <item>Claro - Compacto (tamanho e relação traseiros)</item>
+        <item>Escuro - Delgado</item>
+        <item>Claro - Delgado</item>
+    </string-array>
+
+    <string-array name="preference_titles_accent_color">
+        <item>Predefinida</item>
+        <item>Azul</item>
+        <item>Verde</item>
+        <item>Laranja</item>
+        <item>Rosa</item>
+        <item>Vermelho</item>
+        <item>Amarelo</item>
+    </string-array>
+</resources>

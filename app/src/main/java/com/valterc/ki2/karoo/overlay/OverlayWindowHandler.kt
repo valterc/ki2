@@ -136,7 +136,7 @@ class OverlayWindowHandler(
 
         val notificationChannel = NotificationChannel(
             "foreground-service",
-            "Foreground Service",
+            service.getString(R.string.text_notification_channel_foreground),
             NotificationManager.IMPORTANCE_MIN
         )
         val notificationManager =
@@ -146,8 +146,8 @@ class OverlayWindowHandler(
         val notificationBuilder: NotificationCompat.Builder =
             NotificationCompat.Builder(service, notificationChannel.id)
         val notification: Notification = notificationBuilder.setOngoing(true)
-            .setContentTitle("Ki2")
-            .setContentText("Overlay active")
+            .setContentTitle(service.getString(R.string.app_name))
+            .setContentText(service.getString(R.string.text_overlay_active))
             .setSmallIcon(R.drawable.ic_icon)
             .setPriority(NotificationManager.IMPORTANCE_MIN)
             .setCategory(Notification.CATEGORY_SERVICE)

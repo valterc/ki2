@@ -108,7 +108,7 @@ class SwitchBatteryDataType(
                 WirelessSwitchBatteryLevel.LOW -> R.string.text_battery_low
                 WirelessSwitchBatteryLevel.MID -> R.string.text_battery_mid
                 WirelessSwitchBatteryLevel.HIGH -> R.string.text_battery_high
-                WirelessSwitchBatteryLevel.UNKNOWN -> R.string.text_unknown
+                WirelessSwitchBatteryLevel.UNKNOWN -> R.string.text_short_unknown
             }
         )
     }

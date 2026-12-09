@@ -25,7 +25,7 @@
         <item>Drawer</item>
     </string-array>
 
-    <string-array name="preference_values_switch_single_press_action">
+    <string-array name="preference_values_switch_single_press_action" translatable="false">
         <item>none</item>
         <item>top_left</item>
         <item>top_right</item>
@@ -78,7 +78,7 @@
         <item>Drawer</item>
     </string-array>
 
-    <string-array name="preference_values_switch_double_press_action">
+    <string-array name="preference_values_switch_double_press_action" translatable="false">
         <item>none</item>
         <item>top_left</item>
         <item>top_right</item>
@@ -137,7 +137,7 @@
         <item>Continuous Bell (new)</item>
     </string-array>
 
-    <string-array name="preference_values_switch_hold_action">
+    <string-array name="preference_values_switch_hold_action" translatable="false">
         <item>none</item>
         <item>map_graph_zoom_out</item>
         <item>map_graph_zoom_in</item>
@@ -177,7 +177,7 @@
         <item>Off</item>
     </string-array>
 
-    <string-array name="preference_values_battery_level_low">
+    <string-array name="preference_values_battery_level_low" translatable="false">
         <item>50</item>
         <item>40</item>
         <item>30</item>
@@ -192,7 +192,7 @@
         <item>Off</item>
     </string-array>
 
-    <string-array name="preference_values_battery_level_critical">
+    <string-array name="preference_values_battery_level_critical" translatable="false">
         <item>20</item>
         <item>15</item>
         <item>10</item>
@@ -208,7 +208,7 @@
         <item>15 Seconds</item>
     </string-array>
 
-    <string-array name="preference_values_audio_alert_delay">
+    <string-array name="preference_values_audio_alert_delay" translatable="false">
         <item>0</item>
         <item>1000</item>
         <item>2000</item>
@@ -224,7 +224,7 @@
         <item>Normal</item>
     </string-array>
 
-    <string-array name="preference_values_audio_alert_intensity">
+    <string-array name="preference_values_audio_alert_intensity" translatable="false">
         <item>quiet</item>
         <item>low</item>
         <item>reduced</item>
@@ -240,7 +240,7 @@
         <item>Karoo - Bell (new)</item>
     </string-array>
 
-    <string-array name="preference_values_audio_alert_type">
+    <string-array name="preference_values_audio_alert_type" translatable="false">
         <item>@string/value_preference_audio_alert_disabled</item>
         <item>custom_single_beep</item>
         <item>custom_double_beep</item>
@@ -256,7 +256,7 @@
         <item>Upcoming Synchro Shift</item>
     </string-array>
 
-    <string-array name="preference_values_overlay_triggers">
+    <string-array name="preference_values_overlay_triggers" translatable="false">
         <item>connection</item>
         <item>battery</item>
         <item>shifting</item>
@@ -271,7 +271,7 @@
         <item>Upcoming Synchro Shift</item>
     </string-array>
 
-    <string-array name="preference_values_secondary_overlay_triggers">
+    <string-array name="preference_values_secondary_overlay_triggers" translatable="false">
         <item>primary-hidden</item>
         <item>connection</item>
         <item>battery</item>
@@ -279,7 +279,7 @@
         <item>upcoming-synchro-shift</item>
     </string-array>
 
-    <string-array name="default_preference_secondary_overlay_triggers">
+    <string-array name="default_preference_secondary_overlay_triggers" translatable="false">
         <item>primary-hidden</item>
     </string-array>
 
@@ -293,7 +293,7 @@
         <item>10 Seconds</item>
     </string-array>
 
-    <string-array name="preference_values_overlay_duration">
+    <string-array name="preference_values_overlay_duration" translatable="false">
         <item>-1</item>
         <item>1000</item>
         <item>2000</item>
@@ -328,7 +328,7 @@
         <item>Light - Slim</item>
     </string-array>
 
-    <string-array name="preference_values_overlay_theme">
+    <string-array name="preference_values_overlay_theme" translatable="false">
         <item>default_dark_gear_index</item>
         <item>default_light_gear_index</item>
         <item>default_dark_gear_size</item>
@@ -363,7 +363,7 @@
         <item>Yellow</item>
     </string-array>
 
-    <string-array name="preference_values_accent_color">
+    <string-array name="preference_values_accent_color" translatable="false">
         <item>default</item>
         <item>blue</item>
         <item>green</item>

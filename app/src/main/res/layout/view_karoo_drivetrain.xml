@@ -69,8 +69,9 @@
 
             <TextView
                 android:id="@+id/textview_karoo_drivetrain_title"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:textAlignment="viewEnd"
                 android:layout_marginStart="5dp"
                 android:textColor="@color/white_100"
@@ -80,7 +81,7 @@
                 android:textAllCaps="true"
                 android:fontFamily="ibm-plex-sans-condensed"
                 android:maxLines="1"
-                android:ellipsize="marquee"
+                android:ellipsize="end"
                 android:text="@string/text_drivetrain"
                 tools:visibility="visible"
                 android:visibility="visible" />

@@ -29,7 +29,7 @@ jobs:
         GH_USER: ${{ secrets.GH_USER || github.actor }}
         GH_KEY: ${{ secrets.GH_KEY || github.token }}
       run: |
-        echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><resources><string name=\"network_key\">${{ secrets.S_NETWORK_KEY }}</string></resources>" > app/src/main/res/values/secrets.xml
+        echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><resources><string name=\"network_key\" translatable=\"false\">${{ secrets.S_NETWORK_KEY }}</string></resources>" > app/src/main/res/values/secrets.xml
         if [[ -n "${ANDROID_RELEASE_KEY_BASE64}" || -n "${ANDROID_RELEASE_KEY_ALIAS}" || -n "${ANDROID_RELEASE_KEY_PASSWORD}" ]]; then
           : "${ANDROID_RELEASE_KEY_BASE64:?Release signing key is missing}"
           : "${ANDROID_RELEASE_KEY_ALIAS:?Release signing key alias is missing}"

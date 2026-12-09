@@ -66,9 +66,9 @@ public abstract class CompactOverlayView extends BaseOverlayView<CompactOverlayV
             getViewHolder().getLinearLayoutGearingRatio().setVisibility(View.GONE);
 
             if (connectionInfo.isNewOrConnecting()) {
-                getViewHolder().getTextViewGearing().setText("...");
+                getViewHolder().getTextViewGearing().setText(R.string.text_short_waiting_for_data);
             } else {
-                getViewHolder().getTextViewGearing().setText("N/A");
+                getViewHolder().getTextViewGearing().setText(R.string.text_na);
             }
         } else {
             if (shiftingInfo == null) {

@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
+import androidx.glance.LocalContext
 import androidx.glance.appwidget.background
 import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
@@ -16,6 +17,7 @@ import androidx.glance.preview.Preview
 import androidx.glance.text.FontFamily
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import com.valterc.ki2.R
 import io.hammerhead.karooext.models.ViewConfig
 
 @OptIn(ExperimentalGlancePreviewApi::class)
@@ -41,7 +43,7 @@ fun NotAvailable(
         ),
     ) {
         Text(
-            text = "N/A",
+            text = LocalContext.current.getString(R.string.text_na),
             style = TextStyle(
                 ColorProvider(Color.Black, Color.White),
                 fontSize = fontSize.sp,

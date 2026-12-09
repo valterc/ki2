@@ -7,147 +7,147 @@
     fitFile="true">
 
     <DataType
-        description="Shifting battery %."
-        displayName="Shifting Battery %"
+        description="@string/datatype_shifting_battery_percentage_description"
+        displayName="@string/datatype_shifting_battery_percentage_name"
         icon="@drawable/ic_hh_battery"
         typeId="DATATYPE_SHIFTING_BATTERY_PERCENTAGE" />
 
     <DataType
-        description="Lowest known battery level of wireless switches."
-        displayName="Switch Battery"
+        description="@string/datatype_switch_battery_description"
+        displayName="@string/datatype_switch_battery_name"
         graphical="true"
         icon="@drawable/ic_hh_battery"
         typeId="DATATYPE_SWITCH_BATTERY" />
 
     <DataType
-        description="Shifting mode. Pressing the text will change the shifting mode."
-        displayName="Shifting Mode"
+        description="@string/datatype_shifting_mode_description"
+        displayName="@string/datatype_shifting_mode_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_SHIFTING_MODE" />
 
     <DataType
-        description="Gear ratio."
-        displayName="Gear Ratio"
+        description="@string/datatype_gear_ratio_description"
+        displayName="@string/datatype_gear_ratio_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_GEAR_RATIO" />
 
     <DataType
-        description="View with gears index."
-        displayName="Gears"
+        description="@string/datatype_gears_index_description"
+        displayName="@string/datatype_gears_index_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_GEARS_INDEX" />
 
     <DataType
-        description="View with gears size (teeth count)."
-        displayName="Gears T"
+        description="@string/datatype_gears_size_description"
+        displayName="@string/datatype_gears_size_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_GEARS_SIZE" />
 
     <DataType
-        description="View with front gear index."
-        displayName="Front Gear"
+        description="@string/datatype_front_gear_index_description"
+        displayName="@string/datatype_front_gear_index_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_FRONT_GEAR_INDEX" />
 
     <DataType
-        description="View with front gear size (teeth count)."
-        displayName="Front Gear T"
+        description="@string/datatype_front_gear_size_description"
+        displayName="@string/datatype_front_gear_size_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_FRONT_GEAR_SIZE" />
 
     <DataType
-        description="View with rear gear index."
-        displayName="Rear Gear"
+        description="@string/datatype_rear_gear_index_description"
+        displayName="@string/datatype_rear_gear_index_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_REAR_GEAR_INDEX" />
 
     <DataType
-        description="View with rear gear size (teeth count)."
-        displayName="Rear Gear T"
+        description="@string/datatype_rear_gear_size_description"
+        displayName="@string/datatype_rear_gear_size_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_REAR_GEAR_SIZE" />
 
     <DataType
-        description="View with total shift count."
-        displayName="Shift Count"
+        description="@string/datatype_shift_count_description"
+        displayName="@string/datatype_shift_count_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_SHIFT_COUNT" />
 
     <DataType
-        description="View with front shift count."
-        displayName="F Shift Count"
+        description="@string/datatype_front_shift_count_description"
+        displayName="@string/datatype_front_shift_count_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_FRONT_SHIFT_COUNT" />
 
     <DataType
-        description="View with rear shift count."
-        displayName="R Shift Count"
+        description="@string/datatype_rear_shift_count_description"
+        displayName="@string/datatype_rear_shift_count_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_REAR_SHIFT_COUNT" />
 
     <DataType
-        description="Battery visual level of each paired wireless switch."
-        displayName="Switch Batteries (visual)"
+        description="@string/datatype_visual_switch_batteries_description"
+        displayName="@string/datatype_visual_switch_batteries_name"
         graphical="true"
         icon="@drawable/ic_hh_battery"
         typeId="DATATYPE_VISUAL_SWITCH_BATTERIES" />
 
     <DataType
-        description="Battery icon for the lowest known battery level of wireless switches."
-        displayName="Switch Battery (visual)"
+        description="@string/datatype_visual_switch_battery_description"
+        displayName="@string/datatype_visual_switch_battery_name"
         graphical="true"
         icon="@drawable/ic_hh_battery"
         typeId="DATATYPE_VISUAL_SWITCH_BATTERY" />
 
     <DataType
-        description="Gears visual view with gear index."
-        displayName="Gears Index (visual)"
+        description="@string/datatype_visual_gears_index_description"
+        displayName="@string/datatype_visual_gears_index_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_VISUAL_GEARS_INDEX" />
 
     <DataType
-        description="Gears visual view with gear size (teeth count)."
-        displayName="Gears Size (visual)"
+        description="@string/datatype_visual_gears_size_description"
+        displayName="@string/datatype_visual_gears_size_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_VISUAL_GEARS_SIZE" />
 
     <DataType
-        description="Gears visual view with battery percentage, gear index and size (teeth count)."
-        displayName="Gears Detailed (visual)"
+        description="@string/datatype_visual_gears_detailed_description"
+        displayName="@string/datatype_visual_gears_detailed_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_VISUAL_GEARS_DETAILED" />
 
     <DataType
-        description="Drivetrain visual view with gear index."
-        displayName="Drivetrain Index (visual)"
+        description="@string/datatype_visual_drivetrain_index_description"
+        displayName="@string/datatype_visual_drivetrain_index_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_VISUAL_DRIVETRAIN_INDEX" />
 
     <DataType
-        description="Drivetrain visual view with gear size (teeth count)."
-        displayName="Drivetrain Size (visual)"
+        description="@string/datatype_visual_drivetrain_size_description"
+        displayName="@string/datatype_visual_drivetrain_size_name"
         graphical="true"
         icon="@drawable/ic_hh_gear"
         typeId="DATATYPE_VISUAL_DRIVETRAIN_SIZE" />
 
     <DataType
-        description="Visual bike battery view with shifting battery percentage."
-        displayName="Bike Battery (visual)"
+        description="@string/datatype_visual_bike_battery_description"
+        displayName="@string/datatype_visual_bike_battery_name"
         graphical="true"
         icon="@drawable/ic_hh_battery"
         typeId="DATATYPE_VISUAL_BIKE_BATTERY" />

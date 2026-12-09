@@ -48,7 +48,7 @@
             android:layout_gravity="end|center_vertical"
             android:gravity="center_vertical"
             android:paddingHorizontal="15dp"
-            android:text="Checking for updates..."
+            android:text="@string/text_checking_for_updates"
             android:textColor="@color/white"
             android:textSize="12sp" />
 
@@ -72,7 +72,7 @@
             android:layout_gravity="end"
             android:gravity="center_vertical"
             android:paddingHorizontal="15dp"
-            android:text="App is up-to-date"
+            android:text="@string/text_app_up_to_date"
             android:textColor="@color/white"
             android:textSize="12sp"
             app:drawableStartCompat="@drawable/ic_check"
@@ -98,7 +98,7 @@
             android:layout_gravity="end"
             android:gravity="center_vertical"
             android:paddingHorizontal="15dp"
-            android:text="Unable to check for updates"
+            android:text="@string/text_unable_to_check_for_updates"
             android:textColor="@color/white"
             android:textSize="12sp"
             app:drawableStartCompat="@drawable/ic_close"

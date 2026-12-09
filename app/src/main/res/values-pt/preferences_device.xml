@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="category_preference_device_name">Nome</string>
+
+    <string name="title_preference_device_name">Nome</string>
+
+</resources>

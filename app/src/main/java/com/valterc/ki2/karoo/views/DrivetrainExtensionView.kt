@@ -81,6 +81,8 @@ class DrivetrainExtensionView(context: Ki2ExtensionContext, private val showGear
     private var batteryView: BatteryView? = null
     private var switchBatteriesRowView: SwitchBatteriesRowView? = null
     private var textViewGears: TextView? = null
+    private var rootView: View? = null
+    private var textViewTitle: TextView? = null
     private var headerLayouts: List<LinearLayoutCompat> = emptyList()
     private var halfWidth = false
     private var gearsTextSize = 0f
@@ -108,6 +110,7 @@ class DrivetrainExtensionView(context: Ki2ExtensionContext, private val showGear
     @SuppressLint("InflateParams")
     override fun createView(layoutInflater: LayoutInflater, viewConfig: ViewConfig): View {
         val inflatedView: View = layoutInflater.inflate(R.layout.view_karoo_drivetrain, null)
+        rootView = inflatedView
 
         val params = ConstraintLayout.LayoutParams(
             ConstraintLayout.LayoutParams.MATCH_CONSTRAINT,
@@ -136,6 +139,7 @@ class DrivetrainExtensionView(context: Ki2ExtensionContext, private val showGear
         batteryView = inflatedView.findViewById(R.id.batteryview_karoo_drivetrain)
         switchBatteriesRowView = inflatedView.findViewById(R.id.switchbatteriesrowview_karoo_drivetrain)
         textViewGears = inflatedView.findViewById(R.id.textview_karoo_drivetrain)
+        textViewTitle = inflatedView.findViewById(R.id.textview_karoo_drivetrain_title)
         headerLayouts = listOf(
             inflatedView.findViewById(R.id.linearlayout_karoo_drivetrain_header),
             inflatedView.findViewById(R.id.linearlayout_karoo_drivetrain_header_batteries)
@@ -294,6 +298,10 @@ class DrivetrainExtensionView(context: Ki2ExtensionContext, private val showGear
         }
         listOf(batteryView, switchBatteriesRowView).forEach {
             it.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = graphicsBottomMargin }
+        }
+
+        if (!halfWidth) {
+            updateOptionalHeaderTitle(rootView ?: return, textViewTitle ?: return)
         }
     }
 
