@@ -4,48 +4,57 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/ki2_bg_card"
     android:clickable="true"
-    android:paddingVertical="5dp"
-    android:background="?attr/selectableItemBackground">
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:minHeight="72dp"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="8dp">
 
     <ImageView
         android:id="@+id/imageview_list_devices_item_icon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="4dp"
         android:layout_marginTop="2dp"
         android:contentDescription="@string/text_sensor"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_di2" />
+        app:srcCompat="@drawable/ic_di2"
+        app:tint="@color/ki2_accent" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/imagebutton_list_devices_item_reconnect"
         app:layout_constraintStart_toEndOf="@+id/imageview_list_devices_item_icon"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/imagebutton_list_devices_item_reconnect">
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:id="@+id/textview_list_devices_item_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:textColor="@color/hh_black"
+            android:layout_marginStart="12dp"
+            android:ellipsize="marquee"
+            android:lines="1"
+            android:textColor="@color/ki2_text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Device Name"
-            android:ellipsize="marquee"
-            android:lines="1"/>
+            tools:text="Device Name" />
 
         <TextView
             android:id="@+id/textview_list_devices_item_connection_status"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:textColor="@color/hh_faded_gray"
+            android:layout_marginStart="12dp"
+            android:textColor="@color/ki2_text_secondary"
+            android:textSize="13sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/textview_list_devices_item_name"
             tools:text="Searching..." />
@@ -56,24 +65,30 @@
         android:id="@+id/imagebutton_list_devices_item_reconnect"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/text_reconnect"
-        android:padding="12dp"
+        android:minWidth="56dp"
+        android:minHeight="56dp"
+        android:padding="16dp"
         android:src="@drawable/ic_refresh"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/imageview_list_devices_item_drag"
         app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/ki2_accent"
         tools:visibility="visible" />
 
     <ImageView
         android:id="@+id/imageview_list_devices_item_drag"
         android:layout_width="wrap_content"
         android:layout_height="0dp"
+        android:contentDescription="@string/text_drag"
+        android:minHeight="56dp"
         android:paddingHorizontal="10dp"
         android:src="@drawable/ic_drag"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:contentDescription="@string/text_drag" />
+        app:tint="@color/ki2_text_secondary" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

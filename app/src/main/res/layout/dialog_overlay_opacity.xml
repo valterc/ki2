@@ -4,10 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginHorizontal="5dp"
-    android:layout_marginVertical="10dp"
+    android:background="@color/ki2_surface"
     android:orientation="vertical"
-    android:padding="5dp">
+    android:padding="12dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -18,6 +17,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_name"
+            android:textColor="@color/ki2_text_primary"
             android:textSize="20sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
@@ -39,7 +39,9 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/summary_preference_overlay_opacity" />
+        android:paddingTop="8dp"
+        android:text="@string/summary_preference_overlay_opacity"
+        android:textColor="@color/ki2_text_secondary" />
 
     <com.google.android.material.slider.Slider
         android:id="@+id/slider_overlay_opacity"
@@ -63,11 +65,10 @@
             android:layout_gravity="end"
             android:layout_marginTop="5dp"
             android:background="?attr/selectableItemBackground"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="5dp"
-            android:text="@string/text_cancel" />
+            android:minHeight="56dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/text_cancel"
+            android:textColor="@color/ki2_accent" />
 
         <Button
             android:id="@+id/button_overlay_opacity_ok"
@@ -77,13 +78,11 @@
             android:layout_gravity="end"
             android:layout_marginTop="5dp"
             android:background="?attr/selectableItemBackground"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="5dp"
-            android:text="@string/text_ok" />
+            android:minHeight="56dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/text_ok"
+            android:textColor="@color/ki2_accent" />
 
     </LinearLayout>
-
 
 </LinearLayout>

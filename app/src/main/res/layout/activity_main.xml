@@ -3,18 +3,22 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/ki2_bg">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="@color/ki2_surface"
+        app:elevation="0dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/hh_yellow"
-            android:orientation="vertical">
+            android:background="@color/ki2_surface"
+            android:orientation="vertical"
+            android:paddingBottom="4dp">
 
             <TextView
                 android:id="@+id/textview_main_title"
@@ -22,11 +26,11 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
                 android:includeFontPadding="false"
-                android:padding="0dp"
+                android:paddingTop="4dp"
                 android:text="@string/app_name"
                 android:textAlignment="center"
-                android:textColor="@color/black"
-                android:textSize="50sp"
+                android:textColor="@color/ki2_text_primary"
+                android:textSize="44sp"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
@@ -35,24 +39,27 @@
                 android:layout_height="wrap_content"
                 android:text="@string/text_main_message"
                 android:textAlignment="center"
-                android:textColor="@color/black"
+                android:textColor="@color/ki2_text_secondary"
                 app:layout_constraintTop_toBottomOf="@id/textview_main_title" />
 
             <TextView
                 android:id="@+id/textview_main_version"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/ki2_text_secondary"
+                android:textSize="12sp"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                android:padding="2dp"
                 tools:text="DEV" />
 
             <androidx.fragment.app.FragmentContainerView
                 android:id="@+id/container_update_overlay"
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
-                tools:layout="@layout/fragment_update_overlay"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:layout_height="64dp"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:layout="@layout/fragment_update_overlay" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -60,11 +67,15 @@
             android:id="@+id/tabs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:tabIndicatorColor="@color/hh_black"
+            android:background="@color/ki2_surface"
+            android:minHeight="56dp"
+            app:tabIconTint="@color/mtrl_tabs_icon_color_selector"
+            app:tabIndicatorColor="@color/ki2_accent"
+            app:tabIndicatorHeight="3dp"
             app:tabInlineLabel="true"
             app:tabMode="scrollable"
-            app:tabSelectedTextColor="@color/hh_black"
-            app:tabTextColor="@color/grey">
+            app:tabSelectedTextColor="@color/ki2_accent"
+            app:tabTextColor="@color/ki2_text_secondary">
 
             <com.google.android.material.tabs.TabItem
                 android:layout_width="wrap_content"
@@ -79,11 +90,18 @@
                 android:text="@string/text_settings" />
 
         </com.google.android.material.tabs.TabLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ki2_line" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/ki2_bg"
         android:fillViewport="true"
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
 
@@ -94,16 +112,15 @@
 
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
             android:id="@+id/button_back"
+            style="@style/Ki2BackFab"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
             android:clickable="true"
             android:contentDescription="@string/text_back"
-            app:collapsedSize="50dp"
             app:icon="@drawable/ic_back"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlayLeftSide" />
+            app:layout_constraintStart_toStartOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

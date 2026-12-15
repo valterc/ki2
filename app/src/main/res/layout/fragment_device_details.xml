@@ -4,15 +4,16 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/grey_100"
+    android:background="@color/ki2_bg"
     tools:context=".fragments.devices.details.DeviceDetailsFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintlayout_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/hh_dark_blue"
-        android:paddingHorizontal="10dp"
+        android:background="@color/ki2_surface"
+        android:minHeight="56dp"
+        android:paddingHorizontal="14dp"
         android:paddingVertical="10dp"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -20,23 +21,23 @@
             android:id="@+id/imageview_device_details_icon"
             android:layout_width="26dp"
             android:layout_height="26dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="2dp"
             android:contentDescription="@string/text_sensor"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_di2"
-            app:tint="@color/white" />
+            app:tint="@color/ki2_accent" />
 
         <TextView
             android:id="@+id/textview_device_details_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="12dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/white"
+            android:textColor="@color/ki2_text_primary"
             android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -47,27 +48,35 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <View
+        android:id="@+id/divider_device_details_header"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/ki2_line"
+        app:layout_constraintTop_toBottomOf="@id/constraintlayout_header" />
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingBottom="80dp"
+        android:paddingBottom="84dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/constraintlayout_header">
+        app:layout_constraintTop_toBottomOf="@id/divider_device_details_header">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="10dp">
 
             <GridLayout
                 android:id="@+id/gridview_device_details_connection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/white"
+                android:background="@drawable/ki2_bg_card"
                 android:columnCount="2"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
+                android:paddingVertical="12dp"
                 android:rowCount="2">
 
                 <LinearLayout
@@ -78,13 +87,13 @@
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill"
                     android:orientation="vertical"
-                    android:paddingHorizontal="20dp">
+                    android:paddingHorizontal="16dp">
 
                     <TextView
                         android:id="@+id/textview_device_details_connection_status"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/hh_black"
+                        android:textColor="@color/ki2_text_primary"
                         android:textStyle="bold"
                         tools:text="Connecting..." />
 
@@ -92,7 +101,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/text_connection_status"
-                        android:textColor="@color/hh_light_grey"
+                        android:textColor="@color/ki2_text_secondary"
                         android:textSize="13sp" />
 
                 </LinearLayout>
@@ -105,128 +114,134 @@
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill"
                     android:orientation="vertical"
-                    android:paddingHorizontal="20dp">
+                    android:paddingHorizontal="16dp">
 
                     <TextView
                         android:id="@+id/textview_device_details_signal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/text_na"
-                        android:textColor="@color/hh_black"
+                        android:textColor="@color/ki2_text_primary"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/text_signal"
-                        android:textColor="@color/hh_light_grey"
+                        android:textColor="@color/ki2_text_secondary"
                         android:textSize="13sp" />
 
                 </LinearLayout>
-
 
             </GridLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/grey_100"
+                android:background="@color/ki2_bg"
                 android:baselineAligned="false"
                 android:orientation="vertical"
-                android:paddingVertical="5dp">
+                android:paddingTop="12dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingHorizontal="20dp"
-                    android:paddingVertical="5dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingBottom="6dp"
                     android:text="@string/text_manage_device"
-                    android:textColor="@color/hh_dark_blue"
-                    android:textSize="14sp" />
+                    android:textColor="@color/ki2_text_secondary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="1dp"
-                    android:background="@color/white">
+                    android:background="@drawable/ki2_bg_card"
+                    android:orientation="vertical">
 
                     <com.google.android.material.checkbox.MaterialCheckBox
                         android:id="@+id/checkbox_device_details_enabled"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:background="?attr/selectableItemBackground"
                         android:button="@null"
                         android:drawableEnd="?android:attr/listChoiceIndicatorMultiple"
                         android:focusable="false"
                         android:focusableInTouchMode="false"
-                        android:paddingHorizontal="20dp"
-                        android:text="@string/text_enabled" />
+                        android:minHeight="56dp"
+                        android:paddingHorizontal="16dp"
+                        android:text="@string/text_enabled"
+                        android:textColor="@color/ki2_text_primary" />
 
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="1dp"
-                    android:background="@color/white">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ki2_line" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_device_details_reconnect"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:backgroundTint="@color/white"
+                        android:background="?attr/selectableItemBackground"
                         android:contentDescription="@string/text_reconnect"
                         android:enabled="false"
                         android:focusable="false"
                         android:focusableInTouchMode="false"
+                        android:minHeight="56dp"
+                        android:paddingHorizontal="16dp"
                         android:text="@string/text_reconnect"
                         android:textAlignment="viewStart"
                         android:textAllCaps="false"
-                        app:icon="@drawable/ic_refresh" />
-                </LinearLayout>
+                        android:textColor="@color/ki2_row_text_color"
+                        app:icon="@drawable/ic_refresh"
+                        app:iconPadding="12dp"
+                        app:iconTint="@color/ki2_row_text_color" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="1dp"
-                    android:background="@color/white">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ki2_line" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_device_details_rename"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:backgroundTint="@color/white"
+                        android:background="?attr/selectableItemBackground"
                         android:focusable="false"
                         android:focusableInTouchMode="false"
+                        android:minHeight="56dp"
+                        android:paddingHorizontal="16dp"
                         android:text="@string/text_rename"
                         android:textAlignment="viewStart"
                         android:textAllCaps="false"
-                        app:icon="@drawable/ic_edit" />
-                </LinearLayout>
+                        android:textColor="@color/ki2_row_text_color"
+                        app:icon="@drawable/ic_edit"
+                        app:iconPadding="12dp"
+                        app:iconTint="@color/ki2_row_text_color" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/white">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ki2_line" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_device_details_remove"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:backgroundTint="@color/white"
+                        android:background="?attr/selectableItemBackground"
                         android:enabled="false"
                         android:focusable="false"
                         android:focusableInTouchMode="false"
-                        android:paddingVertical="0dp"
+                        android:minHeight="56dp"
+                        android:paddingHorizontal="16dp"
                         android:text="@string/text_remove"
                         android:textAlignment="viewStart"
                         android:textAllCaps="false"
-                        android:textColor="@color/red_faded"
+                        android:textColor="@color/ki2_remove_text_color"
                         app:icon="@drawable/ic_delete"
-                        app:iconTint="@color/red_faded" />
+                        app:iconPadding="12dp"
+                        app:iconTint="@color/ki2_remove_text_color" />
+
                 </LinearLayout>
 
             </LinearLayout>
@@ -234,79 +249,80 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/grey_100"
+                android:background="@color/ki2_bg"
                 android:baselineAligned="false"
                 android:orientation="vertical"
-                android:paddingVertical="5dp">
+                android:paddingTop="12dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingHorizontal="20dp"
-                    android:paddingVertical="5dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingBottom="6dp"
                     android:text="@string/text_settings"
-                    android:textColor="@color/hh_dark_blue"
-                    android:textSize="14sp" />
+                    android:textColor="@color/ki2_text_secondary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="1dp"
-                    android:background="@color/white">
+                    android:background="@drawable/ki2_bg_card"
+                    android:orientation="vertical">
 
                     <com.google.android.material.checkbox.MaterialCheckBox
                         android:id="@+id/checkbox_device_details_switch_only"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:background="?attr/selectableItemBackground"
                         android:button="@null"
                         android:drawableEnd="?android:attr/listChoiceIndicatorMultiple"
                         android:focusable="false"
                         android:focusableInTouchMode="false"
-                        android:paddingHorizontal="20dp"
-                        android:text="@string/text_switches_only" />
+                        android:minHeight="56dp"
+                        android:paddingHorizontal="16dp"
+                        android:text="@string/text_switches_only"
+                        android:textColor="@color/ki2_text_primary" />
 
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="1dp"
-                    android:background="@color/white"
-                    android:orientation="vertical">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ki2_line" />
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/constrainglayout_device_details_gearing"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:backgroundTint="@color/white"
+                        android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="false"
-                        android:focusableInTouchMode="false">
+                        android:focusableInTouchMode="false"
+                        android:minHeight="56dp"
+                        android:paddingVertical="8dp">
 
                         <TextView
+                            android:id="@+id/textview_device_details_gearing_label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:paddingHorizontal="20dp"
-                            android:paddingTop="10dp"
+                            android:paddingHorizontal="16dp"
                             android:text="@string/text_gearing"
-                            android:textColor="@color/black"
+                            android:textColor="@color/ki2_text_primary"
                             android:textSize="14sp"
                             app:layout_constraintBottom_toTopOf="@id/textview_device_details_gearing"
-                            app:layout_constraintStart_toStartOf="parent" />
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
 
                         <TextView
                             android:id="@+id/textview_device_details_gearing"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:paddingHorizontal="20dp"
-                            android:paddingBottom="10dp"
+                            android:paddingHorizontal="16dp"
                             android:text="@string/text_detect_automatically"
-                            android:textColor="@color/hh_faded_gray"
+                            android:textColor="@color/ki2_text_secondary"
                             android:textSize="13sp"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintStart_toStartOf="parent" />
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/textview_device_details_gearing_label" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -318,174 +334,528 @@
                 android:id="@+id/linearlayout_device_details_data"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/white"
+                android:background="@color/ki2_bg"
                 android:orientation="vertical"
+                android:paddingTop="12dp"
                 android:visibility="gone"
                 tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="6dp"
+                    android:paddingBottom="6dp"
+                    android:text="@string/text_device_details"
+                    android:textColor="@color/ki2_text_secondary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/grey_100"
-                    android:baselineAligned="false"
+                    android:background="@drawable/ki2_bg_card"
+                    android:orientation="vertical">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="12dp"
+                            app:layout_constraintLeft_toLeftOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <TextView
+                                android:id="@+id/textview_device_details_battery"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="10dp"
+                                android:gravity="center_vertical"
+                                android:textColor="@color/ki2_battery_color"
+                                android:textStyle="bold"
+                                app:drawableEndCompat="@drawable/ic_battery_5"
+                                app:drawableTint="@color/ki2_battery_color"
+                                tools:text="80%" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/text_shifting_battery"
+                                android:textColor="@color/ki2_text_secondary"
+                                android:textSize="13sp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/linearlayout_device_details_waiting_data_battery"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="@color/ki2_surface"
+                            android:gravity="center_horizontal"
+                            android:visibility="visible"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintLeft_toLeftOf="parent"
+                            app:layout_constraintRight_toRightOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:visibility="gone">
+
+                            <com.google.android.material.progressindicator.CircularProgressIndicator
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:indeterminate="true"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="0dp"
+                                app:indicatorColor="@color/ki2_accent"
+                                app:indicatorSize="24dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:paddingHorizontal="15dp"
+                                android:text="@string/text_waiting_for_data"
+                                android:textColor="@color/ki2_text_secondary" />
+
+                        </LinearLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ki2_line" />
+
+                    <LinearLayout
+                        android:id="@+id/linearlayout_device_details_wireless_switch_batteries"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:id="@+id/gridview_device_details_manufacturer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:columnCount="2"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="12dp"
+                            android:rowCount="3"
+                            app:layout_constraintLeft_toLeftOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="5dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/textview_device_details_manufacturer_name"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/ki2_text_primary"
+                                    android:textStyle="bold"
+                                    tools:text="Test Manufacturer" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/text_manufacturer"
+                                    android:textColor="@color/ki2_text_secondary"
+                                    android:textSize="13sp" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:baselineAligned="false">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:paddingTop="5dp">
+
+                                    <TextView
+                                        android:id="@+id/textview_device_details_serial_number"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/ki2_text_primary"
+                                        android:textStyle="bold"
+                                        tools:text="100000000" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/text_serial_number"
+                                        android:textColor="@color/ki2_text_secondary"
+                                        android:textSize="13sp" />
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:paddingTop="5dp">
+
+                                    <TextView
+                                        android:id="@+id/textview_device_details_model"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/ki2_text_primary"
+                                        android:textStyle="bold"
+                                        tools:text="Test Model" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/text_model"
+                                        android:textColor="@color/ki2_text_secondary"
+                                        android:textSize="13sp" />
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:paddingTop="5dp">
+
+                                    <TextView
+                                        android:id="@+id/textview_device_details_software_version"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/ki2_text_primary"
+                                        android:textStyle="bold"
+                                        tools:text="1000" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/text_software_version"
+                                        android:textColor="@color/ki2_text_secondary"
+                                        android:textSize="13sp" />
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:paddingTop="5dp">
+
+                                    <TextView
+                                        android:id="@+id/textview_device_details_hardware_version"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/ki2_text_primary"
+                                        android:textStyle="bold"
+                                        tools:text="1000" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/text_hardware_version"
+                                        android:textColor="@color/ki2_text_secondary"
+                                        android:textSize="13sp" />
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/linearlayout_device_details_waiting_data_manufacturer"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="@color/ki2_surface"
+                            android:gravity="center_horizontal"
+                            android:visibility="visible"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintLeft_toLeftOf="parent"
+                            app:layout_constraintRight_toRightOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:visibility="gone">
+
+                            <com.google.android.material.progressindicator.CircularProgressIndicator
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:indeterminate="true"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="0dp"
+                                app:indicatorColor="@color/ki2_accent"
+                                app:indicatorSize="24dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:paddingHorizontal="15dp"
+                                android:text="@string/text_waiting_for_data"
+                                android:textColor="@color/ki2_text_secondary" />
+
+                        </LinearLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ki2_line" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="12dp"
+                            app:layout_constraintLeft_toLeftOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <com.valterc.ki2.views.DrivetrainView
+                                android:id="@+id/drivetrainview_device_details_gears"
+                                android:layout_width="match_parent"
+                                android:layout_height="140dp"
+                                android:textColor="@color/ki2_text_primary"
+                                android:textSize="12sp"
+                                app:chainColor="@color/ki2_text_primary"
+                                app:drivetrainColor="@color/ki2_text_secondary"
+                                app:frontGear="2"
+                                app:frontGearMax="2"
+                                app:rearGear="5"
+                                app:rearGearMax="11"
+                                app:selectedGearColor="@color/ki2_accent" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:baselineAligned="false"
+                                android:paddingTop="15dp">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:paddingTop="5dp">
+
+                                    <TextView
+                                        android:id="@+id/textview_device_details_rear_gear"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/ki2_text_primary"
+                                        android:textStyle="bold"
+                                        tools:text="05/11" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/text_rear_gear"
+                                        android:textColor="@color/ki2_text_secondary"
+                                        android:textSize="13sp" />
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:paddingTop="5dp">
+
+                                    <TextView
+                                        android:id="@+id/textview_device_details_front_gear"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/ki2_text_primary"
+                                        android:textStyle="bold"
+                                        tools:text="01/02" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/text_front_gear"
+                                        android:textColor="@color/ki2_text_secondary"
+                                        android:textSize="13sp" />
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:baselineAligned="false"
+                                android:gravity="center_vertical"
+                                android:paddingTop="15dp">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:paddingTop="5dp">
+
+                                    <TextView
+                                        android:id="@+id/textview_device_details_shifting_mode"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/ki2_text_primary"
+                                        android:textStyle="bold"
+                                        tools:text="S1" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/text_shifting_mode"
+                                        android:textColor="@color/ki2_text_secondary"
+                                        android:textSize="13sp" />
+
+                                </LinearLayout>
+
+                                <Button
+                                    android:id="@+id/button_device_details_change_shifting_mode"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:backgroundTint="@color/ki2_accent"
+                                    android:focusable="false"
+                                    android:focusableInTouchMode="false"
+                                    android:minHeight="56dp"
+                                    android:text="@string/text_change_mode"
+                                    android:textColor="@color/ki2_accent_on" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/linearlayout_device_details_waiting_data_shifting"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="@color/ki2_surface"
+                            android:gravity="center_horizontal"
+                            android:visibility="visible"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintLeft_toLeftOf="parent"
+                            app:layout_constraintRight_toRightOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:visibility="gone">
+
+                            <com.google.android.material.progressindicator.CircularProgressIndicator
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:indeterminate="true"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="0dp"
+                                app:indicatorColor="@color/ki2_accent"
+                                app:indicatorSize="24dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:paddingHorizontal="15dp"
+                                android:text="@string/text_waiting_for_data"
+                                android:textColor="@color/ki2_text_secondary" />
+
+                        </LinearLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingVertical="5dp">
+                    android:paddingTop="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="5dp"
-                        android:text="@string/text_device_details"
-                        android:textColor="@color/hh_dark_blue"
-                        android:textSize="14sp" />
+                        android:paddingHorizontal="6dp"
+                        android:text="@string/text_d_fly_channel_status"
+                        android:textColor="@color/ki2_text_secondary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-                </LinearLayout>
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/text_d_fly_channel_press"
+                        android:textColor="@color/ki2_text_secondary"
+                        android:textSize="13sp" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="@drawable/ki2_bg_card"
                         android:orientation="vertical"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
-
-                        <TextView
-                            android:id="@+id/textview_device_details_battery"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:drawablePadding="10dp"
-                            android:gravity="center_vertical"
-                            android:textColor="@color/hh_black"
-                            android:textStyle="bold"
-                            app:drawableEndCompat="@drawable/ic_battery_5"
-                            app:drawableTint="@color/hh_green"
-                            tools:text="80%" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/text_shifting_battery"
-                            android:textColor="@color/hh_light_grey"
-                            android:textSize="13sp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearlayout_device_details_waiting_data_battery"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:background="@android:color/white"
-                        android:gravity="center_horizontal"
-                        android:visibility="visible"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:visibility="gone">
-
-                        <com.google.android.material.progressindicator.CircularProgressIndicator
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:indeterminate="true"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="0dp"
-                            app:indicatorColor="?colorSecondary"
-                            app:indicatorSize="24dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:paddingHorizontal="15dp"
-                            android:text="@string/text_waiting_for_data" />
-
-                    </LinearLayout>
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/hh_divider_color" />
-
-                <LinearLayout
-                    android:id="@+id/linearlayout_device_details_wireless_switch_batteries"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <LinearLayout
-                        android:id="@+id/gridview_device_details_manufacturer"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:columnCount="2"
-                        android:orientation="vertical"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp"
-                        android:rowCount="3"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="5dp"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/textview_device_details_manufacturer_name"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/hh_black"
-                                android:textStyle="bold"
-                                tools:text="Test Manufacturer" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/text_manufacturer"
-                                android:textColor="@color/hh_light_grey"
-                                android:textSize="13sp" />
-
-                        </LinearLayout>
+                        android:paddingVertical="4dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:baselineAligned="false">
+                            android:baselineAligned="false"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="8dp">
 
                             <LinearLayout
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="5dp"
                                 android:layout_weight="1"
                                 android:orientation="vertical"
                                 android:paddingTop="5dp">
 
                                 <TextView
-                                    android:id="@+id/textview_device_details_serial_number"
+                                    android:id="@+id/textview_device_details_switch_ch1"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:textColor="@color/hh_black"
-                                    android:textStyle="bold"
-                                    tools:text="100000000" />
+                                    android:text="@string/dash"
+                                    android:textColor="@color/ki2_text_primary"
+                                    android:textStyle="bold" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/text_serial_number"
-                                    android:textColor="@color/hh_light_grey"
+                                    android:text="@string/text_dfly_ch1"
+                                    android:textColor="@color/ki2_text_secondary"
                                     android:textSize="13sp" />
 
                             </LinearLayout>
@@ -493,24 +863,23 @@
                             <LinearLayout
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="5dp"
                                 android:layout_weight="1"
                                 android:orientation="vertical"
                                 android:paddingTop="5dp">
 
                                 <TextView
-                                    android:id="@+id/textview_device_details_model"
+                                    android:id="@+id/textview_device_details_switch_ch2"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:textColor="@color/hh_black"
-                                    android:textStyle="bold"
-                                    tools:text="Test Model" />
+                                    android:text="@string/dash"
+                                    android:textColor="@color/ki2_text_primary"
+                                    android:textStyle="bold" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/text_model"
-                                    android:textColor="@color/hh_light_grey"
+                                    android:text="@string/text_dfly_ch2"
+                                    android:textColor="@color/ki2_text_secondary"
                                     android:textSize="13sp" />
 
                             </LinearLayout>
@@ -521,7 +890,9 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:baselineAligned="false"
-                            android:orientation="horizontal">
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="8dp">
 
                             <LinearLayout
                                 android:layout_width="0dp"
@@ -531,18 +902,18 @@
                                 android:paddingTop="5dp">
 
                                 <TextView
-                                    android:id="@+id/textview_device_details_software_version"
+                                    android:id="@+id/textview_device_details_switch_ch3"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:textColor="@color/hh_black"
-                                    android:textStyle="bold"
-                                    tools:text="1000" />
+                                    android:text="@string/dash"
+                                    android:textColor="@color/ki2_text_primary"
+                                    android:textStyle="bold" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/text_software_version"
-                                    android:textColor="@color/hh_light_grey"
+                                    android:text="@string/text_dfly_ch3"
+                                    android:textColor="@color/ki2_text_secondary"
                                     android:textSize="13sp" />
 
                             </LinearLayout>
@@ -555,379 +926,27 @@
                                 android:paddingTop="5dp">
 
                                 <TextView
-                                    android:id="@+id/textview_device_details_hardware_version"
+                                    android:id="@+id/textview_device_details_switch_ch4"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:textColor="@color/hh_black"
-                                    android:textStyle="bold"
-                                    tools:text="1000" />
+                                    android:text="@string/dash"
+                                    android:textColor="@color/ki2_text_primary"
+                                    android:textStyle="bold" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/text_hardware_version"
-                                    android:textColor="@color/hh_light_grey"
+                                    android:text="@string/text_dfly_ch4"
+                                    android:textColor="@color/ki2_text_secondary"
                                     android:textSize="13sp" />
 
                             </LinearLayout>
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearlayout_device_details_waiting_data_manufacturer"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:background="@android:color/white"
-                        android:gravity="center_horizontal"
-                        android:visibility="visible"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:visibility="gone">
-
-                        <com.google.android.material.progressindicator.CircularProgressIndicator
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:indeterminate="true"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="0dp"
-                            app:indicatorColor="?colorSecondary"
-                            app:indicatorSize="24dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:paddingHorizontal="15dp"
-                            android:text="@string/text_waiting_for_data" />
-
-                    </LinearLayout>
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/hh_divider_color" />
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
-
-                        <com.valterc.ki2.views.DrivetrainView
-                            android:id="@+id/drivetrainview_device_details_gears"
-                            android:layout_width="match_parent"
-                            android:layout_height="140dp"
-                            android:textColor="@color/hh_black"
-                            android:textSize="12sp"
-                            app:frontGear="2"
-                            app:frontGearMax="2"
-                            app:rearGear="5"
-                            app:rearGearMax="11" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:baselineAligned="false"
-                            android:paddingTop="15dp">
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical"
-                                android:paddingTop="5dp">
-
-                                <TextView
-                                    android:id="@+id/textview_device_details_rear_gear"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textColor="@color/hh_black"
-                                    android:textStyle="bold"
-                                    tools:text="05/11" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/text_rear_gear"
-                                    android:textColor="@color/hh_light_grey"
-                                    android:textSize="13sp" />
-
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical"
-                                android:paddingTop="5dp">
-
-                                <TextView
-                                    android:id="@+id/textview_device_details_front_gear"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textColor="@color/hh_black"
-                                    android:textStyle="bold"
-                                    tools:text="01/02" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/text_front_gear"
-                                    android:textColor="@color/hh_light_grey"
-                                    android:textSize="13sp" />
-
-                            </LinearLayout>
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:baselineAligned="false"
-                            android:paddingTop="15dp">
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical"
-                                android:paddingTop="5dp">
-
-                                <TextView
-                                    android:id="@+id/textview_device_details_shifting_mode"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textColor="@color/hh_black"
-                                    android:textStyle="bold"
-                                    tools:text="S1" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/text_shifting_mode"
-                                    android:textColor="@color/hh_light_grey"
-                                    android:textSize="13sp" />
-
-                            </LinearLayout>
-
-                            <Button
-                                android:id="@+id/button_device_details_change_shifting_mode"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:backgroundTint="@color/hh_light_blue"
-                                android:focusable="false"
-                                android:focusableInTouchMode="false"
-                                android:text="@string/text_change_mode" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearlayout_device_details_waiting_data_shifting"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:background="@android:color/white"
-                        android:gravity="center_horizontal"
-                        android:visibility="visible"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:visibility="gone">
-
-                        <com.google.android.material.progressindicator.CircularProgressIndicator
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:indeterminate="true"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="0dp"
-                            app:indicatorColor="?colorSecondary"
-                            app:indicatorSize="24dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:paddingHorizontal="15dp"
-                            android:text="@string/text_waiting_for_data" />
-
-                    </LinearLayout>
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/hh_divider_color" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp"
-                        android:background="@color/grey_100">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/text_d_fly_channel_status"
-                            android:textColor="@color/hh_dark_blue"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/text_d_fly_channel_press"
-                            android:textColor="@color/hh_light_grey"
-                            android:textSize="13sp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:baselineAligned="false"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:paddingTop="5dp">
-
-                            <TextView
-                                android:id="@+id/textview_device_details_switch_ch1"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/dash"
-                                android:textColor="@color/hh_black"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/text_dfly_ch1"
-                                android:textColor="@color/hh_light_grey"
-                                android:textSize="13sp" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:paddingTop="5dp">
-
-                            <TextView
-                                android:id="@+id/textview_device_details_switch_ch2"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/dash"
-                                android:textColor="@color/hh_black"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/text_dfly_ch2"
-                                android:textColor="@color/hh_light_grey"
-                                android:textSize="13sp" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:baselineAligned="false"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:paddingTop="5dp">
-
-                            <TextView
-                                android:id="@+id/textview_device_details_switch_ch3"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/dash"
-                                android:textColor="@color/hh_black"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/text_dfly_ch3"
-                                android:textColor="@color/hh_light_grey"
-                                android:textSize="13sp" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:paddingTop="5dp">
-
-                            <TextView
-                                android:id="@+id/textview_device_details_switch_ch4"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/dash"
-                                android:textColor="@color/hh_black"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/text_dfly_ch4"
-                                android:textColor="@color/hh_light_grey"
-                                android:textSize="13sp" />
 
                         </LinearLayout>
 
                     </LinearLayout>
 
                 </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/hh_divider_color" />
 
             </LinearLayout>
 

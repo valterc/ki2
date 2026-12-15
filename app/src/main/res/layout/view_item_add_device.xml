@@ -1,29 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/ki2_bg_card"
+    android:minHeight="72dp"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="8dp">
 
     <ImageView
         android:id="@+id/imageview_add_device_item_icon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="4dp"
         android:layout_marginTop="2dp"
+        android:contentDescription="@string/text_sensor"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/ic_memory"
-        android:contentDescription="@string/text_sensor" />
+        app:tint="@color/ki2_accent" />
 
     <TextView
         android:id="@+id/textview_add_device_item_name"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:textColor="@color/hh_black"
+        android:layout_marginHorizontal="12dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/ki2_text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_add_device_item_add"
         app:layout_constraintStart_toEndOf="@+id/imageview_add_device_item_icon"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Device Name" />
@@ -32,9 +43,10 @@
         android:id="@+id/button_add_device_item_add"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="10dp"
+        android:minHeight="56dp"
         android:text="@string/text_add"
-        app:backgroundTint="@color/hh_yellow"
+        android:textColor="@color/ki2_accent_on"
+        app:backgroundTint="@color/ki2_accent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

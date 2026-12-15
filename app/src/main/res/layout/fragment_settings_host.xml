@@ -2,4 +2,5 @@
     android:id="@+id/fragmentcontainerview_settings"
     android:name="com.valterc.ki2.fragments.settings.SettingsFragment"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" />
+    android:layout_height="match_parent"
+    android:background="@color/ki2_bg" />

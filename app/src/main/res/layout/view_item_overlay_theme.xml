@@ -3,10 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/ki2_bg_card"
     android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:minHeight="72dp"
     android:orientation="vertical"
-    android:padding="5dp">
+    android:padding="10dp">
 
     <LinearLayout
         android:id="@+id/viewstub_overlay_theme_view_container"
@@ -21,6 +25,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="5dp"
+        android:textColor="@color/ki2_text_primary"
         tools:text="Dark overlay" />
 
 </LinearLayout>

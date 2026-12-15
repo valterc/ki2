@@ -4,36 +4,45 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ki2_bg"
     android:orientation="vertical"
-    android:paddingHorizontal="15dp"
+    android:paddingHorizontal="14dp"
     tools:context=".fragments.update.UpdateFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="10dp">
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_name"
-            android:textSize="34sp" />
+            android:textColor="@color/ki2_text_primary"
+            android:textSize="34sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="end"
             android:text="@string/text_update"
-            android:textColor="@color/hh_grey"
+            android:textColor="@color/ki2_text_secondary"
             android:textSize="34sp" />
 
     </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/ki2_line" />
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingBottom="80dp">
+        android:paddingBottom="84dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -41,9 +50,11 @@
             android:orientation="vertical">
 
             <LinearLayout
+                style="@style/Ki2Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="10dp"
+                android:layout_marginVertical="12dp"
+                android:gravity="center_vertical"
                 android:orientation="vertical">
 
                 <LinearLayout
@@ -53,13 +64,15 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/text_header_current_version" />
+                        android:text="@string/text_header_current_version"
+                        android:textColor="@color/ki2_text_secondary" />
 
                     <TextView
                         android:id="@+id/textview_update_current_version"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:paddingHorizontal="5dp"
+                        android:paddingHorizontal="6dp"
+                        android:textColor="@color/ki2_text_primary"
                         android:textStyle="bold"
                         tools:text="0.1" />
 
@@ -69,18 +82,21 @@
                     android:id="@+id/linearlayout_update_new_version"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
                     android:visibility="gone">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/text_header_new_version" />
+                        android:text="@string/text_header_new_version"
+                        android:textColor="@color/ki2_text_secondary" />
 
                     <TextView
                         android:id="@+id/textview_update_new_version"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:paddingHorizontal="5dp"
+                        android:paddingHorizontal="6dp"
+                        android:textColor="@color/ki2_accent"
                         android:textStyle="bold"
                         tools:text="0.1" />
 
@@ -102,7 +118,7 @@
                     android:layout_gravity="center"
                     android:indeterminate="true"
                     android:paddingVertical="10dp"
-                    app:indicatorColor="?colorSecondary"
+                    app:indicatorColor="@color/ki2_accent"
                     app:indicatorSize="36dp" />
 
                 <TextView
@@ -110,9 +126,8 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/text_checking_for_updates"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    android:textColor="@color/ki2_text_primary"
+                    android:textStyle="bold" />
 
             </LinearLayout>
 
@@ -127,6 +142,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/text_update_available"
+                    android:textColor="@color/ki2_text_primary"
                     android:textStyle="bold" />
 
                 <Button
@@ -134,10 +150,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="10dp"
-                    android:backgroundTint="@color/hh_light_blue"
+                    android:backgroundTint="@color/ki2_accent"
                     android:contentDescription="@string/text_update_ki2"
+                    android:minHeight="56dp"
                     android:text="@string/text_update_ki2"
-                    app:icon="@drawable/ic_update" />
+                    android:textColor="@color/ki2_accent_on"
+                    app:icon="@drawable/ic_update"
+                    app:iconTint="@color/ki2_accent_on" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -146,13 +165,15 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/text_header_new_version" />
+                        android:text="@string/text_header_new_version"
+                        android:textColor="@color/ki2_text_secondary" />
 
                     <TextView
                         android:id="@+id/textview_update_available_new_version"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingHorizontal="5dp"
+                        android:textColor="@color/ki2_text_primary"
                         android:textStyle="bold"
                         tools:text="0.1" />
 
@@ -165,13 +186,15 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/text_header_release_date" />
+                        android:text="@string/text_header_release_date"
+                        android:textColor="@color/ki2_text_secondary" />
 
                     <TextView
                         android:id="@+id/textview_update_release_date"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingHorizontal="5dp"
+                        android:textColor="@color/ki2_text_primary"
                         android:textStyle="bold"
                         tools:text="2022/12/31" />
 
@@ -180,20 +203,25 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/text_header_details" />
+                        android:paddingBottom="4dp"
+                        android:text="@string/text_header_details"
+                        android:textColor="@color/ki2_text_secondary" />
 
                     <TextView
                         android:id="@+id/textview_update_release_details"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/white_100"
+                        android:background="@drawable/ki2_bg_card"
+                        android:padding="12dp"
                         android:scrollbars="vertical"
                         android:scrollHorizontally="false"
+                        android:textColor="@color/ki2_text_primary"
                         tools:text="2022/12/31" />
 
                 </LinearLayout>
@@ -217,6 +245,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/text_updating"
+                        android:textColor="@color/ki2_text_primary"
                         android:textStyle="bold" />
 
                     <TextView
@@ -224,6 +253,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="end"
+                        android:textColor="@color/ki2_text_primary"
                         tools:text="33%" />
 
                 </LinearLayout>
@@ -236,15 +266,15 @@
                     android:max="100"
                     android:paddingVertical="10dp"
                     android:progress="33"
-                    app:indicatorColor="@color/hh_dark_blue"
-                    app:trackColor="@color/hh_grey" />
+                    app:indicatorColor="@color/ki2_accent"
+                    app:trackColor="@color/ki2_line" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
                     android:text="@string/text_update_accept_prompts"
-                    android:textColor="@color/hh_faded_gray" />
+                    android:textColor="@color/ki2_text_secondary" />
 
             </LinearLayout>
 
@@ -261,10 +291,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:backgroundTint="@color/hh_light_blue"
+                    android:backgroundTint="@color/ki2_accent"
                     android:contentDescription="@string/text_check_for_updates"
+                    android:minHeight="56dp"
                     android:text="@string/text_check_for_updates"
-                    app:icon="@drawable/ic_update" />
+                    android:textColor="@color/ki2_accent_on"
+                    app:icon="@drawable/ic_update"
+                    app:iconTint="@color/ki2_accent_on" />
 
             </LinearLayout>
 
@@ -282,8 +315,10 @@
                     android:layout_marginBottom="15dp"
                     android:drawablePadding="15dp"
                     android:text="@string/text_unable_to_update"
+                    android:textColor="@color/ki2_battery_critical"
                     android:textStyle="bold"
-                    app:drawableStartCompat="@drawable/ic_close" />
+                    app:drawableStartCompat="@drawable/ic_close"
+                    app:drawableTint="@color/ki2_battery_critical" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -294,12 +329,14 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/text_header_error_prefix" />
+                        android:text="@string/text_header_error_prefix"
+                        android:textColor="@color/ki2_text_secondary" />
 
                     <TextView
                         android:id="@+id/textview_update_error"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:textColor="@color/ki2_text_primary"
                         android:textStyle="bold"
                         tools:text="File not found" />
 
@@ -309,7 +346,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/text_report_problems"
-                    android:textColor="@color/hh_faded_gray"
+                    android:textColor="@color/ki2_text_secondary"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -328,14 +365,16 @@
                     android:layout_marginBottom="15dp"
                     android:drawablePadding="15dp"
                     android:text="@string/text_on_latest_version"
+                    android:textColor="@color/ki2_text_primary"
                     android:textStyle="bold"
-                    app:drawableStartCompat="@drawable/ic_check" />
+                    app:drawableStartCompat="@drawable/ic_check"
+                    app:drawableTint="@color/ki2_battery_ok" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/text_report_problems"
-                    android:textColor="@color/hh_faded_gray"
+                    android:textColor="@color/ki2_text_secondary"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -354,9 +393,10 @@
                     android:layout_marginBottom="15dp"
                     android:drawablePadding="15dp"
                     android:text="@string/text_update_complete"
+                    android:textColor="@color/ki2_battery_ok"
                     android:textStyle="bold"
                     app:drawableStartCompat="@drawable/ic_check"
-                    app:drawableTint="@color/hh_green"/>
+                    app:drawableTint="@color/ki2_battery_ok" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -364,13 +404,14 @@
                     android:layout_marginBottom="15dp"
                     android:drawablePadding="15dp"
                     android:text="@string/text_update_restart"
+                    android:textColor="@color/ki2_text_primary"
                     android:textSize="15sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/text_report_problems"
-                    android:textColor="@color/hh_faded_gray"
+                    android:textColor="@color/ki2_text_secondary"
                     android:textSize="13sp" />
 
             </LinearLayout>

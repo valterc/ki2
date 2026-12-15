@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/hh_yellow_dark"
+    android:background="@color/ki2_surface_variant"
     tools:context=".fragments.update.overlay.UpdateOverlayFragment">
 
     <TextView
@@ -15,7 +15,7 @@
         android:fontFamily="sans-serif-medium"
         android:paddingHorizontal="20dp"
         android:text="@string/app_name"
-        android:textColor="@color/white"
+        android:textColor="@color/ki2_text_primary"
         android:textSize="32sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -28,9 +28,9 @@
         android:gravity="end"
         android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toRightOf="@id/textview_update_overlay_title"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintLeft_toRightOf="@id/textview_update_overlay_title">
+        app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.progressindicator.CircularProgressIndicator
             android:layout_width="wrap_content"
@@ -39,7 +39,7 @@
             android:indeterminate="true"
             android:paddingStart="10dp"
             android:paddingEnd="0dp"
-            app:indicatorColor="@color/white"
+            app:indicatorColor="@color/ki2_accent"
             app:indicatorSize="20dp" />
 
         <TextView
@@ -49,7 +49,7 @@
             android:gravity="center_vertical"
             android:paddingHorizontal="15dp"
             android:text="@string/text_checking_for_updates"
-            android:textColor="@color/white"
+            android:textColor="@color/ki2_text_secondary"
             android:textSize="12sp" />
 
     </LinearLayout>
@@ -61,22 +61,22 @@
         android:gravity="end"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toRightOf="@id/textview_update_overlay_title"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintLeft_toRightOf="@id/textview_update_overlay_title">
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawablePadding="5dp"
             android:layout_gravity="end"
+            android:drawablePadding="5dp"
             android:gravity="center_vertical"
             android:paddingHorizontal="15dp"
             android:text="@string/text_app_up_to_date"
-            android:textColor="@color/white"
+            android:textColor="@color/ki2_text_primary"
             android:textSize="12sp"
             app:drawableStartCompat="@drawable/ic_check"
-            app:drawableTint="@color/hh_green" />
+            app:drawableTint="@color/ki2_battery_ok" />
 
     </LinearLayout>
 
@@ -87,22 +87,22 @@
         android:gravity="end"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toRightOf="@id/textview_update_overlay_title"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintLeft_toRightOf="@id/textview_update_overlay_title">
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawablePadding="5dp"
             android:layout_gravity="end"
+            android:drawablePadding="5dp"
             android:gravity="center_vertical"
             android:paddingHorizontal="15dp"
             android:text="@string/text_unable_to_check_for_updates"
-            android:textColor="@color/white"
+            android:textColor="@color/ki2_text_primary"
             android:textSize="12sp"
             app:drawableStartCompat="@drawable/ic_close"
-            app:drawableTint="@color/hh_red_700" />
+            app:drawableTint="@color/ki2_battery_critical" />
 
     </LinearLayout>
 
@@ -113,21 +113,30 @@
         android:gravity="end"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toRightOf="@id/textview_update_overlay_title"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintLeft_toRightOf="@id/textview_update_overlay_title">
+        app:layout_constraintTop_toTopOf="parent">
 
         <Button
             android:id="@+id/button_update_overlay_update"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:backgroundTint="@color/hh_gears_border_dark"
+            android:layout_marginEnd="15dp"
+            android:backgroundTint="@color/ki2_accent"
             android:contentDescription="@string/text_update_ki2"
+            android:minHeight="56dp"
             android:text="@string/text_update_ki2"
+            android:textColor="@color/ki2_accent_on"
             app:icon="@drawable/ic_update"
-            android:layout_marginEnd="15dp"/>
+            app:iconTint="@color/ki2_accent_on" />
 
     </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/ki2_line"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

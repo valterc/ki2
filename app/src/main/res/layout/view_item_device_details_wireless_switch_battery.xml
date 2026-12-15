@@ -10,8 +10,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingVertical="10dp">
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
 
         <TextView
             android:id="@+id/textview_wireless_switch_battery_level"
@@ -19,25 +19,25 @@
             android:layout_height="wrap_content"
             android:drawablePadding="10dp"
             android:gravity="center_vertical"
-            android:textColor="@color/hh_black"
+            android:textColor="@color/ki2_battery_color"
             android:textStyle="bold"
             app:drawableEndCompat="@drawable/ic_battery_5"
-            app:drawableTint="@color/hh_green"
+            app:drawableTint="@color/ki2_battery_color"
             tools:text="HIGH" />
 
         <TextView
             android:id="@+id/textview_wireless_switch_battery_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/hh_light_grey"
+            android:textColor="@color/ki2_text_secondary"
             android:textSize="13sp"
             tools:text="Left Road Shifter Battery" />
 
     </LinearLayout>
 
-    <LinearLayout
+    <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/hh_divider_color" />
+        android:background="@color/ki2_line" />
 
 </LinearLayout>
