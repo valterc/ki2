@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Halve-pil capsule (28dp bij 56dp hoogte) voor fysieke Karoo-hoekknoppen -->
+    <!-- Half-pill capsule (28dp radius at 56dp height) aligned with physical Karoo edge buttons -->
     <style name="ShapeAppearanceOverlayLeftSide" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">0dp</item>

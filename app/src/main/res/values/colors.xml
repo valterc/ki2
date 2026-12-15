@@ -59,20 +59,20 @@
     <color name="battery_border_dark">#FFD0D0D0</color>
     <color name="battery_background_dark">#70E0E0E0</color>
 
-    <!-- ===== Ki2 dark theme tokens (Karoo 3 neutraal carbon-palet) ===== -->
-    <color name="ki2_bg">#FF000000</color>            <!-- zuiver zwart, vloeit over in Karoo 3 bezel -->
-    <color name="ki2_surface">#FF161616</color>       <!-- neutraal carbon voor kaarten en balken -->
+    <!-- ===== Ki2 dark theme tokens (Karoo 3 neutral carbon palette) ===== -->
+    <color name="ki2_bg">#FF000000</color>            <!-- Pure black background blending into the Karoo 3 bezel -->
+    <color name="ki2_surface">#FF161616</color>       <!-- Neutral carbon surface for cards and bars -->
     <color name="ki2_surface_variant">#FF202020</color>
-    <color name="ki2_line">#FF2E2E2E</color>          <!-- 1dp neutrale randen en dividers -->
-    <color name="ki2_text_primary">#FFFFFFFF</color>  <!-- puur wit voor maximale leesbaarheid buiten -->
+    <color name="ki2_line">#FF2E2E2E</color>          <!-- 1dp neutral borders and dividers -->
+    <color name="ki2_text_primary">#FFFFFFFF</color>  <!-- High-contrast white for outdoor readability -->
     <color name="ki2_text_secondary">#FFA3A3A3</color>
     <color name="ki2_text_disabled">#FF5E5E5E</color>
-    <color name="ki2_accent">#FFF8E400</color>        <!-- = hh_yellow, Hammerhead-geel -->
+    <color name="ki2_accent">#FFF8E400</color>        <!-- Hammerhead yellow (hh_yellow) -->
     <color name="ki2_accent_on">#FF111111</color>
 
     <color name="ki2_battery_ok">@color/hh_success_green_500</color>   <!-- #32E09A -->
-    <color name="ki2_battery_low">@color/hh_orange</color>             <!-- #FD7919, drempel 20% -->
-    <color name="ki2_battery_critical">@color/red_faded</color>        <!-- #E85959, drempel 10% -->
+    <color name="ki2_battery_low">@color/hh_orange</color>             <!-- #FD7919, <20% threshold -->
+    <color name="ki2_battery_critical">@color/red_faded</color>        <!-- #E85959, <10% threshold -->
 
     <color name="ki2_connected">@color/hh_success_green_500</color>
     <color name="ki2_disconnected">@color/ki2_text_disabled</color>

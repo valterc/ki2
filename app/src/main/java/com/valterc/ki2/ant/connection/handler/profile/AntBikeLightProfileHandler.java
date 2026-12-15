@@ -46,6 +46,7 @@ public class AntBikeLightProfileHandler implements IDeviceProfileHandler {
 
     private static final int CONTROLLER_ID = 0x4B;
     private static final long CONNECT_HANDSHAKE_RETRY_MS = 5_000L;
+    private static final long OPTIMISTIC_COMMAND_GRACE_MS = 1_000L;
 
     private final DeviceId deviceId;
     @SuppressWarnings("FieldCanBeLocal")
@@ -65,6 +66,8 @@ public class AntBikeLightProfileHandler implements IDeviceProfileHandler {
     private volatile boolean highLowBeamSupported;
     private volatile boolean hasCommonPageBatteryStatus;
     private volatile long lastConnectHandshakeTimestamp;
+    private volatile long lastCommandTimestamp;
+    private volatile int lastCommandSequenceNumber = -1;
     private int commandSequenceNumber;
 
     public AntBikeLightProfileHandler(
@@ -117,23 +120,30 @@ public class AntBikeLightProfileHandler implements IDeviceProfileHandler {
         boolean radar = ((payload[2] >> 1) & 0x01) == 1;
         int type = (payload[2] >> 2) & 0x07;
         int batteryWarning = (payload[2] >> 5) & 0x07;
+        int echoedSequence = payload[4] & 0xFF;
         int beam = payload[6] & 0x03;
         int mode = (payload[6] >> 2) & 0x3F;
 
         this.reportedLightIndex = lightIndex;
         this.radarSupported = radar;
         this.lightType = type;
-        this.currentBeamState = beam;
-        this.currentModeNumber = mode;
 
-        if (beam != BEAM_OFF && mode != 0) {
-            this.lastActiveModeNumber = mode;
+        long now = System.currentTimeMillis();
+        boolean awaitingRecentCommandAck = lastCommandSequenceNumber >= 0
+                && echoedSequence != lastCommandSequenceNumber
+                && (!pendingAcknowledgedMessages.isEmpty() || (now - lastCommandTimestamp) < OPTIMISTIC_COMMAND_GRACE_MS);
+
+        if (!awaitingRecentCommandAck) {
+            this.currentBeamState = beam;
+            this.currentModeNumber = mode;
+            if (beam != BEAM_OFF && mode != 0) {
+                this.lastActiveModeNumber = mode;
+            }
         }
 
         if (lightIndex > 0) {
             this.assignedLightIndex = lightIndex;
         } else {
-            long now = System.currentTimeMillis();
             if (now - lastConnectHandshakeTimestamp >= CONNECT_HANDSHAKE_RETRY_MS
                     && pendingAcknowledgedMessages.isEmpty()) {
                 lastConnectHandshakeTimestamp = now;
@@ -151,7 +161,7 @@ public class AntBikeLightProfileHandler implements IDeviceProfileHandler {
         deviceConnectionListener.onData(
                 deviceId,
                 DataType.BIKE_LIGHT,
-                new BikeLightInfo(type, radar, beam, mode));
+                new BikeLightInfo(type, radar, this.currentBeamState, this.currentModeNumber));
     }
 
     private void handleLightCapabilitiesPage(byte[] payload) {
@@ -241,6 +251,8 @@ public class AntBikeLightProfileHandler implements IDeviceProfileHandler {
         if (commandSequenceNumber == 0 || commandSequenceNumber == 0xFF) {
             commandSequenceNumber = 1;
         }
+        lastCommandSequenceNumber = commandSequenceNumber;
+        lastCommandTimestamp = System.currentTimeMillis();
 
         int targetLightIndex = assignedLightIndex > 0 ? assignedLightIndex : 1;
 
@@ -390,6 +402,10 @@ public class AntBikeLightProfileHandler implements IDeviceProfileHandler {
         }
 
         pendingAcknowledgedMessages.offer(buildLightSettingsPayload(targetBeam, targetMode));
+        deviceConnectionListener.onData(
+                deviceId,
+                DataType.BIKE_LIGHT,
+                new BikeLightInfo(this.lightType, this.radarSupported, targetBeam, targetMode));
         Timber.i("[%s] Queued ANT+ Bike Light command %s (beam=%d, mode=%d)", deviceId, command, targetBeam, targetMode);
     }
 

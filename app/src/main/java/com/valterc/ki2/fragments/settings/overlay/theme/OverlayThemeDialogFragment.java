@@ -14,9 +14,6 @@ import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.valterc.ki2.R;
-import com.valterc.ki2.karoo.overlay.view.IOverlayView;
-import com.valterc.ki2.karoo.overlay.view.builder.OverlayViewBuilderEntry;
-import com.valterc.ki2.karoo.overlay.view.builder.OverlayViewBuilderRegistry;
 
 public class OverlayThemeDialogFragment extends DialogFragment {
 

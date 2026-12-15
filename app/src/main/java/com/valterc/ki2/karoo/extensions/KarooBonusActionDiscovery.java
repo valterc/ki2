@@ -8,6 +8,7 @@ import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
 import android.content.res.Resources;
 import android.content.res.XmlResourceParser;
+import android.os.Build;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -18,6 +19,7 @@ import org.xmlpull.v1.XmlPullParser;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import timber.log.Timber;
 
@@ -70,7 +72,7 @@ public final class KarooBonusActionDiscovery {
 
         try {
             Intent queryIntent = new Intent(ACTION_KAROO_EXTENSION);
-            List<ResolveInfo> services = pm.queryIntentServices(queryIntent, PackageManager.GET_META_DATA);
+            List<ResolveInfo> services = queryExtensionServices(pm, queryIntent);
 
             for (ResolveInfo resolveInfo : services) {
                 ServiceInfo serviceInfo = resolveInfo.serviceInfo;
@@ -107,6 +109,15 @@ public final class KarooBonusActionDiscovery {
         return discovered;
     }
 
+    @SuppressWarnings("deprecation")
+    @NonNull
+    private static List<ResolveInfo> queryExtensionServices(@NonNull PackageManager pm, @NonNull Intent queryIntent) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return pm.queryIntentServices(queryIntent, PackageManager.ResolveInfoFlags.of(PackageManager.GET_META_DATA));
+        }
+        return pm.queryIntentServices(queryIntent, PackageManager.GET_META_DATA);
+    }
+
     @Nullable
     public static ComponentName findLightToggleBonusActionComponent(@NonNull Context context, @NonNull String[] outActionId) {
         List<DiscoveredExtensionAction> actions = discoverActions(context);
@@ -121,7 +132,7 @@ public final class KarooBonusActionDiscovery {
             }
             String componentString = payload.substring(0, separatorIndex);
             String actionId = payload.substring(separatorIndex + 1);
-            String lowerId = actionId.toLowerCase();
+            String lowerId = actionId.toLowerCase(Locale.ROOT);
             if (lowerId.contains("light")) {
                 ComponentName componentName = ComponentName.unflattenFromString(componentString);
                 if (componentName != null) {
@@ -137,9 +148,14 @@ public final class KarooBonusActionDiscovery {
         return isPackageInstalled(context.getPackageManager(), LIGHT_ON_KAROO_PACKAGE);
     }
 
+    @SuppressWarnings("deprecation")
     private static boolean isPackageInstalled(@NonNull PackageManager pm, @NonNull String packageName) {
         try {
-            pm.getPackageInfo(packageName, 0);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0));
+            } else {
+                pm.getPackageInfo(packageName, 0);
+            }
             return true;
         } catch (PackageManager.NameNotFoundException e) {
             return false;
@@ -157,7 +173,8 @@ public final class KarooBonusActionDiscovery {
             String extensionName = fallbackAppLabel != null ? fallbackAppLabel.toString().trim() : serviceInfo.packageName;
             ComponentName componentName = new ComponentName(serviceInfo.packageName, serviceInfo.name);
 
-            try (XmlResourceParser parser = extResources.getXml(xmlResId)) {
+            XmlResourceParser parser = extResources.getXml(xmlResId);
+            try {
                 int eventType = parser.getEventType();
                 while (eventType != XmlPullParser.END_DOCUMENT) {
                     if (eventType == XmlPullParser.START_TAG) {
@@ -180,6 +197,8 @@ public final class KarooBonusActionDiscovery {
                     }
                     eventType = parser.next();
                 }
+            } finally {
+                parser.close();
             }
         } catch (Exception e) {
             Timber.w(e, "Unable to parse EXTENSION_INFO XML for %s/%s", serviceInfo.packageName, serviceInfo.name);

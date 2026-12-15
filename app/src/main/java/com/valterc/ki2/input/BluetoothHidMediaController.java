@@ -65,10 +65,25 @@ public class BluetoothHidMediaController {
 
     private volatile boolean started;
     private volatile boolean appRegistered;
+    private volatile boolean keyPressActive;
     @Nullable
     private volatile BluetoothHidDevice hidDevice;
     @Nullable
     private volatile BluetoothDevice connectedHost;
+
+    @SuppressLint("MissingPermission")
+    private final Runnable releaseKeyRunnable = () -> {
+        keyPressActive = false;
+        BluetoothHidDevice activeProxy = hidDevice;
+        BluetoothDevice activeHost = connectedHost;
+        if (activeProxy != null && activeHost != null && hasBluetoothConnectPermission(context)) {
+            try {
+                activeProxy.sendReport(activeHost, REPORT_ID, new byte[]{0});
+            } catch (Exception e) {
+                Timber.w(e, "Unable to send HID key release");
+            }
+        }
+    };
 
     private final BluetoothHidDevice.Callback hidCallback = new BluetoothHidDevice.Callback() {
         @Override
@@ -190,6 +205,7 @@ public class BluetoothHidMediaController {
     @SuppressLint("MissingPermission")
     public synchronized void stop() {
         started = false;
+        keyPressActive = false;
         mainHandler.removeCallbacksAndMessages(null);
 
         BluetoothHidDevice proxy = hidDevice;
@@ -237,19 +253,16 @@ public class BluetoothHidMediaController {
         }
 
         try {
+            mainHandler.removeCallbacks(releaseKeyRunnable);
+            if (keyPressActive) {
+                keyPressActive = false;
+                proxy.sendReport(host, REPORT_ID, new byte[]{0});
+            }
+
             boolean pressed = proxy.sendReport(host, REPORT_ID, new byte[]{keyMask});
             if (pressed) {
-                mainHandler.postDelayed(() -> {
-                    BluetoothHidDevice activeProxy = hidDevice;
-                    BluetoothDevice activeHost = connectedHost;
-                    if (activeProxy != null && activeHost != null && hasBluetoothConnectPermission(context)) {
-                        try {
-                            activeProxy.sendReport(activeHost, REPORT_ID, new byte[]{0});
-                        } catch (Exception e) {
-                            Timber.w(e, "Unable to send HID key release");
-                        }
-                    }
-                }, KEY_RELEASE_DELAY_MS);
+                keyPressActive = true;
+                mainHandler.postDelayed(releaseKeyRunnable, KEY_RELEASE_DELAY_MS);
                 return true;
             }
         } catch (Exception e) {

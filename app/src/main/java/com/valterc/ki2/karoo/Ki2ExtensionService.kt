@@ -105,24 +105,28 @@ class Ki2ExtensionService : KarooExtension("ki2", BuildConfig.VERSION_NAME) {
         super.onCreate()
         extensionContext.let {
             Timber.i("Ki2 Extension initialized")
+            extensionContext.rainLockHandler.attachService(this)
 
             extensionContext.karooSystem.connect { connected ->
                 Timber.i("Connected to Karoo System: $connected")
-
                 extensionContext.actionManager.setSystemConnected(connected)
-                extensionContext.rainLockHandler.attachService(this)
-                extensionContext.karooSystem.addConsumer { rideState: RideState ->
-                    if (rideState is RideState.Idle) {
-                        extensionContext.rainLockHandler.disable(false)
+
+                if (connected) {
+                    extensionContext.karooSystem.dispatch(RequestAnt(extension))
+                    if (handlers.isEmpty()) {
+                        extensionContext.karooSystem.addConsumer { rideState: RideState ->
+                            if (rideState is RideState.Idle) {
+                                extensionContext.rainLockHandler.disable(false)
+                            }
+                        }
+                        handlers.add(UpdateHandler(extensionContext))
+                        handlers.add(OverlayWindowHandler(this, extensionContext))
+                        handlers.add(ShiftingAudioAlertHandler(extensionContext))
+                        handlers.add(BatteryAlertHandler(extensionContext))
+                        handlers.add(WirelessSwitchBatteryAlertHandler(extensionContext))
+                        handlers.add(fitDeviceInfoHandler)
                     }
                 }
-                extensionContext.karooSystem.dispatch(RequestAnt(extension))
-                handlers.add(UpdateHandler(extensionContext))
-                handlers.add(OverlayWindowHandler(this, extensionContext))
-                handlers.add(ShiftingAudioAlertHandler(extensionContext))
-                handlers.add(BatteryAlertHandler(extensionContext))
-                handlers.add(WirelessSwitchBatteryAlertHandler(extensionContext))
-                handlers.add(fitDeviceInfoHandler)
             }
         }
     }

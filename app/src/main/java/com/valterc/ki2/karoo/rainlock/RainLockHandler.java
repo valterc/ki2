@@ -116,63 +116,69 @@ public class RainLockHandler {
     }
 
     public void toggle() {
-        if (locked) {
-            disable(true);
-        } else {
-            enable(true);
-        }
+        mainHandler.post(() -> {
+            if (locked) {
+                disableInternal(true);
+            } else {
+                enableInternal(true);
+            }
+        });
     }
 
     public void enable(boolean notifyUser) {
-        mainHandler.post(() -> {
-            if (locked) {
-                pulseBadge();
-                return;
-            }
+        mainHandler.post(() -> enableInternal(notifyUser));
+    }
 
-            Context context = extensionContext.getContext();
-            if (!Settings.canDrawOverlays(context)) {
-                notifyMissingOverlayPermission(context);
-                return;
-            }
-
-            WindowManager windowManager = context.getSystemService(WindowManager.class);
-            if (windowManager == null) {
-                return;
-            }
-
-            if (!attachOverlayView(context, windowManager)) {
-                return;
-            }
-
-            promoteForegroundService();
-            locked = true;
+    private void enableInternal(boolean notifyUser) {
+        if (locked) {
             pulseBadge();
+            return;
+        }
 
-            if (notifyUser) {
-                extensionContext.getAudioManager().playSingleBeep(false);
-                dispatchRainLockAlert(R.string.text_rain_lock_enabled);
-            }
-        });
+        Context context = extensionContext.getContext();
+        if (!Settings.canDrawOverlays(context)) {
+            notifyMissingOverlayPermission(context);
+            return;
+        }
+
+        WindowManager windowManager = context.getSystemService(WindowManager.class);
+        if (windowManager == null) {
+            return;
+        }
+
+        if (!attachOverlayView(context, windowManager)) {
+            return;
+        }
+
+        promoteForegroundService();
+        locked = true;
+        pulseBadge();
+
+        if (notifyUser) {
+            extensionContext.getAudioManager().playSingleBeep(false);
+            dispatchRainLockAlert(R.string.text_rain_lock_enabled);
+        }
     }
 
     public void disable(boolean notifyUser) {
-        mainHandler.post(() -> {
-            mainHandler.removeCallbacks(dimBadgeRunnable);
-            mainHandler.removeCallbacks(hideSliderRunnable);
-            draggingThumb = false;
+        mainHandler.post(() -> disableInternal(notifyUser));
+    }
 
-            boolean wasLocked = locked;
-            locked = false;
+    private void disableInternal(boolean notifyUser) {
+        mainHandler.removeCallbacks(dimBadgeRunnable);
+        mainHandler.removeCallbacks(hideSliderRunnable);
+        draggingThumb = false;
 
-            detachOverlayView();
-            cancelForegroundNotification();
+        boolean wasLocked = locked;
+        locked = false;
 
-            if (wasLocked && notifyUser) {
-                extensionContext.getAudioManager().playDoubleBeep(false);
-                dispatchRainLockAlert(R.string.text_rain_lock_disabled);
-            }
-        });
+        detachOverlayView();
+        cancelForegroundNotification();
+
+        if (wasLocked && notifyUser) {
+            extensionContext.getAudioManager().playDoubleBeep(false);
+            dispatchRainLockAlert(R.string.text_rain_lock_disabled);
+        }
     }
 
     @SuppressLint({"InflateParams", "ClickableViewAccessibility"})
@@ -369,7 +375,7 @@ public class RainLockHandler {
                 .setContentTitle(service.getString(R.string.app_name))
                 .setContentText(service.getString(R.string.text_rain_lock_enabled))
                 .setSmallIcon(R.drawable.ic_icon)
-                .setPriority(NotificationManager.IMPORTANCE_MIN)
+                .setPriority(NotificationCompat.PRIORITY_MIN)
                 .setCategory(Notification.CATEGORY_SERVICE)
                 .build();
 
