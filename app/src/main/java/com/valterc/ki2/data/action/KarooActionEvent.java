@@ -4,12 +4,17 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import java.util.Objects;
 
 public class KarooActionEvent implements Parcelable {
 
     private final KarooAction action;
     private final int repeat;
     private final int replicate;
+    @Nullable
+    private final String payload;
 
     public static final Parcelable.Creator<KarooActionEvent> CREATOR = new Parcelable.Creator<>() {
         public KarooActionEvent createFromParcel(Parcel in) {
@@ -25,23 +30,30 @@ public class KarooActionEvent implements Parcelable {
         action = KarooAction.fromOrdinal(in.readInt());
         repeat = in.readInt();
         replicate = in.readInt();
+        payload = in.readString();
     }
 
     public KarooActionEvent(KarooActionEvent actionEvent, int replicate)
     {
-        this(actionEvent.action, actionEvent.repeat, replicate);
+        this(actionEvent.action, actionEvent.repeat, replicate, actionEvent.payload);
     }
 
     public KarooActionEvent(KarooAction action, int repeat)
     {
-        this(action, repeat, 1);
+        this(action, repeat, 1, null);
     }
 
     public KarooActionEvent(KarooAction action, int repeat, int replicate)
     {
+        this(action, repeat, replicate, null);
+    }
+
+    public KarooActionEvent(KarooAction action, int repeat, int replicate, @Nullable String payload)
+    {
         this.action = action;
         this.repeat = repeat;
         this.replicate = replicate;
+        this.payload = payload;
     }
 
     @Override
@@ -49,6 +61,7 @@ public class KarooActionEvent implements Parcelable {
         out.writeInt(action.ordinal());
         out.writeInt(repeat);
         out.writeInt(replicate);
+        out.writeString(payload);
     }
 
     @Override
@@ -68,6 +81,11 @@ public class KarooActionEvent implements Parcelable {
         return replicate;
     }
 
+    @Nullable
+    public String getPayload() {
+        return payload;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -77,7 +95,8 @@ public class KarooActionEvent implements Parcelable {
 
         if (repeat != that.repeat) return false;
         if (replicate != that.replicate) return false;
-        return action == that.action;
+        if (action != that.action) return false;
+        return Objects.equals(payload, that.payload);
     }
 
     @Override
@@ -85,6 +104,7 @@ public class KarooActionEvent implements Parcelable {
         int result = action != null ? action.hashCode() : 0;
         result = 31 * result + repeat;
         result = 31 * result + replicate;
+        result = 31 * result + (payload != null ? payload.hashCode() : 0);
         return result;
     }
 
@@ -95,6 +115,7 @@ public class KarooActionEvent implements Parcelable {
                 "action=" + action +
                 ", repeat=" + repeat +
                 ", replicate=" + replicate +
+                ", payload=" + payload +
                 '}';
     }
 }

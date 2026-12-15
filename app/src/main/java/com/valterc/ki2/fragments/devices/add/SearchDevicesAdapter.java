@@ -60,6 +60,11 @@ public class SearchDevicesAdapter extends RecyclerView.Adapter<SearchDevicesView
                 holder.getButtonAdd().setVisibility(View.VISIBLE);
                 break;
 
+            case ANT_BIKE_LIGHT:
+                holder.getImageViewIcon().setImageResource(R.drawable.ic_light);
+                holder.getButtonAdd().setVisibility(View.VISIBLE);
+                break;
+
             case MOCK_SHIFTING:
                 holder.getImageViewIcon().setImageResource(R.drawable.ic_mock);
                 holder.getButtonAdd().setVisibility(View.VISIBLE);

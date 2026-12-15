@@ -22,6 +22,9 @@ public final class ProfileHandlerFactory {
 
             case SHIMANO_EBIKE:
                 return new ShimanoEBikeProfileHandler(deviceId, transportHandler, deviceConnectionListener);
+
+            case ANT_BIKE_LIGHT:
+                return new AntBikeLightProfileHandler(deviceId, transportHandler, deviceConnectionListener);
         }
 
         Timber.e("Unable to construct connection handler for device %s", deviceId);

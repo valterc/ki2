@@ -43,6 +43,11 @@ public class ActionManager {
 
     public void dispose() {
         actionAdapter.getMediaControlHandler().dispose();
+        actionAdapter.getBikeLightAndExtensionHandler().dispose();
+    }
+
+    public BikeLightAndExtensionHandler getBikeLightAndExtensionHandler() {
+        return actionAdapter.getBikeLightAndExtensionHandler();
     }
 
     private void onAction(DeviceId deviceId, KarooActionEvent karooActionEvent) {

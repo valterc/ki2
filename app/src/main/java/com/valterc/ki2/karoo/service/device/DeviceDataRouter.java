@@ -7,6 +7,7 @@ import com.valterc.ki2.data.connection.ConnectionInfo;
 import com.valterc.ki2.data.connection.ConnectionStatus;
 import com.valterc.ki2.data.device.BatteryInfo;
 import com.valterc.ki2.data.device.DeviceId;
+import com.valterc.ki2.data.device.DeviceType;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
 import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
@@ -202,6 +203,9 @@ public class DeviceDataRouter {
     private boolean tryUpdateCurrentDevice() {
         List<DeviceData> sortedDeviceData = deviceDataMap.values().stream()
                 .filter(deviceData -> {
+                    if (deviceData.getDeviceId().getDeviceType() == DeviceType.ANT_BIKE_LIGHT) {
+                        return false;
+                    }
                     DevicePreferencesView preferences = deviceData.getPreferences();
                     return preferences != null && preferences.isEnabled(context) && !preferences.isSwitchEventsOnly(context);
                 }).sorted((a, b) -> {

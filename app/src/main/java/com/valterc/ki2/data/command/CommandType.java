@@ -3,6 +3,7 @@ package com.valterc.ki2.data.command;
 public enum CommandType {
 
     SHIFTING_MODE(1),
+    BIKE_LIGHT_MODE(2),
     UNKNOWN(255);
 
     public static CommandType fromValue(int commandValue) {

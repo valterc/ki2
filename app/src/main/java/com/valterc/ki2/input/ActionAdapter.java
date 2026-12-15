@@ -5,6 +5,7 @@ import android.annotation.SuppressLint;
 import com.valterc.ki2.R;
 import com.valterc.ki2.data.action.KarooAction;
 import com.valterc.ki2.data.action.KarooActionEvent;
+import com.valterc.ki2.data.lights.BikeLightCommand;
 import com.valterc.ki2.data.message.AudioAlertDisableMessage;
 import com.valterc.ki2.data.message.AudioAlertEnableMessage;
 import com.valterc.ki2.data.message.AudioAlertToggleMessage;
@@ -30,10 +31,12 @@ public class ActionAdapter {
 
     private final HashMap<KarooAction, Consumer<KarooActionEvent>> keyMapping;
     private final MediaControlHandler mediaControlHandler;
+    private final BikeLightAndExtensionHandler bikeLightAndExtensionHandler;
 
     public ActionAdapter(Ki2ExtensionContext context) {
         this.keyMapping = new HashMap<>();
         this.mediaControlHandler = new MediaControlHandler(context);
+        this.bikeLightAndExtensionHandler = new BikeLightAndExtensionHandler(context);
 
         this.keyMapping.put(KarooAction.TOP_LEFT, karooKeyEvent -> context.getKarooSystem().dispatch(PerformHardwareAction.TopLeftPress.INSTANCE));
         this.keyMapping.put(KarooAction.BOTTOM_LEFT, karooKeyEvent -> context.getKarooSystem().dispatch(PerformHardwareAction.BottomLeftPress.INSTANCE));
@@ -66,10 +69,22 @@ public class ActionAdapter {
         this.keyMapping.put(KarooAction.VIRTUAL_TOGGLE_RAIN_LOCK, karooKeyEvent -> context.getRainLockHandler().toggle());
         this.keyMapping.put(KarooAction.VIRTUAL_ENABLE_RAIN_LOCK, karooKeyEvent -> context.getRainLockHandler().enable(true));
         this.keyMapping.put(KarooAction.VIRTUAL_DISABLE_RAIN_LOCK, karooKeyEvent -> context.getRainLockHandler().disable(true));
+        this.keyMapping.put(KarooAction.VIRTUAL_TOGGLE_BIKE_LIGHTS, karooKeyEvent -> bikeLightAndExtensionHandler.handleBikeLightCommand(BikeLightCommand.TOGGLE));
+        this.keyMapping.put(KarooAction.VIRTUAL_BIKE_LIGHTS_STEADY_HIGH, karooKeyEvent -> bikeLightAndExtensionHandler.handleBikeLightCommand(BikeLightCommand.STEADY_HIGH));
+        this.keyMapping.put(KarooAction.VIRTUAL_BIKE_LIGHTS_STEADY_LOW, karooKeyEvent -> bikeLightAndExtensionHandler.handleBikeLightCommand(BikeLightCommand.STEADY_LOW));
+        this.keyMapping.put(KarooAction.VIRTUAL_BIKE_LIGHTS_FLASH, karooKeyEvent -> bikeLightAndExtensionHandler.handleBikeLightCommand(BikeLightCommand.FLASH));
+        this.keyMapping.put(KarooAction.VIRTUAL_BIKE_LIGHTS_CYCLE_MODE, karooKeyEvent -> bikeLightAndExtensionHandler.handleBikeLightCommand(BikeLightCommand.CYCLE_MODE));
+        this.keyMapping.put(KarooAction.VIRTUAL_BIKE_LIGHTS_OFF, karooKeyEvent -> bikeLightAndExtensionHandler.handleBikeLightCommand(BikeLightCommand.OFF));
+        this.keyMapping.put(KarooAction.VIRTUAL_EXTENSION_BONUS_ACTION, karooKeyEvent -> bikeLightAndExtensionHandler.executeBonusAction(karooKeyEvent.getPayload()));
+        this.keyMapping.put(KarooAction.VIRTUAL_EXTENSION_BROADCAST_ACTION, karooKeyEvent -> bikeLightAndExtensionHandler.executeBroadcastAction(karooKeyEvent.getPayload()));
     }
 
     public MediaControlHandler getMediaControlHandler() {
         return mediaControlHandler;
+    }
+
+    public BikeLightAndExtensionHandler getBikeLightAndExtensionHandler() {
+        return bikeLightAndExtensionHandler;
     }
 
     private void showToast(Ki2ExtensionContext context, int textResId) {

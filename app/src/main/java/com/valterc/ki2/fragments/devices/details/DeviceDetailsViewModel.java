@@ -18,6 +18,8 @@ import com.valterc.ki2.data.device.SignalInfo;
 import com.valterc.ki2.data.info.DataInfo;
 import com.valterc.ki2.data.info.DataType;
 import com.valterc.ki2.data.info.ManufacturerInfo;
+import com.valterc.ki2.data.lights.BikeLightCommand;
+import com.valterc.ki2.data.lights.BikeLightInfo;
 import com.valterc.ki2.data.preferences.device.DevicePreferences;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
 import com.valterc.ki2.data.switches.SwitchEvent;
@@ -69,6 +71,7 @@ public class DeviceDetailsViewModel extends ViewModel {
                 postDataIfAvailable(dataMap, DataType.SWITCH, switchEvent);
                 postDataIfAvailable(dataMap, DataType.SIGNAL, signalInfo);
                 postDataIfAvailable(dataMap, DataType.WIRELESS_SWITCHES, wirelessSwitchesInfo);
+                postDataIfAvailable(dataMap, DataType.BIKE_LIGHT, bikeLightInfo);
             }
         }
     };
@@ -91,6 +94,7 @@ public class DeviceDetailsViewModel extends ViewModel {
     private final MutableLiveData<SwitchEvent> switchEvent;
     private final MutableLiveData<SignalInfo> signalInfo;
     private final MutableLiveData<WirelessSwitchesInfo> wirelessSwitchesInfo;
+    private final MutableLiveData<BikeLightInfo> bikeLightInfo;
 
     public DeviceDetailsViewModel() {
         this.service = new MutableLiveData<>();
@@ -101,6 +105,7 @@ public class DeviceDetailsViewModel extends ViewModel {
         this.switchEvent = new MutableLiveData<>();
         this.signalInfo = new MutableLiveData<>();
         this.wirelessSwitchesInfo = new MutableLiveData<>();
+        this.bikeLightInfo = new MutableLiveData<>();
     }
 
     public DeviceId getDeviceId() {
@@ -151,6 +156,10 @@ public class DeviceDetailsViewModel extends ViewModel {
         return wirelessSwitchesInfo;
     }
 
+    public LiveData<BikeLightInfo> getBikeLightInfo() {
+        return bikeLightInfo;
+    }
+
     public void reconnect() throws Exception {
         IKi2Service service = this.service.getValue();
         if (service == null) {
@@ -198,5 +207,14 @@ public class DeviceDetailsViewModel extends ViewModel {
         }
 
         service.changeShiftMode(deviceId);
+    }
+
+    public void sendBikeLightCommand(BikeLightCommand command) throws Exception {
+        IKi2Service service = this.service.getValue();
+        if (service == null) {
+            throw new Exception("Service is not ready");
+        }
+
+        service.sendDeviceBikeLightCommand(deviceId, command.getValue());
     }
 }

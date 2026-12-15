@@ -3,6 +3,7 @@ package com.valterc.ki2.karoo.battery
 import com.valterc.ki2.R
 import com.valterc.ki2.data.device.BatteryInfo
 import com.valterc.ki2.data.device.DeviceId
+import com.valterc.ki2.data.device.DeviceType
 import com.valterc.ki2.data.preferences.PreferencesView
 import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.karoo.RideHandler
@@ -90,7 +91,12 @@ class BatteryAlertHandler(extensionContext: Ki2ExtensionContext) : RideHandler(e
         }
 
         val deviceName = extensionContext.getDeviceName(batteryAlertRecord.deviceId)
-        val title = extensionContext.context.getString(R.string.text_di2_low_battery)
+        val titleRes = if (batteryAlertRecord.deviceId.deviceType == DeviceType.ANT_BIKE_LIGHT) {
+            R.string.text_bike_light_low_battery
+        } else {
+            R.string.text_di2_low_battery
+        }
+        val title = extensionContext.context.getString(titleRes)
         val detail = extensionContext.context.getString(
             R.string.text_param_low_battery,
             deviceName,

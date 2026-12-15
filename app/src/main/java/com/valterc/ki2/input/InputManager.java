@@ -24,6 +24,11 @@ import timber.log.Timber;
 
 public class InputManager {
 
+    public static final String PREFIX_PRESS_BONUS_ACTION = "press_bonus_action:";
+    public static final String PREFIX_HOLD_BONUS_ACTION = "hold_short_single_bonus_action:";
+    public static final String PREFIX_PRESS_EXT_BROADCAST = "press_ext_broadcast:";
+    public static final String PREFIX_HOLD_EXT_BROADCAST = "hold_short_single_ext_broadcast:";
+
     /**
      * This map translates a preference value to function able to generate a Karoo action event from the original switch event.
      */
@@ -69,12 +74,20 @@ public class InputManager {
         preferenceToSwitchKeyMap.put("press_toggle_rain_lock", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_TOGGLE_RAIN_LOCK, switchEvent.getRepeat()));
         preferenceToSwitchKeyMap.put("press_enable_rain_lock", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_ENABLE_RAIN_LOCK, switchEvent.getRepeat()));
         preferenceToSwitchKeyMap.put("press_disable_rain_lock", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_DISABLE_RAIN_LOCK, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_toggle_bike_lights", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_TOGGLE_BIKE_LIGHTS, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_bike_lights_steady_high", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_STEADY_HIGH, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_bike_lights_steady_low", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_STEADY_LOW, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_bike_lights_flash", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_FLASH, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_bike_lights_cycle_mode", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_CYCLE_MODE, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_bike_lights_off", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_OFF, switchEvent.getRepeat()));
 
         /*
          * Double press events
          */
-        preferenceToSwitchKeyMap.put("double_press_duplicate_single_press", (switchEvent, converter) ->
-                new KarooActionEvent(converter.apply(new SwitchEvent(switchEvent.getChannel(), SwitchCommand.SINGLE_CLICK, switchEvent.getRepeat())), 2));
+        preferenceToSwitchKeyMap.put("double_press_duplicate_single_press", (switchEvent, converter) -> {
+            KarooActionEvent singleEvent = converter.apply(new SwitchEvent(switchEvent.getChannel(), SwitchCommand.SINGLE_CLICK, switchEvent.getRepeat()));
+            return singleEvent == null ? null : new KarooActionEvent(singleEvent, 2);
+        });
 
         /*
          *   Hold events
@@ -318,6 +331,42 @@ public class InputManager {
             }
             return new KarooActionEvent(KarooAction.VIRTUAL_DISABLE_RAIN_LOCK, switchEvent.getRepeat());
         });
+        preferenceToSwitchKeyMap.put("hold_short_single_toggle_bike_lights", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_TOGGLE_BIKE_LIGHTS, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_bike_lights_steady_high", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_STEADY_HIGH, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_bike_lights_steady_low", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_STEADY_LOW, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_bike_lights_flash", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_FLASH, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_bike_lights_cycle_mode", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_CYCLE_MODE, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_bike_lights_off", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_BIKE_LIGHTS_OFF, switchEvent.getRepeat());
+        });
     }
 
     private final SharedPreferences preferences;
@@ -374,6 +423,41 @@ public class InputManager {
 
         BiFunction<SwitchEvent, Function<SwitchEvent, KarooActionEvent>, KarooActionEvent> keyFunction = preferenceToSwitchKeyMap.get(preference);
         if (keyFunction == null) {
+            if (preference.startsWith(PREFIX_PRESS_BONUS_ACTION)) {
+                return new KarooActionEvent(
+                        KarooAction.VIRTUAL_EXTENSION_BONUS_ACTION,
+                        switchEvent.getRepeat(),
+                        1,
+                        preference.substring(PREFIX_PRESS_BONUS_ACTION.length()));
+            }
+            if (preference.startsWith(PREFIX_HOLD_BONUS_ACTION)) {
+                if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                    return null;
+                }
+                return new KarooActionEvent(
+                        KarooAction.VIRTUAL_EXTENSION_BONUS_ACTION,
+                        switchEvent.getRepeat(),
+                        1,
+                        preference.substring(PREFIX_HOLD_BONUS_ACTION.length()));
+            }
+            if (preference.startsWith(PREFIX_PRESS_EXT_BROADCAST)) {
+                return new KarooActionEvent(
+                        KarooAction.VIRTUAL_EXTENSION_BROADCAST_ACTION,
+                        switchEvent.getRepeat(),
+                        1,
+                        preference.substring(PREFIX_PRESS_EXT_BROADCAST.length()));
+            }
+            if (preference.startsWith(PREFIX_HOLD_EXT_BROADCAST)) {
+                if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                    return null;
+                }
+                return new KarooActionEvent(
+                        KarooAction.VIRTUAL_EXTENSION_BROADCAST_ACTION,
+                        switchEvent.getRepeat(),
+                        1,
+                        preference.substring(PREFIX_HOLD_EXT_BROADCAST.length()));
+            }
+
             Timber.w("Invalid karoo command from combination, switch: %s, command type: %s", switchEvent.getChannel(), switchEvent.getCommand().getCommandType());
             return null;
         }

@@ -113,6 +113,10 @@ public class ListDevicesAdapter extends RecyclerView.Adapter<ListDevicesViewHold
                 holder.getImageViewIcon().setImageResource(R.drawable.ic_steps);
                 break;
 
+            case ANT_BIKE_LIGHT:
+                holder.getImageViewIcon().setImageResource(R.drawable.ic_light);
+                break;
+
             case MOCK_SHIFTING:
                 holder.getImageViewIcon().setImageResource(R.drawable.ic_mock);
                 break;

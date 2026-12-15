@@ -23,6 +23,8 @@ import timber.log.Timber;
 
 public class TransportHandler implements ITransportHandler {
 
+    private static final int MAX_ACKNOWLEDGED_DATA_RETRIES = 3;
+
     private final DeviceId deviceId;
     private final AntDeviceConnection antDeviceConnection;
     private final IDeviceConnectionListener deviceConnectionListener;
@@ -30,6 +32,7 @@ public class TransportHandler implements ITransportHandler {
     private boolean connectionEstablished;
     private boolean antBroadcasting;
     private byte[] acknowledgedDataSent;
+    private int acknowledgedDataRetries;
 
     public TransportHandler(DeviceId deviceId, AntDeviceConnection antDeviceConnection, IDeviceConnectionListener deviceConnectionListener) {
         this.deviceId = deviceId;
@@ -114,16 +117,26 @@ public class TransportHandler implements ITransportHandler {
 
             case TRANSFER_TX_COMPLETED:
                 this.acknowledgedDataSent = null;
+                this.acknowledgedDataRetries = 0;
+                sendAcknowledgedData();
                 break;
 
             case TRANSFER_TX_FAILED:
-                resendAcknowledgedData();
+                if (this.acknowledgedDataRetries < MAX_ACKNOWLEDGED_DATA_RETRIES) {
+                    this.acknowledgedDataRetries++;
+                    resendAcknowledgedData();
+                } else {
+                    Timber.w("[%s] Dropping acknowledged data after %d failed retries", deviceId, MAX_ACKNOWLEDGED_DATA_RETRIES);
+                    this.acknowledgedDataSent = null;
+                    this.acknowledgedDataRetries = 0;
+                }
                 break;
 
             case RX_FAIL_GO_TO_SEARCH:
                 this.connectionEstablished = false;
                 this.antBroadcasting = false;
                 this.acknowledgedDataSent = null;
+                this.acknowledgedDataRetries = 0;
                 deviceConnectionListener.onConnectionStatus(deviceId, ConnectionStatus.CONNECTING);
                 break;
 

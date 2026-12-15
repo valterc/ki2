@@ -249,6 +249,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/linearlayout_device_details_settings_section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/ki2_bg"
@@ -389,6 +390,7 @@
                                 tools:text="80%" />
 
                             <TextView
+                                android:id="@+id/textview_device_details_battery_label"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/text_shifting_battery"
@@ -633,11 +635,13 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <View
+                        android:id="@+id/divider_device_details_shifting"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:background="@color/ki2_line" />
 
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/constraintlayout_device_details_shifting"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
 
@@ -805,6 +809,166 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/linearlayout_device_details_bike_light_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="12dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="ibm-plex-sans-condensed"
+                        android:letterSpacing="0.06"
+                        android:paddingHorizontal="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/text_bike_lights"
+                        android:textAllCaps="true"
+                        android:textColor="@color/ki2_text_secondary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/ki2_bg_card"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/textview_device_details_light_mode"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/dash"
+                                    android:textColor="@color/ki2_text_primary"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/text_light_mode"
+                                    android:textColor="@color/ki2_text_secondary"
+                                    android:textSize="13sp" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/textview_device_details_light_type"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/dash"
+                                    android:textColor="@color/ki2_text_primary"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/text_light_type"
+                                    android:textColor="@color/ki2_text_secondary"
+                                    android:textSize="13sp" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/button_device_details_light_toggle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                android:backgroundTint="@color/ki2_accent"
+                                android:focusable="false"
+                                android:focusableInTouchMode="false"
+                                android:minHeight="56dp"
+                                android:text="@string/text_light_action_toggle"
+                                android:textAllCaps="false"
+                                android:textColor="@color/ki2_accent_on" />
+
+                            <Button
+                                android:id="@+id/button_device_details_light_flash"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:backgroundTint="@color/ki2_surface_variant"
+                                android:focusable="false"
+                                android:focusableInTouchMode="false"
+                                android:minHeight="56dp"
+                                android:text="@string/text_light_action_flash"
+                                android:textAllCaps="false"
+                                android:textColor="@color/ki2_text_primary" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/button_device_details_light_steady"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                android:backgroundTint="@color/ki2_surface_variant"
+                                android:focusable="false"
+                                android:focusableInTouchMode="false"
+                                android:minHeight="56dp"
+                                android:text="@string/text_light_action_steady"
+                                android:textAllCaps="false"
+                                android:textColor="@color/ki2_text_primary" />
+
+                            <Button
+                                android:id="@+id/button_device_details_light_off"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:backgroundTint="@color/ki2_surface_variant"
+                                android:focusable="false"
+                                android:focusableInTouchMode="false"
+                                android:minHeight="56dp"
+                                android:text="@string/text_light_action_off"
+                                android:textAllCaps="false"
+                                android:textColor="@color/ki2_text_primary" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linearlayout_device_details_dfly_section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"

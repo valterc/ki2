@@ -30,7 +30,10 @@ import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.valterc.ki2.R;
 import com.valterc.ki2.activities.devices.gearing.DeviceGearingActivity;
 import com.valterc.ki2.data.device.DeviceId;
+import com.valterc.ki2.data.device.DeviceType;
 import com.valterc.ki2.data.input.KarooKey;
+import com.valterc.ki2.data.lights.BikeLightCommand;
+import com.valterc.ki2.data.lights.BikeLightInfo;
 import com.valterc.ki2.data.preferences.device.DevicePreferences;
 import com.valterc.ki2.data.shifting.FrontTeethPattern;
 import com.valterc.ki2.data.shifting.RearTeethPattern;
@@ -121,6 +124,10 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
 
             case SHIMANO_EBIKE:
                 imageViewIcon.setImageResource(R.drawable.ic_steps);
+                break;
+
+            case ANT_BIKE_LIGHT:
+                imageViewIcon.setImageResource(R.drawable.ic_light);
                 break;
 
             case MOCK_SHIFTING:
@@ -274,6 +281,20 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
 
         TextView textViewGearing = view.findViewById(R.id.textview_device_details_gearing);
         setGearingText(textViewGearing, devicePreferences, null);
+
+        boolean isBikeLight = viewModel.getDeviceId().getDeviceType() == DeviceType.ANT_BIKE_LIGHT;
+        if (isBikeLight) {
+            view.findViewById(R.id.linearlayout_device_details_settings_section).setVisibility(View.GONE);
+            view.findViewById(R.id.divider_device_details_shifting).setVisibility(View.GONE);
+            view.findViewById(R.id.constraintlayout_device_details_shifting).setVisibility(View.GONE);
+            view.findViewById(R.id.linearlayout_device_details_dfly_section).setVisibility(View.GONE);
+            view.findViewById(R.id.linearlayout_device_details_bike_light_section).setVisibility(View.VISIBLE);
+
+            TextView textViewBatteryLabel = view.findViewById(R.id.textview_device_details_battery_label);
+            textViewBatteryLabel.setText(R.string.text_battery);
+
+            setupBikeLightControls(view);
+        }
 
         if (!devicePreferences.isEnabled()) {
             textViewConnectionStatus.setText(R.string.text_disabled);
@@ -561,5 +582,58 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
             textView.setText(getString(R.string.text_param_gearing_custom,
                     frontGearingString, rearGearingString));
         }
+    }
+
+    private void setupBikeLightControls(@NonNull View view) {
+        TextView textViewLightMode = view.findViewById(R.id.textview_device_details_light_mode);
+        TextView textViewLightType = view.findViewById(R.id.textview_device_details_light_type);
+
+        bindBikeLightButton(view.findViewById(R.id.button_device_details_light_toggle), BikeLightCommand.TOGGLE);
+        bindBikeLightButton(view.findViewById(R.id.button_device_details_light_flash), BikeLightCommand.FLASH);
+        bindBikeLightButton(view.findViewById(R.id.button_device_details_light_steady), BikeLightCommand.STEADY_HIGH);
+        bindBikeLightButton(view.findViewById(R.id.button_device_details_light_off), BikeLightCommand.OFF);
+
+        viewModel.getBikeLightInfo().observe(getViewLifecycleOwner(), lightInfo -> {
+            if (lightInfo == null) {
+                return;
+            }
+            textViewLightMode.setText(getLightModeDisplayResId(lightInfo));
+            textViewLightType.setText(getLightTypeDisplayResId(lightInfo));
+        });
+    }
+
+    private void bindBikeLightButton(@NonNull Button button, @NonNull BikeLightCommand command) {
+        button.setOnClickListener(v -> {
+            try {
+                viewModel.sendBikeLightCommand(command);
+            } catch (Exception e) {
+                Timber.e(e, "Unable to send bike light command %s", command);
+                Toast.makeText(requireContext(), R.string.text_no_bike_light_connected, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private static int getLightModeDisplayResId(@NonNull BikeLightInfo lightInfo) {
+        return switch (lightInfo.getMode()) {
+            case OFF -> R.string.text_bike_lights_status_off;
+            case STEADY_HIGH, STEADY_MEDIUM_HIGH -> R.string.text_bike_lights_status_steady_high;
+            case STEADY_MEDIUM, STEADY_LOW, STEADY_VERY_LOW -> R.string.text_bike_lights_status_steady_low;
+            case SLOW_FLASH -> R.string.text_light_mode_night_flash;
+            case FAST_FLASH, RANDOM_FLASH -> R.string.text_bike_lights_status_flash;
+            case AUTO -> R.string.text_light_mode_auto;
+            case CUSTOM -> R.string.text_light_mode_custom;
+            default -> R.string.text_unknown;
+        };
+    }
+
+    private static int getLightTypeDisplayResId(@NonNull BikeLightInfo lightInfo) {
+        if (lightInfo.isRadarSupported()) {
+            return R.string.text_light_type_radar_taillight;
+        }
+        return switch (lightInfo.getLightType()) {
+            case BikeLightInfo.LIGHT_TYPE_HEADLIGHT -> R.string.text_light_type_headlight;
+            case BikeLightInfo.LIGHT_TYPE_TAILLIGHT -> R.string.text_light_type_taillight;
+            default -> R.string.text_bike_lights;
+        };
     }
 }

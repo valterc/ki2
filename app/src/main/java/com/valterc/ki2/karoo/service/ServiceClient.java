@@ -16,6 +16,7 @@ import com.valterc.ki2.data.action.KarooActionEvent;
 import com.valterc.ki2.data.connection.ConnectionInfo;
 import com.valterc.ki2.data.device.BatteryInfo;
 import com.valterc.ki2.data.device.DeviceId;
+import com.valterc.ki2.data.lights.BikeLightCommand;
 import com.valterc.ki2.data.message.Message;
 import com.valterc.ki2.data.preferences.PreferencesView;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
@@ -395,6 +396,19 @@ public class ServiceClient {
      */
     public void changeShiftMode(DeviceId deviceId) {
         deviceDataFrontend.changeShiftMode(deviceId);
+    }
+
+    public int sendBikeLightCommand(@NonNull BikeLightCommand command) {
+        if (service == null) {
+            return 0;
+        }
+
+        try {
+            return service.sendBikeLightCommand(command.getValue());
+        } catch (RemoteException e) {
+            Timber.e(e, "Unable to send bike light command");
+            return 0;
+        }
     }
 
     /**

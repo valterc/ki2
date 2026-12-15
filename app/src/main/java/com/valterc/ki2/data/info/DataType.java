@@ -10,6 +10,7 @@ public enum DataType {
     MANUFACTURER_INFO(5, false),
     SIGNAL(6, true),
     WIRELESS_SWITCHES(7, false),
+    BIKE_LIGHT(8, false),
     OTHER(255, false);
 
     public static DataType fromFlag(int flag) {

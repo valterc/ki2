@@ -26,6 +26,7 @@ public final class DeviceConnectionFactory {
         switch (deviceId.getDeviceType()) {
             case SHIMANO_SHIFTING:
             case SHIMANO_EBIKE:
+            case ANT_BIKE_LIGHT:
                 ChannelConfiguration channelConfiguration = ConfigurationStore.getChannelConfiguration(context, deviceId);
                 return new AntDeviceConnection(antManager, deviceId, channelConfiguration, deviceConnectionListener);
 

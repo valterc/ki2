@@ -152,4 +152,28 @@
         icon="@drawable/ic_hh_battery"
         typeId="DATATYPE_VISUAL_BIKE_BATTERY" />
 
+    <BonusAction
+        actionId="toggle-bike-lights"
+        displayName="@string/bonus_action_toggle_bike_lights" />
+
+    <BonusAction
+        actionId="bike-lights-steady"
+        displayName="@string/bonus_action_bike_lights_steady" />
+
+    <BonusAction
+        actionId="bike-lights-flash"
+        displayName="@string/bonus_action_bike_lights_flash" />
+
+    <BonusAction
+        actionId="bike-lights-off"
+        displayName="@string/bonus_action_bike_lights_off" />
+
+    <BonusAction
+        actionId="toggle-rain-lock"
+        displayName="@string/bonus_action_toggle_rain_lock" />
+
+    <BonusAction
+        actionId="toggle-overlay"
+        displayName="@string/bonus_action_toggle_overlay" />
+
 </ExtensionInfo>

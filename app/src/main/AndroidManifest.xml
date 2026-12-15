@@ -13,6 +13,16 @@
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
+    <queries>
+        <intent>
+            <action android:name="io.hammerhead.karooext.KAROO_EXTENSION" />
+        </intent>
+        <intent>
+            <action android:name="io.github.JaJaJim.lightonkaroo.TOGGLE_LIGHTS" />
+        </intent>
+        <package android:name="io.github.JaJaJim.lightonkaroo" />
+    </queries>
+
     <application
         android:name=".Ki2Application"
         android:icon="@drawable/ic_icon"

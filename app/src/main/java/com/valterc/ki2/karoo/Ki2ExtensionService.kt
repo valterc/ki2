@@ -4,6 +4,9 @@ import android.content.ComponentName
 import android.content.Intent
 import com.valterc.ki2.BuildConfig
 import com.valterc.ki2.data.device.DeviceId
+import com.valterc.ki2.data.device.DeviceType
+import com.valterc.ki2.data.lights.BikeLightCommand
+import com.valterc.ki2.data.message.ToggleOverlayMessage
 import com.valterc.ki2.karoo.battery.BatteryAlertHandler
 import com.valterc.ki2.karoo.battery.WirelessSwitchBatteryAlertHandler
 import com.valterc.ki2.karoo.datatypes.text.FrontGearIndexDataType
@@ -129,6 +132,9 @@ class Ki2ExtensionService : KarooExtension("ki2", BuildConfig.VERSION_NAME) {
             delay(1000.milliseconds)
             extensionContext.serviceClient.savedDevices?.let {
                 for (device: DeviceId in it) {
+                    if (device.deviceType == DeviceType.ANT_BIKE_LIGHT) {
+                        continue
+                    }
                     val shiftingDevice = ShiftingDevice(extensionContext, device).source
                     emitter.onNext(shiftingDevice)
                 }
@@ -143,8 +149,24 @@ class Ki2ExtensionService : KarooExtension("ki2", BuildConfig.VERSION_NAME) {
     override fun connectDevice(uid: String, emitter: Emitter<DeviceEvent>) {
         Timber.i("[%s] Device connect", uid)
         val deviceId = DeviceId(uid)
+        if (deviceId.deviceType == DeviceType.ANT_BIKE_LIGHT) {
+            return
+        }
         extensionContext.karooDeviceTracking.deviceConnect(deviceId)
         ShiftingDevice(extensionContext, deviceId).connect(emitter)
+    }
+
+    override fun onBonusAction(actionId: String) {
+        Timber.i("Executing Ki2 BonusAction: %s", actionId)
+        val lightHandler = extensionContext.actionManager.bikeLightAndExtensionHandler
+        when (actionId) {
+            "toggle-bike-lights" -> lightHandler.handleBikeLightCommand(BikeLightCommand.TOGGLE)
+            "bike-lights-steady" -> lightHandler.handleBikeLightCommand(BikeLightCommand.STEADY_HIGH)
+            "bike-lights-flash" -> lightHandler.handleBikeLightCommand(BikeLightCommand.FLASH)
+            "bike-lights-off" -> lightHandler.handleBikeLightCommand(BikeLightCommand.OFF)
+            "toggle-rain-lock" -> extensionContext.rainLockHandler.toggle()
+            "toggle-overlay" -> extensionContext.serviceClient.sendMessage(ToggleOverlayMessage())
+        }
     }
 
     override fun startFit(emitter: Emitter<FitEffect>) {

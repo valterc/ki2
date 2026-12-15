@@ -66,6 +66,8 @@ interface IKi2Service {
     void restartDeviceConnections();
 
     void changeShiftMode(in DeviceId deviceId);
+    int sendBikeLightCommand(int commandValue);
+    void sendDeviceBikeLightCommand(in DeviceId deviceId, int commandValue);
     void reconnectDevice(in DeviceId deviceId);
 
     void saveDevice(in DeviceId deviceId);

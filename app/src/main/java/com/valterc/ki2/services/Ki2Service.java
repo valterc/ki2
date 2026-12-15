@@ -31,8 +31,10 @@ import com.valterc.ki2.data.connection.ConnectionsDataManager;
 import com.valterc.ki2.data.device.BatteryInfo;
 import com.valterc.ki2.data.device.DeviceId;
 import com.valterc.ki2.data.device.DeviceStore;
+import com.valterc.ki2.data.device.DeviceType;
 import com.valterc.ki2.data.info.DataType;
 import com.valterc.ki2.data.info.ManufacturerInfo;
+import com.valterc.ki2.data.lights.BikeLightCommand;
 import com.valterc.ki2.data.message.Message;
 import com.valterc.ki2.data.message.MessageManager;
 import com.valterc.ki2.data.message.RideStatusMessage;
@@ -493,6 +495,16 @@ public class Ki2Service extends Service implements IAntScanListener, IDeviceConn
         }
 
         @Override
+        public int sendBikeLightCommand(int commandValue) {
+            return Ki2Service.this.sendBikeLightCommandToConnectedLights(BikeLightCommand.fromValue(commandValue));
+        }
+
+        @Override
+        public void sendDeviceBikeLightCommand(DeviceId deviceId, int commandValue) throws RemoteException {
+            Ki2Service.this.sendCommandToDevice(deviceId, CommandType.BIKE_LIGHT_MODE, BikeLightCommand.fromValue(commandValue));
+        }
+
+        @Override
         public void reconnectDevice(DeviceId deviceId) {
             serviceHandler.postRetriableAction(() -> {
                 antConnectionManager.disconnect(deviceId);
@@ -632,7 +644,7 @@ public class Ki2Service extends Service implements IAntScanListener, IDeviceConn
     private void processScan() {
         if (callbackListScan.getRegisteredCallbackCount() != 0) {
             if (antManager.isAntServiceReady()) {
-                antScanner.startScan(ConfigurationStore.getScanChannelConfiguration(Ki2Service.this));
+                antScanner.startScan(ConfigurationStore.getScanChannelConfigurations(Ki2Service.this));
             }
         } else {
             antScanner.stopScan();
@@ -668,6 +680,32 @@ public class Ki2Service extends Service implements IAntScanListener, IDeviceConn
 
     private void changeShiftMode(DeviceId deviceId) throws RemoteException {
         sendCommandToDevice(deviceId, CommandType.SHIFTING_MODE, null);
+    }
+
+    private int sendBikeLightCommandToConnectedLights(BikeLightCommand command) {
+        if (command == null || command == BikeLightCommand.UNKNOWN) {
+            return 0;
+        }
+
+        int sentCount = 0;
+        for (DeviceId deviceId : deviceStore.getDevices()) {
+            if (deviceId.getDeviceType() != DeviceType.ANT_BIKE_LIGHT) {
+                continue;
+            }
+            if (!new DevicePreferences(this, deviceId).isEnabled()) {
+                continue;
+            }
+            IAntDeviceConnection connection = antConnectionManager.getConnection(deviceId);
+            if (connection != null && connection.getConnectionStatus() == ConnectionStatus.ESTABLISHED) {
+                try {
+                    connection.sendCommand(CommandType.BIKE_LIGHT_MODE, command);
+                    sentCount++;
+                } catch (Exception e) {
+                    Timber.e(e, "Unable to send light command %s to device %s", command, deviceId);
+                }
+            }
+        }
+        return sentCount;
     }
 
     @SuppressWarnings("SameParameterValue")
