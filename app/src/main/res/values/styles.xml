@@ -1,33 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Hoekradius conform gemeten Karoo-datafields (8-12dp) -->
     <style name="ShapeAppearanceOverlayLeftSide" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">0dp</item>
         <item name="cornerSizeBottomLeft">0dp</item>
-        <item name="cornerSizeTopRight">25dp</item>
-        <item name="cornerSizeBottomRight">25dp</item>
+        <item name="cornerSizeTopRight">10dp</item>
+        <item name="cornerSizeBottomRight">10dp</item>
     </style>
 
     <style name="ShapeAppearanceOverlayRightSide" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSizeTopLeft">25dp</item>
-        <item name="cornerSizeBottomLeft">25dp</item>
+        <item name="cornerSizeTopLeft">10dp</item>
+        <item name="cornerSizeBottomLeft">10dp</item>
         <item name="cornerSizeTopRight">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
 
-    <style name="AlertDialogStyle" parent="Theme.MaterialComponents.Light.Dialog">
+    <style name="AlertDialogStyle" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="colorPrimary">@color/ki2_accent</item>
+        <item name="colorSecondary">@color/ki2_accent</item>
+        <item name="colorSurface">@color/ki2_surface</item>
+        <item name="colorOnSurface">@color/ki2_text_primary</item>
+        <item name="android:colorBackground">@color/ki2_surface</item>
+        <item name="android:windowBackground">@drawable/ki2_bg_dialog</item>
+        <item name="android:textColorPrimary">@color/ki2_text_primary</item>
+        <item name="android:textColorSecondary">@color/ki2_text_secondary</item>
         <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
         <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonStyle</item>
+        <item name="buttonBarNeutralButtonStyle">@style/NegativeButtonStyle</item>
+    </style>
+
+    <style name="Ki2DialogTheme" parent="Theme.MaterialComponents.Dialog">
+        <item name="colorPrimary">@color/ki2_accent</item>
+        <item name="colorSecondary">@color/ki2_accent</item>
+        <item name="colorSurface">@color/ki2_surface</item>
+        <item name="colorOnSurface">@color/ki2_text_primary</item>
+        <item name="android:colorBackground">@color/ki2_bg</item>
+        <item name="android:windowBackground">@color/ki2_bg</item>
+        <item name="android:textColorPrimary">@color/ki2_text_primary</item>
+        <item name="android:textColorSecondary">@color/ki2_text_secondary</item>
     </style>
 
     <style name="NegativeButtonStyle" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
-        <item name="android:textColor">@color/hh_dark_blue</item>
+        <item name="android:textColor">@color/ki2_accent</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingVertical">12dp</item>
     </style>
 
     <style name="PositiveButtonStyle" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
-        <item name="android:textColor">@color/hh_dark_blue</item>
+        <item name="android:textColor">@color/ki2_accent</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingVertical">12dp</item>
+    </style>
+
+    <style name="Ki2Card">
+        <item name="android:background">@drawable/ki2_bg_card</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:minHeight">72dp</item>
+    </style>
+
+    <style name="Ki2BackFab" parent="Widget.MaterialComponents.ExtendedFloatingActionButton.Icon">
+        <item name="backgroundTint">@color/ki2_surface_variant</item>
+        <item name="iconTint">@color/ki2_text_primary</item>
+        <item name="strokeColor">@color/ki2_line</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="collapsedSize">56dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlayLeftSide</item>
+    </style>
+
+    <style name="Ki2PrimaryFab" parent="Widget.MaterialComponents.ExtendedFloatingActionButton.Icon">
+        <item name="backgroundTint">@color/ki2_fab_bg_tint</item>
+        <item name="iconTint">@color/ki2_fab_icon_tint</item>
+        <item name="strokeColor">@color/ki2_line</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="collapsedSize">56dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlayRightSide</item>
     </style>
 
 </resources>
