@@ -159,6 +159,7 @@
     <string name="text_bike_battery">Batería de la bici</string>
     <string name="text_yes">Sí</string>
     <string name="text_overlay_permission">Por favor, permite que Ki2 <b>se muestre sobre otras aplicaciones</b>.</string>
+    <string name="text_bluetooth_permission">Por favor, permite que Ki2 se conecte a dispositivos Bluetooth cercanos.</string>
     <string name="text_d_fly_channel_status">Estado del canal D-Fly</string>
     <string name="text_d_fly_channel_press">Pulsa el botón Di2 asociado a un canal D-Fly para ver su estado.</string>
     <string name="text_app_up_to_date">La aplicación está actualizada</string>

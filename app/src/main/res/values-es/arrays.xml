@@ -23,6 +23,11 @@
         <item>Timbre (nuevo)</item>
         <item>Centro de control</item>
         <item>Cajón</item>
+        <item>Multimedia: Reproducir/Pausar</item>
+        <item>Multimedia: Pista siguiente</item>
+        <item>Multimedia: Pista anterior</item>
+        <item>Multimedia: Subir volumen</item>
+        <item>Multimedia: Bajar volumen</item>
     </string-array>
 
     <string-array name="preference_titles_switch_double_press_action">
@@ -50,6 +55,11 @@
         <item>Timbre (nuevo)</item>
         <item>Centro de control</item>
         <item>Cajón</item>
+        <item>Multimedia: Reproducir/Pausar</item>
+        <item>Multimedia: Pista siguiente</item>
+        <item>Multimedia: Pista anterior</item>
+        <item>Multimedia: Subir volumen</item>
+        <item>Multimedia: Bajar volumen</item>
     </string-array>
 
     <string-array name="preference_titles_switch_hold_action">
@@ -82,6 +92,13 @@
         <item>Pitido simple continuo</item>
         <item>Timbre continuo (antiguo)</item>
         <item>Timbre continuo (nuevo)</item>
+        <item>Multimedia: Reproducir/Pausar</item>
+        <item>Multimedia: Pista siguiente</item>
+        <item>Multimedia: Pista anterior</item>
+        <item>Multimedia: Subir volumen</item>
+        <item>Multimedia: Bajar volumen</item>
+        <item>Multimedia: Subir volumen continuo</item>
+        <item>Multimedia: Bajar volumen continuo</item>
     </string-array>
 
     <string-array name="preference_titles_battery_level_low">

@@ -29,9 +29,11 @@ import io.hammerhead.karooext.models.ZoomPage;
 public class ActionAdapter {
 
     private final HashMap<KarooAction, Consumer<KarooActionEvent>> keyMapping;
+    private final MediaControlHandler mediaControlHandler;
 
     public ActionAdapter(Ki2ExtensionContext context) {
         this.keyMapping = new HashMap<>();
+        this.mediaControlHandler = new MediaControlHandler(context);
 
         this.keyMapping.put(KarooAction.TOP_LEFT, karooKeyEvent -> context.getKarooSystem().dispatch(PerformHardwareAction.TopLeftPress.INSTANCE));
         this.keyMapping.put(KarooAction.BOTTOM_LEFT, karooKeyEvent -> context.getKarooSystem().dispatch(PerformHardwareAction.BottomLeftPress.INSTANCE));
@@ -56,11 +58,20 @@ public class ActionAdapter {
         this.keyMapping.put(KarooAction.VIRTUAL_ZOOM_OUT, karooKeyEvent -> context.getKarooSystem().dispatch(new ZoomPage(false)));
         this.keyMapping.put(KarooAction.VIRTUAL_CONTROL_CENTER, karooKeyEvent -> context.getKarooSystem().dispatch(PerformHardwareAction.ControlCenterComboPress.INSTANCE));
         this.keyMapping.put(KarooAction.VIRTUAL_DRAWER_ACTION, karooKeyEvent -> context.getKarooSystem().dispatch(PerformHardwareAction.DrawerActionComboPress.INSTANCE));
+        this.keyMapping.put(KarooAction.VIRTUAL_MEDIA_PLAY_PAUSE, karooKeyEvent -> mediaControlHandler.playPause());
+        this.keyMapping.put(KarooAction.VIRTUAL_MEDIA_NEXT, karooKeyEvent -> mediaControlHandler.nextTrack());
+        this.keyMapping.put(KarooAction.VIRTUAL_MEDIA_PREVIOUS, karooKeyEvent -> mediaControlHandler.previousTrack());
+        this.keyMapping.put(KarooAction.VIRTUAL_MEDIA_VOLUME_UP, karooKeyEvent -> mediaControlHandler.volumeUp());
+        this.keyMapping.put(KarooAction.VIRTUAL_MEDIA_VOLUME_DOWN, karooKeyEvent -> mediaControlHandler.volumeDown());
+    }
+
+    public MediaControlHandler getMediaControlHandler() {
+        return mediaControlHandler;
     }
 
     private void showToast(Ki2ExtensionContext context, int textResId) {
         context.getKarooSystem()
-                .dispatch(new InRideAlert("input", R.drawable.ic_audio_alert, context.getContext().getString(R.string.category_preference_audio_alerts), context.getContext().getString(textResId), 3000L, R.color.grey_100, R.color.black));
+                .dispatch(new InRideAlert("input", R.drawable.ic_audio_alert, context.getContext().getString(R.string.category_preference_audio_alerts), context.getContext().getString(textResId), 3000L, R.color.ki2_surface, R.color.ki2_text_primary));
     }
 
     private void toggleAudioAlerts(Ki2ExtensionContext context) {

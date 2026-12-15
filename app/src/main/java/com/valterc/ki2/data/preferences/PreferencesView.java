@@ -233,6 +233,17 @@ public class PreferencesView implements Parcelable {
     }
 
     /**
+     * Indicates if Ki2 should expose a Bluetooth HID media remote to control a paired phone.
+     *
+     * @param context Ki2 application context. Cannot be a context generated from another package.
+     * @return True if Bluetooth HID phone media remote is enabled, false otherwise.
+     */
+    public boolean isSwitchBluetoothMediaRemote(Context context) {
+        return getBoolean(context.getString(R.string.preference_switch_bluetooth_media_remote),
+                () -> context.getResources().getBoolean(R.bool.default_preference_switch_bluetooth_media_remote));
+    }
+
+    /**
      * Get the battery level that should be considered as low battery.
      *
      * @param context Ki2 application context. Cannot be a context generated from another package.

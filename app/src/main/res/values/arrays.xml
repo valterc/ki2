@@ -23,6 +23,11 @@
         <item>Bell (new)</item>
         <item>Control Center</item>
         <item>Drawer</item>
+        <item>Media Play/Pause</item>
+        <item>Media Next Track</item>
+        <item>Media Previous Track</item>
+        <item>Media Volume Up</item>
+        <item>Media Volume Down</item>
     </string-array>
 
     <string-array name="preference_values_switch_single_press_action" translatable="false">
@@ -49,6 +54,11 @@
         <item>press_bell_new</item>
         <item>press_control_center</item>
         <item>press_drawer_action</item>
+        <item>press_media_play_pause</item>
+        <item>press_media_next</item>
+        <item>press_media_previous</item>
+        <item>press_media_volume_up</item>
+        <item>press_media_volume_down</item>
     </string-array>
 
     <string-array name="preference_titles_switch_double_press_action">
@@ -76,6 +86,11 @@
         <item>Bell (new)</item>
         <item>Control Center</item>
         <item>Drawer</item>
+        <item>Media Play/Pause</item>
+        <item>Media Next Track</item>
+        <item>Media Previous Track</item>
+        <item>Media Volume Up</item>
+        <item>Media Volume Down</item>
     </string-array>
 
     <string-array name="preference_values_switch_double_press_action" translatable="false">
@@ -103,6 +118,11 @@
         <item>press_bell_new</item>
         <item>press_control_center</item>
         <item>press_drawer_action</item>
+        <item>press_media_play_pause</item>
+        <item>press_media_next</item>
+        <item>press_media_previous</item>
+        <item>press_media_volume_up</item>
+        <item>press_media_volume_down</item>
     </string-array>
 
     <string-array name="preference_titles_switch_hold_action">
@@ -135,6 +155,13 @@
         <item>Continuous Single Beep</item>
         <item>Continuous Bell (old)</item>
         <item>Continuous Bell (new)</item>
+        <item>Media Play/Pause</item>
+        <item>Media Next Track</item>
+        <item>Media Previous Track</item>
+        <item>Media Volume Up</item>
+        <item>Media Volume Down</item>
+        <item>Continuous Media Volume Up</item>
+        <item>Continuous Media Volume Down</item>
     </string-array>
 
     <string-array name="preference_values_switch_hold_action" translatable="false">
@@ -167,6 +194,13 @@
         <item>hold_continuous_single_beep</item>
         <item>hold_continuous_bell_old</item>
         <item>hold_continuous_bell_new</item>
+        <item>hold_short_single_media_play_pause</item>
+        <item>hold_short_single_media_next</item>
+        <item>hold_short_single_media_previous</item>
+        <item>hold_short_single_media_volume_up</item>
+        <item>hold_short_single_media_volume_down</item>
+        <item>hold_continuous_media_volume_up</item>
+        <item>hold_continuous_media_volume_down</item>
     </string-array>
 
     <string-array name="preference_titles_battery_level_low">

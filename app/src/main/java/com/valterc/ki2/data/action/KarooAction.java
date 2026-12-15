@@ -29,7 +29,12 @@ public enum KarooAction {
     VIRTUAL_ZOOM_OUT,
     VIRTUAL_ZOOM_IN,
     VIRTUAL_CONTROL_CENTER,
-    VIRTUAL_DRAWER_ACTION;
+    VIRTUAL_DRAWER_ACTION,
+    VIRTUAL_MEDIA_PLAY_PAUSE,
+    VIRTUAL_MEDIA_NEXT,
+    VIRTUAL_MEDIA_PREVIOUS,
+    VIRTUAL_MEDIA_VOLUME_UP,
+    VIRTUAL_MEDIA_VOLUME_DOWN;
 
     private static final KarooAction[] values = KarooAction.values();
 

@@ -33,6 +33,16 @@ public class ActionManager {
 
     private void onPreferences(PreferencesView preferencesView) {
         switchesTurnScreenOn = preferencesView.isSwitchTurnScreenOn(context.getContext());
+        actionAdapter.getMediaControlHandler().setBluetoothRemoteEnabled(
+                preferencesView.isSwitchBluetoothMediaRemote(context.getContext()));
+    }
+
+    public void setSystemConnected(boolean connected) {
+        actionAdapter.getMediaControlHandler().setSystemConnected(connected);
+    }
+
+    public void dispose() {
+        actionAdapter.getMediaControlHandler().dispose();
     }
 
     private void onAction(DeviceId deviceId, KarooActionEvent karooActionEvent) {

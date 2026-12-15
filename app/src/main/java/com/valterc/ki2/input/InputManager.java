@@ -61,6 +61,11 @@ public class InputManager {
         preferenceToSwitchKeyMap.put("press_toggle_overlay", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_TOGGLE_OVERLAY, switchEvent.getRepeat()));
         preferenceToSwitchKeyMap.put("press_hide_overlay", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_HIDE_OVERLAY, switchEvent.getRepeat()));
         preferenceToSwitchKeyMap.put("press_show_overlay", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_SHOW_OVERLAY, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_media_play_pause", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_PLAY_PAUSE, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_media_next", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_NEXT, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_media_previous", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_PREVIOUS, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_media_volume_up", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_VOLUME_UP, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_media_volume_down", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_VOLUME_DOWN, switchEvent.getRepeat()));
 
         /*
          * Double press events
@@ -249,6 +254,48 @@ public class InputManager {
             }
 
             return new KarooActionEvent(KarooAction.VIRTUAL_SHOW_OVERLAY, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_media_play_pause", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_PLAY_PAUSE, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_media_next", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_NEXT, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_media_previous", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_PREVIOUS, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_media_volume_up", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_VOLUME_UP, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_media_volume_down", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_VOLUME_DOWN, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_continuous_media_volume_up", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() == SwitchCommand.LONG_PRESS_UP) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_VOLUME_UP, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_continuous_media_volume_down", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() == SwitchCommand.LONG_PRESS_UP) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_VOLUME_DOWN, switchEvent.getRepeat());
         });
     }
 

@@ -125,6 +125,12 @@
             app:summary="@string/summary_preference_switch_turn_screen_on"
             app:title="@string/title_preference_switch_turn_screen_on" />
 
+        <SwitchPreference
+            app:defaultValue="@bool/default_preference_switch_bluetooth_media_remote"
+            app:key="@string/preference_switch_bluetooth_media_remote"
+            app:summary="@string/summary_preference_switch_bluetooth_media_remote"
+            app:title="@string/title_preference_switch_bluetooth_media_remote" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>

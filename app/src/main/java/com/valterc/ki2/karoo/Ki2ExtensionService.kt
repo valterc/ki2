@@ -105,6 +105,7 @@ class Ki2ExtensionService : KarooExtension("ki2", BuildConfig.VERSION_NAME) {
             extensionContext.karooSystem.connect { connected ->
                 Timber.i("Connected to Karoo System: $connected")
 
+                extensionContext.actionManager.setSystemConnected(connected)
                 extensionContext.karooSystem.dispatch(RequestAnt(extension))
                 handlers.add(UpdateHandler(extensionContext))
                 handlers.add(OverlayWindowHandler(this, extensionContext))
@@ -145,6 +146,7 @@ class Ki2ExtensionService : KarooExtension("ki2", BuildConfig.VERSION_NAME) {
     }
 
     override fun onDestroy() {
+        extensionContext.actionManager.dispose()
         extensionContext.karooSystem.disconnect()
         extensionContext.serviceClient.dispose()
         super.onDestroy()

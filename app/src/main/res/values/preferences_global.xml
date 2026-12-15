@@ -59,6 +59,7 @@
     <string name="title_preference_overlay_position">Position</string>
     <string name="title_preference_overlay_ride_profile_filter">Ride profile filter</string>
     <string name="title_preference_switch_turn_screen_on">Turn screen on</string>
+    <string name="title_preference_switch_bluetooth_media_remote">Control phone media via Bluetooth</string>
     <string name="title_preference_accent_color">Accent Color</string>
 
     <string name="summary_preference_ant_recording">Record all ANT events and data into a file for debugging</string>
@@ -88,6 +89,7 @@
     <string name="text_preference_overlay_ride_profile_filter_all">All ride profiles</string>
     <string name="summary_preference_secondary_overlay">Show a secondary Overlay with shifting information in Ride</string>
     <string name="summary_preference_switch_turn_screen_on">Turn screen on when a switch is pressed</string>
+    <string name="summary_preference_switch_bluetooth_media_remote">Act as a Bluetooth media remote for a paired phone when using media switch actions</string>
     <string name="summary_preference_accent_color">Accent color used to highlight current gear</string>
 
     <string name="default_preference_switch_ch1_single_press" translatable="false">top_left</string>
@@ -98,6 +100,7 @@
     <string name="default_preference_switch_ch2_hold" translatable="false">map_graph_zoom_in</string>
     <string name="default_preference_switch" translatable="false">none</string>
     <bool name="default_preference_switch_turn_screen_on">true</bool>
+    <bool name="default_preference_switch_bluetooth_media_remote">false</bool>
     <string name="default_preference_battery_level_low" translatable="false">20</string>
     <string name="default_preference_battery_level_critical" translatable="false">10</string>
     <bool name="default_preference_wireless_switch_battery_notification">true</bool>
@@ -140,6 +143,7 @@
     <string name="preference_switch_ch4_double_press" translatable="false">SWITCH_CH4_DOUBLE_PRESS</string>
     <string name="preference_switch_ch4_hold" translatable="false">SWITCH_CH4_HOLD</string>
     <string name="preference_switch_turn_screen_on" translatable="false">SWITCH_TURN_SCREEN_ON</string>
+    <string name="preference_switch_bluetooth_media_remote" translatable="false">SWITCH_BLUETOOTH_MEDIA_REMOTE</string>
     <string name="preference_ant_recording" translatable="false">ANT_RECORDING</string>
     <string name="preference_battery_level_low" translatable="false">BATTERY_LEVEL_LOW</string>
     <string name="preference_battery_level_critical" translatable="false">BATTERY_LEVEL_CRITICAL</string>

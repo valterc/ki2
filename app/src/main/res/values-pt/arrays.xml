@@ -23,6 +23,11 @@
         <item>Campainha (nova)</item>
         <item>Centro de controlo</item>
         <item>Gaveta</item>
+        <item>Multimédia: Reproduzir/Pausar</item>
+        <item>Multimédia: Faixa seguinte</item>
+        <item>Multimédia: Faixa anterior</item>
+        <item>Multimédia: Aumentar volume</item>
+        <item>Multimédia: Diminuir volume</item>
     </string-array>
 
     <string-array name="preference_titles_switch_double_press_action">
@@ -50,6 +55,11 @@
         <item>Campainha (nova)</item>
         <item>Centro de controlo</item>
         <item>Gaveta</item>
+        <item>Multimédia: Reproduzir/Pausar</item>
+        <item>Multimédia: Faixa seguinte</item>
+        <item>Multimédia: Faixa anterior</item>
+        <item>Multimédia: Aumentar volume</item>
+        <item>Multimédia: Diminuir volume</item>
     </string-array>
 
     <string-array name="preference_titles_switch_hold_action">
@@ -82,6 +92,13 @@
         <item>Sinal simples contínuo</item>
         <item>Campainha contínua (antiga)</item>
         <item>Campainha contínua (nova)</item>
+        <item>Multimédia: Reproduzir/Pausar</item>
+        <item>Multimédia: Faixa seguinte</item>
+        <item>Multimédia: Faixa anterior</item>
+        <item>Multimédia: Aumentar volume</item>
+        <item>Multimédia: Diminuir volume</item>
+        <item>Multimédia: Aumentar volume contínuo</item>
+        <item>Multimédia: Diminuir volume contínuo</item>
     </string-array>
 
     <string-array name="preference_titles_battery_level_low">

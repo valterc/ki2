@@ -59,6 +59,7 @@
     <string name="title_preference_overlay_position">Posição</string>
     <string name="title_preference_overlay_ride_profile_filter">Filtro de perfil de passeio</string>
     <string name="title_preference_switch_turn_screen_on">Ligar ecrã</string>
+    <string name="title_preference_switch_bluetooth_media_remote">Controlar multimédia do telemóvel via Bluetooth</string>
     <string name="title_preference_accent_color">Cor de destaque</string>
 
     <string name="summary_preference_ant_recording">Guarda todos os eventos e dados ANT num ficheiro para diagnóstico</string>
@@ -88,6 +89,7 @@
     <string name="text_preference_overlay_ride_profile_filter_all">Todos os perfis</string>
     <string name="summary_preference_secondary_overlay">Mostra uma sobreposição secundária com informação da transmissão durante o passeio</string>
     <string name="summary_preference_switch_turn_screen_on">Liga o ecrã quando um botão é premido</string>
+    <string name="summary_preference_switch_bluetooth_media_remote">Actua como comando multimédia Bluetooth para um telemóvel emparelhado ao usar acções multimédia</string>
     <string name="summary_preference_accent_color">Cor de destaque da mudança actual</string>
 
 </resources>
