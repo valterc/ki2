@@ -25,7 +25,7 @@ public class UpdateTutorialDialog {
         this.cancelListener = onCancel;
         this.completeListener = onComplete;
 
-        AlertDialog.Builder alert = new AlertDialog.Builder(context);
+        AlertDialog.Builder alert = new AlertDialog.Builder(context, R.style.AlertDialogStyle);
         LayoutInflater factory = LayoutInflater.from(context);
         final View viewAlertDialog = factory.inflate(R.layout.dialog_update_tutorial, null);
         viewTutorial1 = viewAlertDialog.findViewById(R.id.linearlayout_update_dialog_tutorial_1);

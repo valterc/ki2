@@ -129,7 +129,7 @@ public class ListDevicesAdapter extends RecyclerView.Adapter<ListDevicesViewHold
             listenerReconnectDevice.accept(deviceId);
 
             holder.getTextViewConnectionStatus().setText(R.string.text_connecting);
-            holder.getTextViewConnectionStatus().setTextColor(holder.getTextViewConnectionStatus().getContext().getColor(R.color.hh_faded_gray));
+            holder.getTextViewConnectionStatus().setTextColor(holder.getTextViewConnectionStatus().getContext().getColor(R.color.ki2_text_secondary));
             holder.getButtonReconnect().setVisibility(View.INVISIBLE);
         });
     }
@@ -143,49 +143,53 @@ public class ListDevicesAdapter extends RecyclerView.Adapter<ListDevicesViewHold
         Context context = holder.getTextViewConnectionStatus().getContext();
 
         if (!enabled) {
+            holder.getImageViewIcon().setImageTintList(ColorStateList.valueOf(context.getColor(R.color.ki2_text_disabled)));
             holder.getTextViewConnectionStatus().setText(R.string.text_disabled);
-            holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.hh_faded_gray));
-            holder.getTextViewName().setTextColor(context.getColor(R.color.hh_dark_grey));
+            holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.ki2_disconnected));
+            holder.getTextViewName().setTextColor(context.getColor(R.color.ki2_text_disabled));
             holder.getButtonReconnect().setVisibility(View.INVISIBLE);
             return;
         }
 
         if (connectionDataInfo == null) {
+            holder.getImageViewIcon().setImageTintList(ColorStateList.valueOf(context.getColor(R.color.ki2_text_disabled)));
             holder.getTextViewConnectionStatus().setText(R.string.text_waiting_for_state);
-            holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.hh_faded_gray));
-            holder.getTextViewName().setTextColor(context.getColor(R.color.hh_faded_gray));
+            holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.ki2_text_secondary));
+            holder.getTextViewName().setTextColor(context.getColor(R.color.ki2_text_disabled));
             holder.getButtonReconnect().setVisibility(View.INVISIBLE);
             return;
         }
 
-        holder.getImageViewIcon().setImageTintList(ColorStateList.valueOf(context.getColor(R.color.hh_black)));
-        holder.getTextViewName().setTextColor(context.getColor(R.color.hh_black));
+        holder.getImageViewIcon().setImageTintList(ColorStateList.valueOf(context.getColor(R.color.ki2_accent)));
+        holder.getTextViewName().setTextColor(context.getColor(R.color.ki2_text_primary));
         holder.getTextViewConnectionStatus().setVisibility(View.VISIBLE);
 
         switch (connectionDataInfo.getConnectionStatus()) {
 
             case INVALID:
                 holder.getTextViewConnectionStatus().setText(R.string.text_failed);
-                holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.hh_red));
+                holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.ki2_battery_critical));
                 holder.getButtonReconnect().setVisibility(View.VISIBLE);
                 break;
 
             case NEW:
             case CONNECTING:
                 holder.getTextViewConnectionStatus().setText(R.string.text_connecting);
-                holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.hh_faded_gray));
+                holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.ki2_text_secondary));
                 holder.getButtonReconnect().setVisibility(View.INVISIBLE);
                 break;
 
             case ESTABLISHED:
                 holder.getTextViewConnectionStatus().setText(R.string.text_connected);
-                holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.hh_green));
+                holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.ki2_connected));
                 holder.getButtonReconnect().setVisibility(View.INVISIBLE);
                 break;
 
             case CLOSED:
+                holder.getImageViewIcon().setImageTintList(ColorStateList.valueOf(context.getColor(R.color.ki2_text_disabled)));
+                holder.getTextViewName().setTextColor(context.getColor(R.color.ki2_text_disabled));
                 holder.getTextViewConnectionStatus().setText(R.string.text_not_found);
-                holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.hh_red));
+                holder.getTextViewConnectionStatus().setTextColor(context.getColor(R.color.ki2_disconnected));
                 holder.getButtonReconnect().setVisibility(View.VISIBLE);
                 break;
 

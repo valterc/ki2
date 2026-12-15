@@ -3,7 +3,6 @@ package com.valterc.ki2.fragments.devices.list;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -142,17 +141,14 @@ public class ListDevicesFragment extends Fragment implements IKarooKeyListener {
                 super.onSelectedChanged(viewHolder, actionState);
 
                 if (viewHolder != null && actionState == ItemTouchHelper.ACTION_STATE_DRAG) {
-                    viewHolder.itemView.setBackgroundResource(R.color.white);
+                    viewHolder.itemView.setBackgroundResource(R.drawable.ki2_bg_card_dragging);
                 }
             }
 
             @Override
             public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
                 super.clearView(recyclerView, viewHolder);
-
-                TypedValue outValue = new TypedValue();
-                requireContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, outValue, true);
-                viewHolder.itemView.setBackgroundResource(outValue.resourceId);
+                viewHolder.itemView.setBackgroundResource(R.drawable.ki2_bg_card);
             }
         };
 

@@ -11,7 +11,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 import androidx.preference.PreferenceManager;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.valterc.ki2.R;
@@ -42,7 +41,6 @@ public class AccentColorDialogFragment extends DialogFragment {
             dismiss();
         });
         recyclerViewOptions.setAdapter(adapter);
-        recyclerViewOptions.addItemDecoration(new DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL));
 
         String currentValue = PreferenceManager.getDefaultSharedPreferences(requireContext()).getString(requireArguments().getString(PREFERENCE_KEY), null);
         recyclerViewOptions.smoothScrollToPosition(adapter.getItemIndex(currentValue));

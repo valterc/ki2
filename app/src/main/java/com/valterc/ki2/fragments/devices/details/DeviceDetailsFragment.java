@@ -145,7 +145,7 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
                 viewModel.reconnect();
                 buttonReconnect.setEnabled(false);
                 textViewConnectionStatus.setText(R.string.text_connecting);
-                textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.hh_black));
+                textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.ki2_text_secondary));
             } catch (Exception e) {
                 Timber.e(e, "Unable to reconnect");
                 Toast.makeText(requireContext(), R.string.text_unable_to_connect, Toast.LENGTH_SHORT).show();
@@ -240,7 +240,7 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
                             viewModel.getDevicePreferences(requireContext()).setEnabled(false);
 
                             textViewConnectionStatus.setText(R.string.text_disabled);
-                            textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.hh_dark_grey));
+                            textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.ki2_disconnected));
                             textViewSignal.setText(R.string.text_na);
                             buttonReconnect.setEnabled(false);
                             linearLayoutData.setVisibility(View.GONE);
@@ -275,7 +275,7 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
 
         if (!devicePreferences.isEnabled()) {
             textViewConnectionStatus.setText(R.string.text_disabled);
-            textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.hh_dark_grey));
+            textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.ki2_disconnected));
             textViewSignal.setText(R.string.text_na);
             buttonReconnect.setEnabled(false);
             linearLayoutData.setVisibility(View.GONE);
@@ -301,33 +301,33 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
 
                 case INVALID:
                     textViewConnectionStatus.setText(R.string.text_failed);
-                    textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.hh_red));
+                    textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.ki2_battery_critical));
                     break;
 
                 case NEW:
                 case CONNECTING:
                     buttonReconnect.setEnabled(false);
                     textViewConnectionStatus.setText(R.string.text_connecting);
-                    textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.hh_black));
+                    textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.ki2_text_secondary));
                     textViewSignal.setText(R.string.text_na);
                     break;
 
                 case ESTABLISHED:
                     buttonReconnect.setEnabled(false);
                     textViewConnectionStatus.setText(R.string.text_connected);
-                    textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.hh_black));
+                    textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.ki2_connected));
                     linearLayoutData.setVisibility(View.VISIBLE);
                     break;
 
                 case CLOSED:
                     if (viewModel.getDevicePreferences(requireContext()).isEnabled()) {
                         textViewConnectionStatus.setText(R.string.text_not_found);
-                        textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.hh_red));
+                        textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.ki2_battery_critical));
                         textViewSignal.setText(R.string.text_na);
                         buttonReconnect.setEnabled(true);
                     } else {
                         textViewConnectionStatus.setText(R.string.text_disabled);
-                        textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.hh_dark_grey));
+                        textViewConnectionStatus.setTextColor(requireContext().getColor(R.color.ki2_disconnected));
                         textViewSignal.setText(R.string.text_na);
                         buttonReconnect.setEnabled(false);
                         linearLayoutData.setVisibility(View.GONE);
@@ -449,54 +449,60 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
 
     private static void setBatteryPercentageIcon(TextView textView, int percentage) {
         int drawableId;
-        int colorId;
         if (percentage >= 80) {
             drawableId = R.drawable.ic_battery_5;
-            colorId = R.color.hh_success_green_600;
-        } else if (percentage >= 70) {
+        } else if (percentage >= 60) {
             drawableId = R.drawable.ic_battery_4;
-            colorId = R.color.hh_success_green_600;
-        } else if (percentage >= 50) {
+        } else if (percentage >= 40) {
             drawableId = R.drawable.ic_battery_3;
-            colorId = R.color.hh_success_green_600;
-        } else if (percentage >= 30) {
-            drawableId = R.drawable.ic_battery_2;
-            colorId = R.color.hh_yellow_darker;
         } else if (percentage >= 20) {
+            drawableId = R.drawable.ic_battery_2;
+        } else if (percentage >= 10) {
             drawableId = R.drawable.ic_battery_1;
-            colorId = R.color.hh_red;
         } else {
             drawableId = R.drawable.ic_battery_0;
-            colorId = R.color.hh_red;
         }
+
+        int colorId;
+        if (percentage < 10) {
+            colorId = R.color.ki2_battery_critical;
+        } else if (percentage < 20) {
+            colorId = R.color.ki2_battery_low;
+        } else {
+            colorId = R.color.ki2_battery_ok;
+        }
+
         setBatteryIcon(textView, drawableId, colorId);
     }
 
     private static void setBatteryIcon(TextView textView, @DrawableRes int drawableId, @ColorRes int colorId) {
+        int resolvedColor = textView.getContext().getColor(colorId);
+        textView.setTextColor(resolvedColor);
         TextViewCompat.setCompoundDrawablesRelativeWithIntrinsicBounds(textView, 0, 0, drawableId, 0);
-        TextViewCompat.setCompoundDrawableTintList(textView, ColorStateList.valueOf(textView.getContext().getColor(colorId)));
+        TextViewCompat.setCompoundDrawableTintList(textView, ColorStateList.valueOf(resolvedColor));
     }
 
     private static void setWirelessSwitchBatteryLevel(TextView textView, WirelessSwitchBatteryLevel level) {
         switch (level) {
             case LOW:
                 textView.setText(R.string.text_battery_low);
-                setBatteryIcon(textView, R.drawable.ic_battery_1, R.color.hh_red);
+                setBatteryIcon(textView, R.drawable.ic_battery_1, R.color.ki2_battery_critical);
                 break;
 
             case MID:
                 textView.setText(R.string.text_battery_mid);
-                setBatteryIcon(textView, R.drawable.ic_battery_3, R.color.hh_success_green_600);
+                setBatteryIcon(textView, R.drawable.ic_battery_3, R.color.ki2_battery_ok);
                 break;
 
             case HIGH:
                 textView.setText(R.string.text_battery_high);
-                setBatteryIcon(textView, R.drawable.ic_battery_5, R.color.hh_success_green_600);
+                setBatteryIcon(textView, R.drawable.ic_battery_5, R.color.ki2_battery_ok);
                 break;
 
             case UNKNOWN:
             default:
                 textView.setText(R.string.text_unknown);
+                textView.setTextColor(textView.getContext().getColor(R.color.ki2_text_secondary));
                 TextViewCompat.setCompoundDrawablesRelativeWithIntrinsicBounds(textView, 0, 0, 0, 0);
                 break;
         }
