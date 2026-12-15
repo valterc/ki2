@@ -66,6 +66,9 @@ public class InputManager {
         preferenceToSwitchKeyMap.put("press_media_previous", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_PREVIOUS, switchEvent.getRepeat()));
         preferenceToSwitchKeyMap.put("press_media_volume_up", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_VOLUME_UP, switchEvent.getRepeat()));
         preferenceToSwitchKeyMap.put("press_media_volume_down", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_VOLUME_DOWN, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_toggle_rain_lock", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_TOGGLE_RAIN_LOCK, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_enable_rain_lock", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_ENABLE_RAIN_LOCK, switchEvent.getRepeat()));
+        preferenceToSwitchKeyMap.put("press_disable_rain_lock", (switchEvent, converter) -> new KarooActionEvent(KarooAction.VIRTUAL_DISABLE_RAIN_LOCK, switchEvent.getRepeat()));
 
         /*
          * Double press events
@@ -296,6 +299,24 @@ public class InputManager {
                 return null;
             }
             return new KarooActionEvent(KarooAction.VIRTUAL_MEDIA_VOLUME_DOWN, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_toggle_rain_lock", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_TOGGLE_RAIN_LOCK, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_enable_rain_lock", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_ENABLE_RAIN_LOCK, switchEvent.getRepeat());
+        });
+        preferenceToSwitchKeyMap.put("hold_short_single_disable_rain_lock", (switchEvent, converter) -> {
+            if (switchEvent.getCommand() != SwitchCommand.LONG_PRESS_DOWN) {
+                return null;
+            }
+            return new KarooActionEvent(KarooAction.VIRTUAL_DISABLE_RAIN_LOCK, switchEvent.getRepeat());
         });
     }
 

@@ -171,6 +171,11 @@
     <string name="text_yes">Yes</string>
     <string name="text_overlay_permission">Please allow Ki2 to <b>Display Over Other Apps</b>.</string>
     <string name="text_bluetooth_permission">Please allow Ki2 to connect to nearby Bluetooth devices.</string>
+    <string name="text_rain_lock">Rain Lock</string>
+    <string name="text_rain_lock_enabled">Touchscreen locked</string>
+    <string name="text_rain_lock_disabled">Touchscreen unlocked</string>
+    <string name="text_rain_lock_slide_to_unlock">Slide right to unlock</string>
+    <string name="text_rain_lock_permission_needed">Allow Ki2 to display over other apps to use Rain Lock</string>
     <string name="text_d_fly_channel_status">D-Fly Channel Status</string>
     <string name="text_d_fly_channel_press">Press the Di2 button associated to a D-Fly channel to see its status.</string>
     <string name="text_app_up_to_date">App is up-to-date</string>

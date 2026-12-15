@@ -63,6 +63,9 @@ public class ActionAdapter {
         this.keyMapping.put(KarooAction.VIRTUAL_MEDIA_PREVIOUS, karooKeyEvent -> mediaControlHandler.previousTrack());
         this.keyMapping.put(KarooAction.VIRTUAL_MEDIA_VOLUME_UP, karooKeyEvent -> mediaControlHandler.volumeUp());
         this.keyMapping.put(KarooAction.VIRTUAL_MEDIA_VOLUME_DOWN, karooKeyEvent -> mediaControlHandler.volumeDown());
+        this.keyMapping.put(KarooAction.VIRTUAL_TOGGLE_RAIN_LOCK, karooKeyEvent -> context.getRainLockHandler().toggle());
+        this.keyMapping.put(KarooAction.VIRTUAL_ENABLE_RAIN_LOCK, karooKeyEvent -> context.getRainLockHandler().enable(true));
+        this.keyMapping.put(KarooAction.VIRTUAL_DISABLE_RAIN_LOCK, karooKeyEvent -> context.getRainLockHandler().disable(true));
     }
 
     public MediaControlHandler getMediaControlHandler() {

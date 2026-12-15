@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/framelayout_rain_lock_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:focusable="false">
+
+    <LinearLayout
+        android:id="@+id/linearlayout_rain_lock_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/ki2_bg_rain_lock_pill"
+        android:gravity="center_vertical"
+        android:minHeight="36dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:contentDescription="@string/text_rain_lock"
+            android:src="@drawable/ic_lock"
+            app:tint="@color/ki2_accent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="ibm-plex-sans-condensed"
+            android:letterSpacing="0.06"
+            android:text="@string/text_rain_lock"
+            android:textAllCaps="true"
+            android:textColor="@color/ki2_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/framelayout_rain_lock_slider_track"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/ki2_bg_rain_lock_pill"
+        android:padding="4dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fontFamily="ibm-plex-sans-condensed"
+            android:gravity="center"
+            android:letterSpacing="0.06"
+            android:text="@string/text_rain_lock_slide_to_unlock"
+            android:textAllCaps="true"
+            android:textColor="@color/ki2_text_secondary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <FrameLayout
+            android:id="@+id/framelayout_rain_lock_slider_thumb"
+            android:layout_width="56dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="@drawable/ki2_bg_rain_lock_thumb">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/text_rain_lock"
+                android:src="@drawable/ic_lock"
+                app:tint="@color/ki2_accent_on" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+</FrameLayout>

@@ -34,7 +34,10 @@ public enum KarooAction {
     VIRTUAL_MEDIA_NEXT,
     VIRTUAL_MEDIA_PREVIOUS,
     VIRTUAL_MEDIA_VOLUME_UP,
-    VIRTUAL_MEDIA_VOLUME_DOWN;
+    VIRTUAL_MEDIA_VOLUME_DOWN,
+    VIRTUAL_TOGGLE_RAIN_LOCK,
+    VIRTUAL_ENABLE_RAIN_LOCK,
+    VIRTUAL_DISABLE_RAIN_LOCK;
 
     private static final KarooAction[] values = KarooAction.values();
 

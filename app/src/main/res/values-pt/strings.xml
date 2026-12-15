@@ -160,6 +160,11 @@
     <string name="text_yes">Sim</string>
     <string name="text_overlay_permission">Permita que o Ki2 <b>se sobreponha a outras aplicações</b>.</string>
     <string name="text_bluetooth_permission">Permita que o Ki2 se ligue a dispositivos Bluetooth próximos.</string>
+    <string name="text_rain_lock">Bloqueio de chuva</string>
+    <string name="text_rain_lock_enabled">Ecrã táctil bloqueado</string>
+    <string name="text_rain_lock_disabled">Ecrã táctil desbloqueado</string>
+    <string name="text_rain_lock_slide_to_unlock">Deslize para a direita para desbloquear</string>
+    <string name="text_rain_lock_permission_needed">Permita que o Ki2 se sobreponha a outras aplicações para usar o bloqueio de chuva</string>
     <string name="text_d_fly_channel_status">Estado do canal D-Fly</string>
     <string name="text_d_fly_channel_press">Prima o botão Di2 associado a um canal D-Fly para ver o respectivo estado.</string>
     <string name="text_app_up_to_date">Aplicação actualizada</string>

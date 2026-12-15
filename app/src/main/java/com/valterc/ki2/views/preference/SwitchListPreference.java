@@ -2,14 +2,18 @@ package com.valterc.ki2.views.preference;
 
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
 import android.content.ServiceConnection;
 import android.os.IBinder;
+import android.provider.Settings;
 import android.util.AttributeSet;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.ListPreference;
 
+import com.valterc.ki2.R;
 import com.valterc.ki2.data.message.AudioAlertMessage;
 import com.valterc.ki2.services.IKi2Service;
 import com.valterc.ki2.services.Ki2Service;
@@ -53,6 +57,18 @@ public class SwitchListPreference extends ListPreference {
     @Override
     public void setValue(String value) {
         super.setValue(value);
+
+        if (value != null && (value.equals("press_toggle_rain_lock")
+                || value.equals("press_enable_rain_lock")
+                || value.equals("hold_short_single_toggle_rain_lock")
+                || value.equals("hold_short_single_enable_rain_lock"))) {
+            if (!Settings.canDrawOverlays(getContext())) {
+                Toast.makeText(getContext(), getContext().getText(R.string.text_overlay_permission), Toast.LENGTH_LONG).show();
+                Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(intent);
+            }
+        }
 
         try {
             if (service != null) {

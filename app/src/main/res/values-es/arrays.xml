@@ -28,6 +28,9 @@
         <item>Multimedia: Pista anterior</item>
         <item>Multimedia: Subir volumen</item>
         <item>Multimedia: Bajar volumen</item>
+        <item>Alternar bloqueo por lluvia</item>
+        <item>Activar bloqueo por lluvia</item>
+        <item>Desactivar bloqueo por lluvia</item>
     </string-array>
 
     <string-array name="preference_titles_switch_double_press_action">
@@ -60,6 +63,9 @@
         <item>Multimedia: Pista anterior</item>
         <item>Multimedia: Subir volumen</item>
         <item>Multimedia: Bajar volumen</item>
+        <item>Alternar bloqueo por lluvia</item>
+        <item>Activar bloqueo por lluvia</item>
+        <item>Desactivar bloqueo por lluvia</item>
     </string-array>
 
     <string-array name="preference_titles_switch_hold_action">
@@ -99,6 +105,9 @@
         <item>Multimedia: Bajar volumen</item>
         <item>Multimedia: Subir volumen continuo</item>
         <item>Multimedia: Bajar volumen continuo</item>
+        <item>Alternar bloqueo por lluvia</item>
+        <item>Activar bloqueo por lluvia</item>
+        <item>Desactivar bloqueo por lluvia</item>
     </string-array>
 
     <string-array name="preference_titles_battery_level_low">

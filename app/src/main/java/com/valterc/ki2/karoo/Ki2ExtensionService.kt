@@ -38,6 +38,7 @@ import io.hammerhead.karooext.models.Device
 import io.hammerhead.karooext.models.DeviceEvent
 import io.hammerhead.karooext.models.FitEffect
 import io.hammerhead.karooext.models.RequestAnt
+import io.hammerhead.karooext.models.RideState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -106,6 +107,12 @@ class Ki2ExtensionService : KarooExtension("ki2", BuildConfig.VERSION_NAME) {
                 Timber.i("Connected to Karoo System: $connected")
 
                 extensionContext.actionManager.setSystemConnected(connected)
+                extensionContext.rainLockHandler.attachService(this)
+                extensionContext.karooSystem.addConsumer { rideState: RideState ->
+                    if (rideState is RideState.Idle) {
+                        extensionContext.rainLockHandler.disable(false)
+                    }
+                }
                 extensionContext.karooSystem.dispatch(RequestAnt(extension))
                 handlers.add(UpdateHandler(extensionContext))
                 handlers.add(OverlayWindowHandler(this, extensionContext))
@@ -146,6 +153,7 @@ class Ki2ExtensionService : KarooExtension("ki2", BuildConfig.VERSION_NAME) {
     }
 
     override fun onDestroy() {
+        extensionContext.rainLockHandler.dispose()
         extensionContext.actionManager.dispose()
         extensionContext.karooSystem.disconnect()
         extensionContext.serviceClient.dispose()

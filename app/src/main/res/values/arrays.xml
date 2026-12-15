@@ -28,6 +28,9 @@
         <item>Media Previous Track</item>
         <item>Media Volume Up</item>
         <item>Media Volume Down</item>
+        <item>Toggle Rain Lock</item>
+        <item>Enable Rain Lock</item>
+        <item>Disable Rain Lock</item>
     </string-array>
 
     <string-array name="preference_values_switch_single_press_action" translatable="false">
@@ -59,6 +62,9 @@
         <item>press_media_previous</item>
         <item>press_media_volume_up</item>
         <item>press_media_volume_down</item>
+        <item>press_toggle_rain_lock</item>
+        <item>press_enable_rain_lock</item>
+        <item>press_disable_rain_lock</item>
     </string-array>
 
     <string-array name="preference_titles_switch_double_press_action">
@@ -91,6 +97,9 @@
         <item>Media Previous Track</item>
         <item>Media Volume Up</item>
         <item>Media Volume Down</item>
+        <item>Toggle Rain Lock</item>
+        <item>Enable Rain Lock</item>
+        <item>Disable Rain Lock</item>
     </string-array>
 
     <string-array name="preference_values_switch_double_press_action" translatable="false">
@@ -123,6 +132,9 @@
         <item>press_media_previous</item>
         <item>press_media_volume_up</item>
         <item>press_media_volume_down</item>
+        <item>press_toggle_rain_lock</item>
+        <item>press_enable_rain_lock</item>
+        <item>press_disable_rain_lock</item>
     </string-array>
 
     <string-array name="preference_titles_switch_hold_action">
@@ -162,6 +174,9 @@
         <item>Media Volume Down</item>
         <item>Continuous Media Volume Up</item>
         <item>Continuous Media Volume Down</item>
+        <item>Toggle Rain Lock</item>
+        <item>Enable Rain Lock</item>
+        <item>Disable Rain Lock</item>
     </string-array>
 
     <string-array name="preference_values_switch_hold_action" translatable="false">
@@ -201,6 +216,9 @@
         <item>hold_short_single_media_volume_down</item>
         <item>hold_continuous_media_volume_up</item>
         <item>hold_continuous_media_volume_down</item>
+        <item>hold_short_single_toggle_rain_lock</item>
+        <item>hold_short_single_enable_rain_lock</item>
+        <item>hold_short_single_disable_rain_lock</item>
     </string-array>
 
     <string-array name="preference_titles_battery_level_low">
