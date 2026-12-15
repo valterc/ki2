@@ -21,7 +21,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.checkbox.MaterialCheckBox;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.valterc.ki2.R;
 import com.valterc.ki2.data.device.DeviceId;
 import com.valterc.ki2.data.preferences.device.DevicePreferences;
@@ -99,11 +99,11 @@ public class DeviceGearingFragment extends Fragment {
         View viewAutoGearing = view.findViewById(R.id.linearlayout_device_gearing_auto);
         View viewAutoGearingData = view.findViewById(R.id.linearlayout_device_gearing_auto_data);
 
-        MaterialCheckBox checkBoxAutoDetect = view.findViewById(R.id.checkbox_device_gearing_auto_detect);
+        SwitchMaterial checkBoxAutoDetect = view.findViewById(R.id.checkbox_device_gearing_auto_detect);
         checkBoxAutoDetect.setChecked(devicePreferences.isGearingDetectedAutomatically());
-        checkBoxAutoDetect.addOnCheckedStateChangedListener((checkBox, state) -> {
-            devicePreferences.setGearingDetectedAutomatically(checkBox.isChecked());
-            if (checkBox.isChecked()) {
+        checkBoxAutoDetect.setOnCheckedChangeListener((checkBox, isChecked) -> {
+            devicePreferences.setGearingDetectedAutomatically(isChecked);
+            if (isChecked) {
                 viewCustomGearing.setVisibility(View.GONE);
                 viewAutoGearing.setVisibility(View.VISIBLE);
             } else {

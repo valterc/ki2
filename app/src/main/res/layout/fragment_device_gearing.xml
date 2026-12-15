@@ -11,19 +11,18 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/ki2_bg_card"
-        android:paddingHorizontal="16dp">
+        android:background="@drawable/ki2_bg_card">
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.switchmaterial.SwitchMaterial
             android:id="@+id/checkbox_device_gearing_auto_detect"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:button="@null"
-            android:drawableEnd="?android:attr/listChoiceIndicatorMultiple"
+            android:background="?attr/selectableItemBackground"
             android:minHeight="56dp"
+            android:paddingHorizontal="16dp"
             android:text="@string/text_detect_automatically"
-            android:textColor="@color/ki2_text_primary" />
+            android:textColor="@color/ki2_text_primary"
+            app:useMaterialThemeColors="true" />
 
     </LinearLayout>
 
@@ -39,11 +38,14 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="ibm-plex-sans-condensed"
+            android:letterSpacing="0.06"
             android:paddingHorizontal="6dp"
             android:paddingBottom="6dp"
             android:text="@string/text_automatically_detected"
+            android:textAllCaps="true"
             android:textColor="@color/ki2_text_secondary"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -117,11 +119,14 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="ibm-plex-sans-condensed"
+            android:letterSpacing="0.06"
             android:paddingHorizontal="6dp"
             android:paddingBottom="6dp"
             android:text="@string/text_custom_gearing"
+            android:textAllCaps="true"
             android:textColor="@color/ki2_text_secondary"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <LinearLayout

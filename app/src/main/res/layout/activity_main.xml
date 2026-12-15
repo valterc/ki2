@@ -17,51 +17,64 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/ki2_surface"
-            android:orientation="vertical"
-            android:paddingBottom="4dp">
+            android:minHeight="58dp">
 
             <TextView
                 android:id="@+id/textview_main_title"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
+                android:layout_marginStart="16dp"
+                android:fontFamily="ibm-plex-sans"
                 android:includeFontPadding="false"
-                android:paddingTop="4dp"
                 android:text="@string/app_name"
-                android:textAlignment="center"
                 android:textColor="@color/ki2_text_primary"
-                android:textSize="44sp"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/textview_main_message"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/text_main_message"
-                android:textAlignment="center"
                 android:textColor="@color/ki2_text_secondary"
-                app:layout_constraintTop_toBottomOf="@id/textview_main_title" />
+                android:textSize="13sp"
+                app:layout_constraintBaseline_toBaselineOf="@id/textview_main_title"
+                app:layout_constraintEnd_toStartOf="@id/textview_main_version"
+                app:layout_constraintStart_toEndOf="@id/textview_main_title" />
 
             <TextView
                 android:id="@+id/textview_main_version"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
+                android:layout_marginEnd="14dp"
                 android:textColor="@color/ki2_text_secondary"
                 android:textSize="12sp"
-                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="DEV" />
 
             <androidx.fragment.app.FragmentContainerView
                 android:id="@+id/container_update_overlay"
                 android:layout_width="match_parent"
-                android:layout_height="64dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:layout="@layout/fragment_update_overlay" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ki2_line" />
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tabs"
@@ -69,11 +82,14 @@
             android:layout_height="wrap_content"
             android:background="@color/ki2_surface"
             android:minHeight="56dp"
+            app:tabGravity="fill"
             app:tabIconTint="@color/mtrl_tabs_icon_color_selector"
             app:tabIndicatorColor="@color/ki2_accent"
+            app:tabIndicatorFullWidth="true"
             app:tabIndicatorHeight="3dp"
             app:tabInlineLabel="true"
-            app:tabMode="scrollable"
+            app:tabMaxWidth="0dp"
+            app:tabMode="fixed"
             app:tabSelectedTextColor="@color/ki2_accent"
             app:tabTextColor="@color/ki2_text_secondary">
 

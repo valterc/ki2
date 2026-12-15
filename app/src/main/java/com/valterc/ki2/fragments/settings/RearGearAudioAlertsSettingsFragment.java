@@ -25,6 +25,7 @@ public class RearGearAudioAlertsSettingsFragment extends PreferenceFragmentCompa
         final RecyclerView recyclerView = getListView();
         final Resources resources = getResources();
         float paddingBottom = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 80, resources.getDisplayMetrics());
+        recyclerView.setClipToPadding(false);
         recyclerView.setPadding(0, 0, 0, (int) paddingBottom);
     }
 

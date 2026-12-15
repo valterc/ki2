@@ -12,11 +12,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:fontFamily="sans-serif-medium"
-        android:paddingHorizontal="20dp"
+        android:fontFamily="ibm-plex-sans"
+        android:paddingHorizontal="16dp"
         android:text="@string/app_name"
         android:textColor="@color/ki2_text_primary"
-        android:textSize="32sp"
+        android:textSize="22sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -47,7 +48,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end|center_vertical"
             android:gravity="center_vertical"
-            android:paddingHorizontal="15dp"
+            android:paddingHorizontal="14dp"
             android:text="@string/text_checking_for_updates"
             android:textColor="@color/ki2_text_secondary"
             android:textSize="12sp" />
@@ -71,7 +72,7 @@
             android:layout_gravity="end"
             android:drawablePadding="5dp"
             android:gravity="center_vertical"
-            android:paddingHorizontal="15dp"
+            android:paddingHorizontal="14dp"
             android:text="@string/text_app_up_to_date"
             android:textColor="@color/ki2_text_primary"
             android:textSize="12sp"
@@ -97,7 +98,7 @@
             android:layout_gravity="end"
             android:drawablePadding="5dp"
             android:gravity="center_vertical"
-            android:paddingHorizontal="15dp"
+            android:paddingHorizontal="14dp"
             android:text="@string/text_unable_to_check_for_updates"
             android:textColor="@color/ki2_text_primary"
             android:textSize="12sp"
@@ -122,7 +123,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginEnd="15dp"
+            android:layout_marginEnd="12dp"
             android:backgroundTint="@color/ki2_accent"
             android:contentDescription="@string/text_update_ki2"
             android:minHeight="56dp"
@@ -132,11 +133,5 @@
             app:iconTint="@color/ki2_accent_on" />
 
     </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/ki2_line"
-        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

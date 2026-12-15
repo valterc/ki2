@@ -26,7 +26,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.google.android.material.checkbox.MaterialCheckBox;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.valterc.ki2.R;
 import com.valterc.ki2.activities.devices.gearing.DeviceGearingActivity;
 import com.valterc.ki2.data.device.DeviceId;
@@ -226,10 +226,10 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
 
         DevicePreferences devicePreferences = viewModel.getDevicePreferences(requireContext());
 
-        MaterialCheckBox checkBoxEnabled = view.findViewById(R.id.checkbox_device_details_enabled);
+        SwitchMaterial checkBoxEnabled = view.findViewById(R.id.checkbox_device_details_enabled);
         checkBoxEnabled.setChecked(devicePreferences.isEnabled());
-        checkBoxEnabled.addOnCheckedStateChangedListener((checkBox, state) -> {
-            if (checkBox.isChecked()) {
+        checkBoxEnabled.setOnCheckedChangeListener((checkBox, isChecked) -> {
+            if (isChecked) {
                 viewModel.getDevicePreferences(requireContext()).setEnabled(true);
             } else {
                 new AlertDialog.Builder(requireContext(), R.style.AlertDialogStyle)
@@ -246,14 +246,15 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
                             linearLayoutData.setVisibility(View.GONE);
                         })
                         .setNegativeButton(R.string.text_cancel, (dialog, whichButton) ->
-                                checkBox.setChecked(true)).show();
+                                checkBox.setChecked(true))
+                        .setOnCancelListener(dialog -> checkBox.setChecked(true)).show();
             }
         });
 
-        MaterialCheckBox checkBoxSwitchEventsOnly = view.findViewById(R.id.checkbox_device_details_switch_only);
+        SwitchMaterial checkBoxSwitchEventsOnly = view.findViewById(R.id.checkbox_device_details_switch_only);
         checkBoxSwitchEventsOnly.setChecked(devicePreferences.isSwitchEventsOnly());
-        checkBoxSwitchEventsOnly.addOnCheckedStateChangedListener((checkBox, state) -> {
-            if (!checkBox.isChecked()) {
+        checkBoxSwitchEventsOnly.setOnCheckedChangeListener((checkBox, isChecked) -> {
+            if (!isChecked) {
                 viewModel.getDevicePreferences(requireContext()).setSwitchEventsOnly(false);
             } else {
                 new AlertDialog.Builder(requireContext(), R.style.AlertDialogStyle)
@@ -262,7 +263,8 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
                         .setPositiveButton(android.R.string.ok, (dialog, whichButton) ->
                                 viewModel.getDevicePreferences(requireContext()).setSwitchEventsOnly(true))
                         .setNegativeButton(R.string.text_cancel, (dialog, whichButton) ->
-                                checkBox.setChecked(false)).show();
+                                checkBox.setChecked(false))
+                        .setOnCancelListener(dialog -> checkBox.setChecked(false)).show();
             }
         });
 

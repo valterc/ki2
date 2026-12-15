@@ -59,16 +59,16 @@
     <color name="battery_border_dark">#FFD0D0D0</color>
     <color name="battery_background_dark">#70E0E0E0</color>
 
-    <!-- ===== Ki2 dark theme tokens (Karoo-stijl) ===== -->
-    <color name="ki2_bg">#FF000000</color>            <!-- zuiver zwart, zelfde als Karoo ridescherm -->
-    <color name="ki2_surface">#FF14181D</color>       <!-- kaarten/tegels -->
-    <color name="ki2_surface_variant">#FF1B2128</color>
-    <color name="ki2_line">#FF2A323C</color>          <!-- 1px randen en dividers -->
-    <color name="ki2_text_primary">#FFF2F5F7</color>
-    <color name="ki2_text_secondary">#FF8A95A1</color>
-    <color name="ki2_text_disabled">#FF5C6672</color>
+    <!-- ===== Ki2 dark theme tokens (Karoo 3 neutraal carbon-palet) ===== -->
+    <color name="ki2_bg">#FF000000</color>            <!-- zuiver zwart, vloeit over in Karoo 3 bezel -->
+    <color name="ki2_surface">#FF161616</color>       <!-- neutraal carbon voor kaarten en balken -->
+    <color name="ki2_surface_variant">#FF202020</color>
+    <color name="ki2_line">#FF2E2E2E</color>          <!-- 1dp neutrale randen en dividers -->
+    <color name="ki2_text_primary">#FFFFFFFF</color>  <!-- puur wit voor maximale leesbaarheid buiten -->
+    <color name="ki2_text_secondary">#FFA3A3A3</color>
+    <color name="ki2_text_disabled">#FF5E5E5E</color>
     <color name="ki2_accent">#FFF8E400</color>        <!-- = hh_yellow, Hammerhead-geel -->
-    <color name="ki2_accent_on">#FF1B2D2D</color>
+    <color name="ki2_accent_on">#FF111111</color>
 
     <color name="ki2_battery_ok">@color/hh_success_green_500</color>   <!-- #32E09A -->
     <color name="ki2_battery_low">@color/hh_orange</color>             <!-- #FD7919, drempel 20% -->
