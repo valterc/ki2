@@ -57,14 +57,16 @@ class OverlaySwitchBatteriesTest {
     )
 
     @Test
-    fun defaultOverlaysShowSwitchBatteriesAfterBatteryPercentage() {
+    fun defaultOverlaysShowSwitchBatteriesAfterMainBattery() {
         val themes = mapOf(
             "default_light_gear_index" to R.color.battery_border_light,
             "default_dark_gear_size_ratio" to R.color.battery_border_dark,
             "simple_light" to R.color.battery_border_light,
             "simple_dark" to R.color.battery_border_dark
         )
-        val switchBatteryHeight = (10 * context.resources.displayMetrics.density).roundToInt()
+        val density = context.resources.displayMetrics.density
+        val switchBatteryHeight = (10 * density).roundToInt()
+        val spacing = 3 * density
         for ((theme, borderColor) in themes) {
             val view = render(theme, switches)
             val battery = view.findViewById<BatteryView>(R.id.batteryview_karoo_overlay_battery)
@@ -74,11 +76,16 @@ class OverlaySwitchBatteriesTest {
             assertEquals("$theme main battery background must be transparent", Color.TRANSPARENT, battery.backgroundColor)
             assertEquals(theme, View.VISIBLE, row.visibility)
             assertEquals(theme, switches.switches.size, row.childCount)
-            assertTrue("$theme switch batteries must be right of the battery percentage",
-                screenRect(percentage).right < screenRect(row).left)
-            assertTrue("$theme switch batteries must fit in the overlay", screenRect(row).right <= view.width)
 
+            val percentageRect = screenRect(percentage)
             val batteryRect = screenRect(battery)
+            val rowRect = screenRect(row)
+            assertEquals("$theme main battery must be right of the battery percentage",
+                percentageRect.right + spacing, batteryRect.left.toFloat(), 1f)
+            assertEquals("$theme switch batteries must be right of the main battery",
+                batteryRect.right + spacing, rowRect.left.toFloat(), 1f)
+            assertTrue("$theme switch batteries must fit in the overlay", rowRect.right <= view.width)
+
             val batteries = (0 until row.childCount).map { row.getChildAt(it) as BatteryView }
             assertEquals(theme, listOf(1f, 0.5f), batteries.map { it.value })
             for ((index, child) in batteries.withIndex()) {
@@ -132,7 +139,9 @@ class OverlaySwitchBatteriesTest {
         for (switchesInfo in listOf(null, WirelessSwitchesInfo(emptyList()))) {
             val name = "default_light_gear_index_no_switches_${if (switchesInfo == null) "null" else "empty"}"
             val view = render(name, switchesInfo, "default_light_gear_index")
-            assertEquals(name, View.GONE, view.findViewById<View>(R.id.switchbatteriesrowview_karoo_overlay).visibility)
+            val row = view.findViewById<View>(R.id.switchbatteriesrowview_karoo_overlay)
+            assertEquals(name, View.GONE, row.visibility)
+            assertEquals("$name hidden switch batteries must take no space", 0, row.width)
             assertEquals(name, View.VISIBLE, view.findViewById<View>(R.id.batteryview_karoo_overlay_battery).visibility)
         }
     }

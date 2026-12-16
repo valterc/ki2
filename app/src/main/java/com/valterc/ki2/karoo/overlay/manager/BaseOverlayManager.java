@@ -96,7 +96,7 @@ public abstract class BaseOverlayManager {
     @SuppressWarnings("FieldCanBeLocal")
     private final BiConsumer<DeviceId, WirelessSwitchesInfo> wirelessSwitchesListener = (deviceId, wirelessSwitchesInfo) -> {
         this.wirelessSwitchesInfo = wirelessSwitchesInfo;
-        overlayTriggers.onBatteryInfo(batteryInfo);
+        overlayTriggers.onWirelessSwitchesInfo(wirelessSwitchesInfo);
         showOverlay(false);
     };
 

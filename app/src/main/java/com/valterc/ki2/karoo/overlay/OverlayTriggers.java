@@ -4,6 +4,7 @@ import com.valterc.ki2.data.connection.ConnectionInfo;
 import com.valterc.ki2.data.device.BatteryInfo;
 import com.valterc.ki2.data.shifting.BuzzerType;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 
 import java.util.Set;
 
@@ -40,6 +41,10 @@ public class OverlayTriggers {
     }
 
     public void onBatteryInfo(BatteryInfo batteryInfo) {
+        shouldShowOverlay |= triggers.contains(TRIGGER_BATTERY);
+    }
+
+    public void onWirelessSwitchesInfo(WirelessSwitchesInfo wirelessSwitchesInfo) {
         shouldShowOverlay |= triggers.contains(TRIGGER_BATTERY);
     }
 
