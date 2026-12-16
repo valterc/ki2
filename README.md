@@ -110,6 +110,7 @@ Ki2 should remain focused on its main goal. **Contributions must be tasteful and
 - Ki2 should not act as a platform for other apps via direct dependencies, data and actions should flow through the available Karoo extension APIs
 
 Contributions that don't follow these expectations will not be considered in detail and will be rejected.
+Any contribution deemed to be spam, including large unsolicited pull requests (PRs) and issues or comments used to advertise other applications, will be removed. Users who continue to submit such content may be blocked.
 
 ### I tried cloning the repo but the build fails on my machine
 
