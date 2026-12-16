@@ -24,6 +24,7 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 
 import com.valterc.ki2.R;
 import com.valterc.ki2.karoo.Ki2ExtensionContext;
@@ -85,18 +86,12 @@ public class RainLockHandler {
     public void attachService(@NonNull Service service) {
         this.hostService = service;
         if (!receiverRegistered) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                service.registerReceiver(
-                        rideStopReceiver,
-                        new IntentFilter("io.hammerhead.hx.intent.action.RIDE_STOP"),
-                        Context.RECEIVER_EXPORTED
-                );
-            } else {
-                service.registerReceiver(
-                        rideStopReceiver,
-                        new IntentFilter("io.hammerhead.hx.intent.action.RIDE_STOP")
-                );
-            }
+            ContextCompat.registerReceiver(
+                    service,
+                    rideStopReceiver,
+                    new IntentFilter("io.hammerhead.hx.intent.action.RIDE_STOP"),
+                    ContextCompat.RECEIVER_EXPORTED
+            );
             receiverRegistered = true;
         }
     }
