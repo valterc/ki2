@@ -182,10 +182,6 @@ public abstract class DefaultOverlayView extends BaseOverlayView<DefaultOverlayV
         }
     }
 
-    /**
-     * Switches only report a single low level, which triggers the switch battery alert, so it is shown like a
-     * critical main battery. Unknown levels keep their default fill and use the main battery border.
-     */
     private void setSwitchBatteryColors(BatteryView batteryView, WirelessSwitchBatteryLevel level) {
         switch (level) {
             case HIGH:
