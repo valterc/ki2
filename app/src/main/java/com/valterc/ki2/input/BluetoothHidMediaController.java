@@ -71,19 +71,7 @@ public class BluetoothHidMediaController {
     @Nullable
     private volatile BluetoothDevice connectedHost;
 
-    @SuppressLint("MissingPermission")
-    private final Runnable releaseKeyRunnable = () -> {
-        keyPressActive = false;
-        BluetoothHidDevice activeProxy = hidDevice;
-        BluetoothDevice activeHost = connectedHost;
-        if (activeProxy != null && activeHost != null && hasBluetoothConnectPermission(context)) {
-            try {
-                activeProxy.sendReport(activeHost, REPORT_ID, new byte[]{0});
-            } catch (Exception e) {
-                Timber.w(e, "Unable to send HID key release");
-            }
-        }
-    };
+    private final Runnable releaseKeyRunnable = this::releaseActiveKey;
 
     private final BluetoothHidDevice.Callback hidCallback = new BluetoothHidDevice.Callback() {
         @Override
@@ -270,6 +258,20 @@ public class BluetoothHidMediaController {
         }
 
         return false;
+    }
+
+    @SuppressLint("MissingPermission")
+    private void releaseActiveKey() {
+        keyPressActive = false;
+        BluetoothHidDevice activeProxy = hidDevice;
+        BluetoothDevice activeHost = connectedHost;
+        if (activeProxy != null && activeHost != null && hasBluetoothConnectPermission(context)) {
+            try {
+                activeProxy.sendReport(activeHost, REPORT_ID, new byte[]{0});
+            } catch (Exception e) {
+                Timber.w(e, "Unable to send HID key release");
+            }
+        }
     }
 
     @SuppressLint("MissingPermission")
