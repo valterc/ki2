@@ -11,6 +11,7 @@ import com.valterc.ki2.data.device.BatteryInfo;
 import com.valterc.ki2.data.preferences.PreferencesView;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 
 import java.util.function.Consumer;
 
@@ -80,6 +81,7 @@ public abstract class BaseOverlayView<TViewHolder extends BaseOverlayViewHolder>
     public abstract void updateView(@NonNull ConnectionInfo connectionInfo,
                                     @NonNull DevicePreferencesView devicePreferences,
                                     @Nullable BatteryInfo batteryInfo,
-                                    @Nullable ShiftingInfo shiftingInfo);
+                                    @Nullable ShiftingInfo shiftingInfo,
+                                    @Nullable WirelessSwitchesInfo wirelessSwitchesInfo);
 
 }

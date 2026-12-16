@@ -77,6 +77,10 @@
         <attr name="value" />
     </declare-styleable>
 
+    <declare-styleable name="SwitchBatteriesRowView">
+        <attr name="batteryHeight" format="dimension" />
+    </declare-styleable>
+
     <declare-styleable name="SlimGearsView">
         <attr name="gearColor" />
         <attr name="selectedFrontGearColor" format="color" />

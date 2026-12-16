@@ -43,6 +43,7 @@ import org.junit.runner.RunWith
 import java.io.File
 import java.util.function.BiConsumer
 import java.util.function.Consumer
+import kotlin.math.roundToInt
 
 @RunWith(AndroidJUnit4::class)
 class SwitchBatteriesRowViewTest {
@@ -82,6 +83,43 @@ class SwitchBatteriesRowViewTest {
 
         row.setSwitches(emptyList())
         assertEquals(0, row.childCount)
+    }
+
+    @Test
+    fun rowAppliesBatteryStyleToExistingAndNewBatteries() {
+        val row = SwitchBatteriesRowView(context)
+        row.setSwitches(switches.take(1))
+        val first = row.getChildAt(0) as BatteryView
+        assertEquals(android.graphics.Color.TRANSPARENT, first.backgroundColor)
+        assertEquals(context.getColor(R.color.hh_grey), first.borderColor)
+        assertEquals(2f, first.borderStrokeWidth)
+
+        val levelColors = listOf(R.color.hh_red, R.color.hh_success_green_600, R.color.hh_grey).map { context.getColor(it) }
+        val border = context.getColor(R.color.battery_border_dark)
+        val styledLevels = mutableListOf<WirelessSwitchBatteryLevel>()
+        row.batteryBorderStrokeWidth = 1f
+        row.batteryStyler = SwitchBatteriesRowView.BatteryStyler { battery, level ->
+            styledLevels.add(level)
+            if (level != WirelessSwitchBatteryLevel.LOW) {
+                battery.setBorderColor(border)
+            }
+        }
+        assertEquals(border, first.borderColor)
+        styledLevels.clear()
+        row.setSwitches(switches)
+
+        val batteries = (0 until row.childCount).map { row.getChildAt(it) as BatteryView }
+        assertEquals(listOf(WirelessSwitchBatteryLevel.LOW, WirelessSwitchBatteryLevel.HIGH, WirelessSwitchBatteryLevel.UNKNOWN), styledLevels)
+        assertEquals(List(switches.size) { android.graphics.Color.TRANSPARENT }, batteries.map { it.backgroundColor })
+        assertEquals("Default battery height must be 12dp",
+            List(switches.size) { (12 * context.resources.displayMetrics.density).roundToInt() },
+            batteries.map { it.layoutParams.height })
+        assertEquals(List(switches.size) { 1f }, batteries.map { it.borderStrokeWidth })
+        assertEquals(listOf(levelColors[0], border, border), batteries.map { it.borderColor })
+        assertEquals("Styler must be applied after the default level style", levelColors, batteries.map { it.foregroundColor })
+
+        row.batteryStyler = null
+        assertEquals("Without a styler the level color must be used", levelColors, batteries.map { it.borderColor })
     }
 
     @Test

@@ -13,6 +13,7 @@ import com.valterc.ki2.data.device.BatteryInfo;
 import com.valterc.ki2.data.preferences.PreferencesView;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 import com.valterc.ki2.karoo.Ki2ExtensionContext;
 import com.valterc.ki2.karoo.overlay.view.BaseOverlayView;
 import com.valterc.ki2.karoo.shifting.BuzzerTracking;
@@ -62,7 +63,8 @@ public abstract class SlimOverlayView extends BaseOverlayView<SlimOverlayViewHol
     public void updateView(@NonNull ConnectionInfo connectionInfo,
                            @NonNull DevicePreferencesView devicePreferences,
                            @Nullable BatteryInfo batteryInfo,
-                           @Nullable ShiftingInfo shiftingInfo) {
+                           @Nullable ShiftingInfo shiftingInfo,
+                           @Nullable WirelessSwitchesInfo wirelessSwitchesInfo) {
 
         shiftingGearingHelper.setShiftingInfo(shiftingInfo);
         shiftingGearingHelper.setDevicePreferences(devicePreferences);

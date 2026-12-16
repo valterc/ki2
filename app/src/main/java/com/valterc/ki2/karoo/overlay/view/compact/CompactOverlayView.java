@@ -14,6 +14,7 @@ import com.valterc.ki2.data.preferences.PreferencesView;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
 import com.valterc.ki2.data.shifting.UpcomingSynchroShiftType;
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 import com.valterc.ki2.karoo.Ki2ExtensionContext;
 import com.valterc.ki2.karoo.overlay.view.BaseOverlayView;
 import com.valterc.ki2.karoo.shifting.BuzzerTracking;
@@ -55,7 +56,8 @@ public abstract class CompactOverlayView extends BaseOverlayView<CompactOverlayV
     public void updateView(@NonNull ConnectionInfo connectionInfo,
                            @NonNull DevicePreferencesView devicePreferences,
                            @Nullable BatteryInfo batteryInfo,
-                           @Nullable ShiftingInfo shiftingInfo) {
+                           @Nullable ShiftingInfo shiftingInfo,
+                           @Nullable WirelessSwitchesInfo wirelessSwitchesInfo) {
 
         shiftingGearingHelper.setShiftingInfo(shiftingInfo);
         shiftingGearingHelper.setDevicePreferences(devicePreferences);

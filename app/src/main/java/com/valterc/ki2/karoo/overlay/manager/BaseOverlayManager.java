@@ -12,6 +12,9 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.RelativeLayout;
 
+import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
+
 import com.valterc.ki2.R;
 import com.valterc.ki2.data.connection.ConnectionInfo;
 import com.valterc.ki2.data.device.BatteryInfo;
@@ -19,6 +22,7 @@ import com.valterc.ki2.data.device.DeviceId;
 import com.valterc.ki2.data.preferences.PreferencesView;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 import com.valterc.ki2.karoo.Ki2ExtensionContext;
 import com.valterc.ki2.karoo.overlay.OverlayPreferences;
 import com.valterc.ki2.karoo.overlay.OverlayTriggers;
@@ -28,6 +32,7 @@ import com.valterc.ki2.karoo.overlay.view.builder.OverlayViewBuilderEntry;
 import com.valterc.ki2.karoo.overlay.view.builder.OverlayViewBuilderRegistry;
 
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -56,15 +61,19 @@ public abstract class BaseOverlayManager {
     private boolean disposed;
 
     private PreferencesView preferences;
+    private DeviceId connectionDeviceId;
     private ConnectionInfo connectionInfo;
     private ShiftingInfo shiftingInfo;
     private BatteryInfo batteryInfo;
     private DevicePreferencesView devicePreferences;
+    private DeviceId wirelessSwitchesDeviceId;
+    private WirelessSwitchesInfo wirelessSwitchesInfo;
 
     private Consumer<Boolean> visibilityListener;
 
     @SuppressWarnings("FieldCanBeLocal")
     private final BiConsumer<DeviceId, ConnectionInfo> connectionInfoListener = (deviceId, connectionInfo) -> {
+        this.connectionDeviceId = deviceId;
         this.connectionInfo = connectionInfo;
         overlayTriggers.onConnectionInfo(connectionInfo);
         showOverlay(false);
@@ -91,6 +100,14 @@ public abstract class BaseOverlayManager {
     };
 
     @SuppressWarnings("FieldCanBeLocal")
+    private final BiConsumer<DeviceId, WirelessSwitchesInfo> wirelessSwitchesListener = (deviceId, wirelessSwitchesInfo) -> {
+        this.wirelessSwitchesDeviceId = deviceId;
+        this.wirelessSwitchesInfo = wirelessSwitchesInfo;
+        overlayTriggers.onWirelessSwitchesInfo(wirelessSwitchesInfo);
+        showOverlay(false);
+    };
+
+    @SuppressWarnings("FieldCanBeLocal")
     private final Consumer<PreferencesView> preferencesListener = (preferences) -> {
         this.preferences = preferences;
         updatePreferences();
@@ -109,6 +126,7 @@ public abstract class BaseOverlayManager {
         extensionContext.getServiceClient().registerDevicePreferencesWeakListener(devicePreferencesListener);
         extensionContext.getServiceClient().registerBatteryInfoWeakListener(batteryInfoListener);
         extensionContext.getServiceClient().registerConnectionInfoWeakListener(connectionInfoListener);
+        extensionContext.getServiceClient().registerWirelessSwitchesWeakListener(wirelessSwitchesListener);
     }
 
     protected Ki2ExtensionContext getExtensionContext() {
@@ -131,6 +149,18 @@ public abstract class BaseOverlayManager {
 
     public OverlayTriggers getOverlayTriggers() {
         return overlayTriggers;
+    }
+
+    /**
+     * Get the wireless switches info of the current device. Switches info is not pushed when the current device
+     * changes to a device without it, so the last received info may belong to the previous device.
+     *
+     * @return Wireless switches info of the current device, or null if not available.
+     */
+    @VisibleForTesting
+    @Nullable
+    WirelessSwitchesInfo getCurrentWirelessSwitchesInfo() {
+        return Objects.equals(wirelessSwitchesDeviceId, connectionDeviceId) ? wirelessSwitchesInfo : null;
     }
 
     public void dispose() {
@@ -247,7 +277,7 @@ public abstract class BaseOverlayManager {
         }
 
         timestampLastTrigger = System.currentTimeMillis();
-        view.updateView(connectionInfo, devicePreferences, batteryInfo, shiftingInfo);
+        view.updateView(connectionInfo, devicePreferences, batteryInfo, shiftingInfo, getCurrentWirelessSwitchesInfo());
         positionManager.updatePosition();
         view.show();
 
