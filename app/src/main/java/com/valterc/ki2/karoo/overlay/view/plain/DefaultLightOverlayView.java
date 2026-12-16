@@ -19,7 +19,6 @@ public class DefaultLightOverlayView extends DefaultOverlayView {
         getViewHolder().getTextViewBattery().setTextColor(getContext().getColor(android.R.color.primary_text_light));
 
         getViewHolder().getBatteryView().setBorderColor(getContext().getColor(R.color.battery_border_light));
-        getViewHolder().getBatteryView().setBackgroundColor(getContext().getColor(R.color.battery_background_light));
 
         getViewHolder().getGearsView().setUnselectedGearBorderColor(getContext().getColor(R.color.hh_gears_border_light));
         getViewHolder().getGearsView().setSelectedGearColor(new PreferencesView(getContext()).getAccentColor(getContext(), KarooTheme.WHITE));

@@ -19,6 +19,7 @@ import com.valterc.ki2.data.device.DeviceId;
 import com.valterc.ki2.data.preferences.PreferencesView;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 import com.valterc.ki2.karoo.Ki2ExtensionContext;
 import com.valterc.ki2.karoo.overlay.OverlayPreferences;
 import com.valterc.ki2.karoo.overlay.OverlayTriggers;
@@ -28,6 +29,7 @@ import com.valterc.ki2.karoo.overlay.view.builder.OverlayViewBuilderEntry;
 import com.valterc.ki2.karoo.overlay.view.builder.OverlayViewBuilderRegistry;
 
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -60,6 +62,7 @@ public abstract class BaseOverlayManager {
     private ShiftingInfo shiftingInfo;
     private BatteryInfo batteryInfo;
     private DevicePreferencesView devicePreferences;
+    private WirelessSwitchesInfo wirelessSwitchesInfo;
 
     private Consumer<Boolean> visibilityListener;
 
@@ -91,6 +94,13 @@ public abstract class BaseOverlayManager {
     };
 
     @SuppressWarnings("FieldCanBeLocal")
+    private final BiConsumer<DeviceId, WirelessSwitchesInfo> wirelessSwitchesListener = (deviceId, wirelessSwitchesInfo) -> {
+        this.wirelessSwitchesInfo = wirelessSwitchesInfo;
+        overlayTriggers.onBatteryInfo(batteryInfo);
+        showOverlay(false);
+    };
+
+    @SuppressWarnings("FieldCanBeLocal")
     private final Consumer<PreferencesView> preferencesListener = (preferences) -> {
         this.preferences = preferences;
         updatePreferences();
@@ -109,6 +119,7 @@ public abstract class BaseOverlayManager {
         extensionContext.getServiceClient().registerDevicePreferencesWeakListener(devicePreferencesListener);
         extensionContext.getServiceClient().registerBatteryInfoWeakListener(batteryInfoListener);
         extensionContext.getServiceClient().registerConnectionInfoWeakListener(connectionInfoListener);
+        extensionContext.getServiceClient().registerWirelessSwitchesWeakListener(wirelessSwitchesListener);
     }
 
     protected Ki2ExtensionContext getExtensionContext() {
@@ -247,7 +258,7 @@ public abstract class BaseOverlayManager {
         }
 
         timestampLastTrigger = System.currentTimeMillis();
-        view.updateView(connectionInfo, devicePreferences, batteryInfo, shiftingInfo);
+        view.updateView(connectionInfo, devicePreferences, batteryInfo, shiftingInfo, wirelessSwitchesInfo);
         positionManager.updatePosition();
         view.show();
 

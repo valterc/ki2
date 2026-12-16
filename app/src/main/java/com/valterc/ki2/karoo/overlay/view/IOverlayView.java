@@ -7,6 +7,7 @@ import com.valterc.ki2.data.connection.ConnectionInfo;
 import com.valterc.ki2.data.device.BatteryInfo;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 import com.valterc.ki2.karoo.Ki2ExtensionContext;
 import com.valterc.ki2.karoo.overlay.OverlayPreferences;
 
@@ -68,15 +69,17 @@ public interface IOverlayView {
     /**
      * Update overlay view state.
      *
-     * @param connectionInfo    Device connection info.
-     * @param devicePreferences Device preferences view.
-     * @param batteryInfo       Device battery info.
-     * @param shiftingInfo      Device shifting info.
+     * @param connectionInfo       Device connection info.
+     * @param devicePreferences    Device preferences view.
+     * @param batteryInfo          Device battery info.
+     * @param shiftingInfo         Device shifting info.
+     * @param wirelessSwitchesInfo Device wireless switches info.
      */
     void updateView(@NonNull ConnectionInfo connectionInfo,
                     @NonNull DevicePreferencesView devicePreferences,
                     @Nullable BatteryInfo batteryInfo,
-                    @Nullable ShiftingInfo shiftingInfo);
+                    @Nullable ShiftingInfo shiftingInfo,
+                    @Nullable WirelessSwitchesInfo wirelessSwitchesInfo);
 
 
 }

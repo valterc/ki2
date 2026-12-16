@@ -20,11 +20,17 @@ import com.valterc.ki2.data.shifting.FrontTeethPattern;
 import com.valterc.ki2.data.shifting.RearTeethPattern;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
 import com.valterc.ki2.data.shifting.ShiftingMode;
+import com.valterc.ki2.data.switches.SwitchSide;
+import com.valterc.ki2.data.switches.SwitchType;
+import com.valterc.ki2.data.switches.WirelessSwitchBatteryLevel;
+import com.valterc.ki2.data.switches.WirelessSwitchInfo;
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 import com.valterc.ki2.karoo.Ki2ExtensionContext;
 import com.valterc.ki2.karoo.overlay.view.IOverlayView;
 import com.valterc.ki2.karoo.overlay.view.builder.OverlayViewBuilderEntry;
 import com.valterc.ki2.karoo.overlay.view.builder.OverlayViewBuilderRegistry;
 
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -41,6 +47,7 @@ public class OverlayThemeAdapter extends RecyclerView.Adapter<OverlayThemeViewHo
     private final ConnectionInfo connectionInfo;
     private final BatteryInfo batteryInfo;
     private final ShiftingInfo shiftingInfo;
+    private final WirelessSwitchesInfo wirelessSwitchesInfo;
 
     public OverlayThemeAdapter(Context context, Consumer<String> clickListener) {
         this.clickListener = clickListener;
@@ -56,6 +63,9 @@ public class OverlayThemeAdapter extends RecyclerView.Adapter<OverlayThemeViewHo
         this.connectionInfo = new ConnectionInfo(ConnectionStatus.ESTABLISHED);
         this.batteryInfo = new BatteryInfo(80);
         this.shiftingInfo = new ShiftingInfo(BuzzerType.DEFAULT, 2, 2, 5, 11, FrontTeethPattern.P50_34, RearTeethPattern.S11_P11_30, ShiftingMode.SYNCHRONIZED_SHIFT_MODE_2);
+        this.wirelessSwitchesInfo = new WirelessSwitchesInfo(Arrays.asList(
+                new WirelessSwitchInfo(1, SwitchType.ROAD_SHIFTER, SwitchSide.LEFT, WirelessSwitchBatteryLevel.HIGH),
+                new WirelessSwitchInfo(2, SwitchType.ROAD_SHIFTER, SwitchSide.RIGHT, WirelessSwitchBatteryLevel.MID)));
     }
 
     @NonNull
@@ -77,7 +87,7 @@ public class OverlayThemeAdapter extends RecyclerView.Adapter<OverlayThemeViewHo
         holder.getLinearLayoutViewContainer().addView(viewOverlay);
 
         IOverlayView overlayView = entry.createOverlayView(ki2Context, preferencesView, viewOverlay);
-        overlayView.updateView(connectionInfo, devicePreferencesView, batteryInfo, shiftingInfo);
+        overlayView.updateView(connectionInfo, devicePreferencesView, batteryInfo, shiftingInfo, wirelessSwitchesInfo);
         viewOverlay.setElevation(0);
     }
 

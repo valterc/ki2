@@ -19,7 +19,6 @@ public class DefaultDarkOverlayView extends DefaultOverlayView {
         getViewHolder().getTextViewBattery().setTextColor(getContext().getColor(android.R.color.primary_text_dark));
 
         getViewHolder().getBatteryView().setBorderColor(getContext().getColor(R.color.battery_border_dark));
-        getViewHolder().getBatteryView().setBackgroundColor(getContext().getColor(R.color.battery_background_dark));
 
         getViewHolder().getGearsView().setUnselectedGearBorderColor(getContext().getColor(R.color.hh_gears_border_dark));
         getViewHolder().getGearsView().setSelectedGearColor(preferences.getAccentColor(getContext(), KarooTheme.DARK));

@@ -14,10 +14,17 @@ import com.valterc.ki2.data.preferences.PreferencesView;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
 import com.valterc.ki2.data.shifting.UpcomingSynchroShiftType;
+import com.valterc.ki2.data.switches.WirelessSwitchBatteryLevel;
+import com.valterc.ki2.data.switches.WirelessSwitchInfo;
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 import com.valterc.ki2.karoo.Ki2ExtensionContext;
 import com.valterc.ki2.karoo.overlay.view.BaseOverlayView;
 import com.valterc.ki2.karoo.shifting.BuzzerTracking;
 import com.valterc.ki2.karoo.shifting.ShiftingGearingHelper;
+import com.valterc.ki2.views.battery.BatteryView;
+
+import java.util.Collections;
+import java.util.List;
 
 public abstract class DefaultOverlayView extends BaseOverlayView<DefaultOverlayViewHolder> {
 
@@ -33,6 +40,9 @@ public abstract class DefaultOverlayView extends BaseOverlayView<DefaultOverlayV
         shiftingGearingHelper = new ShiftingGearingHelper(ki2Context.getContext());
         buzzerTracking = new BuzzerTracking();
         handler = new Handler(Looper.getMainLooper());
+
+        getViewHolder().getSwitchBatteriesRowView().setBatteryBorderStrokeWidth(getViewHolder().getBatteryView().getBorderStrokeWidth());
+        getViewHolder().getSwitchBatteriesRowView().setBatteryStyler(this::setSwitchBatteryColors);
     }
 
     @Override
@@ -51,7 +61,8 @@ public abstract class DefaultOverlayView extends BaseOverlayView<DefaultOverlayV
     public void updateView(@NonNull ConnectionInfo connectionInfo,
                            @NonNull DevicePreferencesView devicePreferences,
                            @Nullable BatteryInfo batteryInfo,
-                           @Nullable ShiftingInfo shiftingInfo) {
+                           @Nullable ShiftingInfo shiftingInfo,
+                           @Nullable WirelessSwitchesInfo wirelessSwitchesInfo) {
         shiftingGearingHelper.setShiftingInfo(shiftingInfo);
         shiftingGearingHelper.setDevicePreferences(devicePreferences);
         buzzerTracking.setShiftingInfo(shiftingInfo);
@@ -64,23 +75,15 @@ public abstract class DefaultOverlayView extends BaseOverlayView<DefaultOverlayV
         } else {
             getViewHolder().getBatteryView().setValue((float) batteryInfo.getValue() / 100);
             getViewHolder().getTextViewBattery().setText(getContext().getString(R.string.text_param_percentage, batteryInfo.getValue()));
-
-            if (getPreferences().getBatteryLevelCritical(getContext()) != null &&
-                    batteryInfo.getValue() <= getPreferences().getBatteryLevelCritical(getContext())) {
-                getViewHolder().getBatteryView().setForegroundColor(getContext().getColor(R.color.hh_red));
-                getViewHolder().getBatteryView().setBorderColor(getContext().getColor(R.color.hh_red));
-            } else if (getPreferences().getBatteryLevelLow(getContext()) != null &&
-                    batteryInfo.getValue() <= getPreferences().getBatteryLevelLow(getContext())) {
-                getViewHolder().getBatteryView().setForegroundColor(getContext().getColor(R.color.hh_red));
-                getViewHolder().getBatteryView().setBorderColor(getBatteryBorderColor());
-            } else {
-                getViewHolder().getBatteryView().setForegroundColor(getContext().getColor(R.color.hh_green));
-                getViewHolder().getBatteryView().setBorderColor(getBatteryBorderColor());
-            }
+            setBatteryColors(batteryInfo);
 
             getViewHolder().getBatteryView().setVisibility(View.VISIBLE);
             getViewHolder().getTextViewBattery().setVisibility(View.VISIBLE);
         }
+
+        List<WirelessSwitchInfo> switches = wirelessSwitchesInfo == null ? Collections.emptyList() : wirelessSwitchesInfo.getSwitches();
+        getViewHolder().getSwitchBatteriesRowView().setSwitches(switches);
+        getViewHolder().getSwitchBatteriesRowView().setVisibility(switches.isEmpty() ? View.GONE : View.VISIBLE);
 
         if (shiftingGearingHelper.hasInvalidGearingInfo() || !connectionInfo.isConnected()) {
             getViewHolder().getGearsView().setVisibility(View.GONE);
@@ -159,6 +162,46 @@ public abstract class DefaultOverlayView extends BaseOverlayView<DefaultOverlayV
 
         if (blinkMethod != null) {
             handler.postDelayed(blinkMethod, TIME_MS_BLINKING);
+        }
+    }
+
+    private void setBatteryColors(@NonNull BatteryInfo batteryInfo) {
+        BatteryView batteryView = getViewHolder().getBatteryView();
+        Integer batteryLevelCritical = getPreferences().getBatteryLevelCritical(getContext());
+        Integer batteryLevelLow = getPreferences().getBatteryLevelLow(getContext());
+
+        if (batteryLevelCritical != null && batteryInfo.getValue() <= batteryLevelCritical) {
+            batteryView.setForegroundColor(getContext().getColor(R.color.hh_red));
+            batteryView.setBorderColor(getContext().getColor(R.color.hh_red));
+        } else if (batteryLevelLow != null && batteryInfo.getValue() <= batteryLevelLow) {
+            batteryView.setForegroundColor(getContext().getColor(R.color.hh_red));
+            batteryView.setBorderColor(getBatteryBorderColor());
+        } else {
+            batteryView.setForegroundColor(getContext().getColor(R.color.hh_green));
+            batteryView.setBorderColor(getBatteryBorderColor());
+        }
+    }
+
+    /**
+     * Switches only report a single low level, which triggers the switch battery alert, so it is shown like a
+     * critical main battery. Unknown levels keep their default fill and use the main battery border.
+     */
+    private void setSwitchBatteryColors(BatteryView batteryView, WirelessSwitchBatteryLevel level) {
+        switch (level) {
+            case HIGH:
+            case MID:
+                batteryView.setForegroundColor(getContext().getColor(R.color.hh_green));
+                batteryView.setBorderColor(getBatteryBorderColor());
+                break;
+
+            case LOW:
+                batteryView.setForegroundColor(getContext().getColor(R.color.hh_red));
+                batteryView.setBorderColor(getContext().getColor(R.color.hh_red));
+                break;
+
+            case UNKNOWN:
+                batteryView.setBorderColor(getBatteryBorderColor());
+                break;
         }
     }
 
