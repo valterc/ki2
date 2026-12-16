@@ -97,7 +97,19 @@ Maybe, it might or might not be possible, given that:
 - Karoo extensions have a limited set of features.
 - The information from the shifting system may not be well understood, since many details are not publicly available.
 
-Open an issue and I might consider working on it, or feel free to contribute yourself. Gimmick features or submissions that are outside the _scope_ of the project may be rejected.
+Open an issue and I might consider working on it, or feel free to contribute yourself. Gimmick features or requests will be rejected.
+
+### Contributing to this project
+
+**Features that do not directly support the project core purpose _or_ submissions that are outside the scope of the project will be rejected.**
+
+Ki2 should remain focused on its main goal. **Contributions must be tasteful and curated**, and scoped to single features.
+
+- Ki2 should only use native Karoo (and Android) features, it should not use undocumented features or unsupported workarounds ("_clever_ tricks")
+- Ki2 should not connect to other types of Bluetooth or ANT devices, and it should not be dependent on other apps or extensions on the Karoo
+- Ki2 should not act as a platform for other apps via direct dependencies, data and actions should flow through the available Karoo extension APIs
+
+Contributions that don't follow these expectations will not be considered in detail and will be rejected.
 
 ### I tried cloning the repo but the build fails on my machine
 
