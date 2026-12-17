@@ -159,7 +159,7 @@ public abstract class BaseOverlayManager {
      */
     @VisibleForTesting
     @Nullable
-    WirelessSwitchesInfo getCurrentWirelessSwitchesInfo() {
+    private WirelessSwitchesInfo getCurrentWirelessSwitchesInfo() {
         return Objects.equals(wirelessSwitchesDeviceId, connectionDeviceId) ? wirelessSwitchesInfo : null;
     }
 
