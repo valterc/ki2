@@ -56,8 +56,8 @@
                 tools:visibility="visible" />
 
 
-            <com.valterc.ki2.views.battery.SwitchBatteriesRowView
-                android:id="@+id/switchbatteriesrowview_karoo_overlay"
+            <com.valterc.ki2.views.battery.WirelessSwitchBatteriesRowView
+                android:id="@+id/wirelessswitchbatteriesrowview_karoo_overlay"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:visibility="gone"

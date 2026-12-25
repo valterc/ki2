@@ -46,7 +46,7 @@ import java.util.function.Consumer
 import kotlin.math.roundToInt
 
 @RunWith(AndroidJUnit4::class)
-class SwitchBatteriesRowViewTest {
+class WirelessSwitchBatteriesRowViewTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val deviceId = DeviceId(1, 1, 1)
     private val switches = listOf(
@@ -57,7 +57,7 @@ class SwitchBatteriesRowViewTest {
 
     @Test
     fun rowOrdersSwitchesByTypeAndSideAndAppliesLevels() {
-        val row = SwitchBatteriesRowView(context)
+        val row = WirelessSwitchBatteriesRowView(context)
         row.setSwitches(switches)
 
         assertEquals(3, row.childCount)
@@ -72,7 +72,7 @@ class SwitchBatteriesRowViewTest {
 
     @Test
     fun rowReusesAndTrimsBatteryViewsWhenSwitchesChange() {
-        val row = SwitchBatteriesRowView(context)
+        val row = WirelessSwitchBatteriesRowView(context)
         row.setSwitches(switches)
         val first = row.getChildAt(0)
 
@@ -87,7 +87,7 @@ class SwitchBatteriesRowViewTest {
 
     @Test
     fun rowAppliesBatteryStyleToExistingAndNewBatteries() {
-        val row = SwitchBatteriesRowView(context)
+        val row = WirelessSwitchBatteriesRowView(context)
         row.setSwitches(switches.take(1))
         val first = row.getChildAt(0) as BatteryView
         assertEquals(android.graphics.Color.TRANSPARENT, first.backgroundColor)
@@ -98,7 +98,7 @@ class SwitchBatteriesRowViewTest {
         val border = context.getColor(R.color.battery_border_dark)
         val styledLevels = mutableListOf<WirelessSwitchBatteryLevel>()
         row.batteryBorderStrokeWidth = 1f
-        row.batteryStyler = SwitchBatteriesRowView.BatteryStyler { battery, level ->
+        row.batteryStyler = WirelessSwitchBatteriesRowView.BatteryStyler { battery, level ->
             styledLevels.add(level)
             if (level != WirelessSwitchBatteryLevel.LOW) {
                 battery.setBorderColor(border)
@@ -123,23 +123,23 @@ class SwitchBatteriesRowViewTest {
     }
 
     @Test
-    fun gearsViewShowsSmallerSwitchBatteriesRightOfMainBattery() {
+    fun gearsViewShowsSmallerWirelessSwitchBatteriesRightOfMainBattery() {
         val view = render("gears") { GearsExtensionView(it) }
-        assertSwitchBatteriesNextTo(view, R.id.batteryview_karoo_gears, R.id.switchbatteriesrowview_karoo_gears, R.id.textview_karoo_gears)
+        assertWirelessSwitchBatteriesNextTo(view, R.id.batteryview_karoo_gears, R.id.wirelessswitchbatteriesrowview_karoo_gears, R.id.textview_karoo_gears)
     }
 
     @Test
-    fun drivetrainViewShowsSmallerSwitchBatteriesRightOfMainBattery() {
+    fun drivetrainViewShowsSmallerWirelessSwitchBatteriesRightOfMainBattery() {
         val view = render("drivetrain") { DrivetrainExtensionView(it) }
-        assertSwitchBatteriesNextTo(view, R.id.batteryview_karoo_drivetrain, R.id.switchbatteriesrowview_karoo_drivetrain, R.id.textview_karoo_drivetrain)
+        assertWirelessSwitchBatteriesNextTo(view, R.id.batteryview_karoo_drivetrain, R.id.wirelessswitchbatteriesrowview_karoo_drivetrain, R.id.textview_karoo_drivetrain)
     }
 
     @Test
-    fun gearsDetailedViewShowsSmallerSwitchBatteriesAfterBatteryPercentage() {
+    fun gearsDetailedViewShowsSmallerWirelessSwitchBatteriesAfterBatteryPercentage() {
         val view = render("gears_detailed") { GearsDetailedExtensionView(it) }
         val percentage = view.findViewById<TextView>(R.id.textview_karoo_gears_detailed_battery)
-        val row = view.findViewById<View>(R.id.switchbatteriesrowview_karoo_gears_detailed)
-        assertSwitchBatteriesNextTo(view, R.id.batteryview_karoo_gears_detailed, R.id.switchbatteriesrowview_karoo_gears_detailed, null)
+        val row = view.findViewById<View>(R.id.wirelessswitchbatteriesrowview_karoo_gears_detailed)
+        assertWirelessSwitchBatteriesNextTo(view, R.id.batteryview_karoo_gears_detailed, R.id.wirelessswitchbatteriesrowview_karoo_gears_detailed, null)
         assertEquals("50%", percentage.text.toString())
         assertTrue(screenRect(percentage).right <= screenRect(row).left)
         val gearing = view.findViewById<TextView>(R.id.textview_karoo_gears_detailed)
@@ -149,9 +149,9 @@ class SwitchBatteriesRowViewTest {
     }
 
     @Test
-    fun switchBatteriesAreHiddenWithoutSwitchesOrForAnotherDevice() {
+    fun wirelessSwitchBatteriesAreHiddenWithoutSwitchesOrForAnotherDevice() {
         val noSwitches = render("gears_no_switches", switchesInfo = WirelessSwitchesInfo(emptyList())) { GearsExtensionView(it) }
-        val row = noSwitches.findViewById<View>(R.id.switchbatteriesrowview_karoo_gears)
+        val row = noSwitches.findViewById<View>(R.id.wirelessswitchbatteriesrowview_karoo_gears)
         assertEquals(View.GONE, row.visibility)
         assertEquals(0, row.width)
         val battery = screenRect(noSwitches.findViewById(R.id.batteryview_karoo_gears))
@@ -165,7 +165,7 @@ class SwitchBatteriesRowViewTest {
         }
 
         val otherDevice = render("gears_other_device", switchesDeviceId = DeviceId(2, 2, 2)) { GearsExtensionView(it) }
-        assertEquals(View.GONE, otherDevice.findViewById<View>(R.id.switchbatteriesrowview_karoo_gears).visibility)
+        assertEquals(View.GONE, otherDevice.findViewById<View>(R.id.wirelessswitchbatteriesrowview_karoo_gears).visibility)
     }
 
     @Test
@@ -192,7 +192,7 @@ class SwitchBatteriesRowViewTest {
                 assertEquals("$name gearing must not be ellipsized", 0, gearsText.layout.getEllipsisCount(0))
                 assertTrue("$name gearing must fit", gearsText.layout.getLineWidth(0) <= gearsText.width)
                 val batteryId = if (gearsTextId == R.id.textview_karoo_gears) R.id.batteryview_karoo_gears else R.id.batteryview_karoo_drivetrain
-                val rowId = if (gearsTextId == R.id.textview_karoo_gears) R.id.switchbatteriesrowview_karoo_gears else R.id.switchbatteriesrowview_karoo_drivetrain
+                val rowId = if (gearsTextId == R.id.textview_karoo_gears) R.id.wirelessswitchbatteriesrowview_karoo_gears else R.id.wirelessswitchbatteriesrowview_karoo_drivetrain
                 if (withSwitches) {
                     val textRight = screenRect(gearsText).left + gearsText.layout.getLineRight(0)
                     assertTrue("$name gearing must be right aligned ($textRight)", textRight <= half.width && textRight >= half.width - 10 * density)
@@ -258,9 +258,9 @@ class SwitchBatteriesRowViewTest {
         }
     }
 
-    private fun assertSwitchBatteriesNextTo(view: View, batteryId: Int, rowId: Int, textId: Int?) {
+    private fun assertWirelessSwitchBatteriesNextTo(view: View, batteryId: Int, rowId: Int, textId: Int?) {
         val battery = view.findViewById<BatteryView>(batteryId)
-        val row = view.findViewById<SwitchBatteriesRowView>(rowId)
+        val row = view.findViewById<WirelessSwitchBatteriesRowView>(rowId)
         assertEquals(View.VISIBLE, battery.visibility)
         assertEquals(View.VISIBLE, row.visibility)
         assertEquals(switches.size, row.childCount)
@@ -328,7 +328,7 @@ class SwitchBatteriesRowViewTest {
                 view.draw(Canvas(it))
             }
             context.getExternalFilesDir(null)?.let { dir ->
-                File(dir, "switch_batteries_row_$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                File(dir, "wireless_switch_batteries_row_$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
             }
             bitmap.recycle()
             return view

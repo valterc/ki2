@@ -77,7 +77,7 @@
         <attr name="value" />
     </declare-styleable>
 
-    <declare-styleable name="SwitchBatteriesRowView">
+    <declare-styleable name="WirelessSwitchBatteriesRowView">
         <attr name="batteryHeight" format="dimension" />
     </declare-styleable>
 

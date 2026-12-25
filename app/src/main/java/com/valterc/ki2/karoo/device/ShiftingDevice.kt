@@ -337,11 +337,11 @@ class ShiftingDevice(
             shiftingGearingHelper.shiftingMode.value.toDouble()
 
         wirelessSwitchesInfo?.switches?.forEach { switch ->
-            fieldMap[Ki2DataType.Field.di2SwitchBattery(switch.slot)] =
+            fieldMap[Ki2DataType.Field.di2WirelessSwitchBattery(switch.slot)] =
                 switch.batteryLevel.value.toDouble()
-            fieldMap[Ki2DataType.Field.di2SwitchType(switch.slot)] =
+            fieldMap[Ki2DataType.Field.di2WirelessSwitchType(switch.slot)] =
                 switch.type.value.toDouble()
-            fieldMap[Ki2DataType.Field.di2SwitchSide(switch.slot)] =
+            fieldMap[Ki2DataType.Field.di2WirelessSwitchSide(switch.slot)] =
                 switch.side.value.toDouble()
         }
 

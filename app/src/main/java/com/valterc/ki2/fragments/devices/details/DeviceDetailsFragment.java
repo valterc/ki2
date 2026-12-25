@@ -506,20 +506,20 @@ public class DeviceDetailsFragment extends Fragment implements IKarooKeyListener
         linearLayout.removeAllViews();
 
         for (WirelessSwitchInfo wirelessSwitchInfo : wirelessSwitchesInfo.getSwitches()) {
-            View viewSwitchBattery = getLayoutInflater().inflate(R.layout.view_item_device_details_wireless_switch_battery, linearLayout, false);
+            View viewWirelessSwitchBattery = getLayoutInflater().inflate(R.layout.view_item_device_details_wireless_switch_battery, linearLayout, false);
 
-            TextView textViewName = viewSwitchBattery.findViewById(R.id.textview_wireless_switch_battery_name);
+            TextView textViewName = viewWirelessSwitchBattery.findViewById(R.id.textview_wireless_switch_battery_name);
             textViewName.setText(getWirelessSwitchBatteryName(wirelessSwitchInfo));
 
-            TextView textViewLevel = viewSwitchBattery.findViewById(R.id.textview_wireless_switch_battery_level);
+            TextView textViewLevel = viewWirelessSwitchBattery.findViewById(R.id.textview_wireless_switch_battery_level);
             setWirelessSwitchBatteryLevel(textViewLevel, wirelessSwitchInfo.getBatteryLevel());
 
-            linearLayout.addView(viewSwitchBattery);
+            linearLayout.addView(viewWirelessSwitchBattery);
         }
     }
 
     private String getWirelessSwitchBatteryName(WirelessSwitchInfo wirelessSwitchInfo) {
-        return getString(R.string.text_param_switch_battery, WirelessSwitchName.getName(requireContext(), wirelessSwitchInfo));
+        return getString(R.string.text_param_wireless_switch_battery, WirelessSwitchName.getName(requireContext(), wirelessSwitchInfo));
     }
 
     private void setGearingText(TextView textView, DevicePreferences devicePreferences, ShiftingInfo shiftingInfo) {

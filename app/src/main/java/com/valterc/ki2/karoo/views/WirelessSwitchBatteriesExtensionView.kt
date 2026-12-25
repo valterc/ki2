@@ -13,14 +13,14 @@ import com.valterc.ki2.data.switches.WirelessSwitchBatteryLevel
 import com.valterc.ki2.data.switches.WirelessSwitchesInfo
 import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.views.battery.BatteryView
-import com.valterc.ki2.views.battery.SwitchBatteriesView
-import com.valterc.ki2.views.battery.setSwitchBatteryLevel
+import com.valterc.ki2.views.battery.WirelessSwitchBatteriesView
+import com.valterc.ki2.views.battery.setWirelessSwitchBatteryLevel
 import io.hammerhead.karooext.models.ViewConfig
 import java.util.function.BiConsumer
 import kotlin.math.ceil
 import kotlin.math.min
 
-class SwitchBatteriesExtensionView(
+class WirelessSwitchBatteriesExtensionView(
     context: Ki2ExtensionContext,
     private val showLowestBatteryOnly: Boolean = false
 ) : Ki2ExtensionView(context) {
@@ -30,7 +30,7 @@ class SwitchBatteriesExtensionView(
     private var switchesInfo: WirelessSwitchesInfo? = null
     private var rootView: View? = null
     private var viewConfig: ViewConfig? = null
-    private var batteriesView: SwitchBatteriesView? = null
+    private var batteriesView: WirelessSwitchBatteriesView? = null
     private var batteryView: BatteryView? = null
     private var messageView: TextView? = null
 
@@ -59,17 +59,17 @@ class SwitchBatteriesExtensionView(
 
     @SuppressLint("InflateParams")
     override fun createView(layoutInflater: LayoutInflater, viewConfig: ViewConfig): View {
-        val view = layoutInflater.inflate(R.layout.view_karoo_switch_batteries, null)
+        val view = layoutInflater.inflate(R.layout.view_karoo_wireless_switch_batteries, null)
         rootView = view
         this.viewConfig = viewConfig
-        batteriesView = view.findViewById(R.id.switchbatteriesview_karoo)
-        batteryView = view.findViewById(R.id.batteryview_karoo_switch_battery)
+        batteriesView = view.findViewById(R.id.wirelessswitchbatteriesview_karoo)
+        batteryView = view.findViewById(R.id.batteryview_karoo_wireless_switch_battery)
         val textColor = context.getColor(if (karooTheme == KarooTheme.WHITE) R.color.hh_black else R.color.white)
-        view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_header).apply {
+        view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_header).apply {
             setTextColor(textColor)
-            setText(if (showLowestBatteryOnly) R.string.text_switch_battery else R.string.text_switch_batteries)
+            setText(if (showLowestBatteryOnly) R.string.text_wireless_switch_battery else R.string.text_wireless_switch_batteries)
         }
-        messageView = view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_message).apply {
+        messageView = view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_message).apply {
             setTextColor(textColor)
             gravity = Gravity.CENTER_VERTICAL or when (viewConfig.alignment) {
                 ViewConfig.Alignment.LEFT -> Gravity.START
@@ -83,9 +83,9 @@ class SwitchBatteriesExtensionView(
     private fun updateLayout() {
         val view = rootView ?: return
         val viewConfig = viewConfig ?: return
-        val header = view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_header)
+        val header = view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_header)
         if (!showLowestBatteryOnly) {
-            header.setText(R.string.text_switch_batteries)
+            header.setText(R.string.text_wireless_switch_batteries)
         }
         val widthSpec = View.MeasureSpec.makeMeasureSpec(viewConfig.viewSize.first, View.MeasureSpec.EXACTLY)
         val heightSpec = View.MeasureSpec.makeMeasureSpec(viewConfig.viewSize.second, View.MeasureSpec.EXACTLY)
@@ -95,12 +95,12 @@ class SwitchBatteriesExtensionView(
         val batteriesView = batteriesView
         if (!showLowestBatteryOnly && batteriesView?.visibility == View.VISIBLE &&
             batteriesView.rowCount > 1 && titleWidth(header) > availableTitleWidth) {
-            header.setText(R.string.text_short_switch_batteries)
+            header.setText(R.string.text_short_wireless_switch_batteries)
         }
 
         view.measure(widthSpec, heightSpec)
         if (showLowestBatteryOnly) {
-            val content = view.findViewById<View>(R.id.framelayout_karoo_switch_batteries_content)
+            val content = view.findViewById<View>(R.id.framelayout_karoo_wireless_switch_batteries_content)
             batteryView?.apply {
                 val batteryWidth = min(
                     content.measuredWidth - content.paddingLeft - content.paddingRight,
@@ -149,7 +149,7 @@ class SwitchBatteriesExtensionView(
             messageView.setText(R.string.text_no_switches)
         } else if (showLowestBatteryOnly) {
             val level = info.lowestBatteryLevel
-            batteryView.setSwitchBatteryLevel(level)
+            batteryView.setWirelessSwitchBatteryLevel(level)
             batteryView.contentDescription = context.getString(when (level) {
                 WirelessSwitchBatteryLevel.LOW -> R.string.text_battery_low
                 WirelessSwitchBatteryLevel.MID -> R.string.text_battery_mid

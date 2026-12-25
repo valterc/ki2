@@ -13,11 +13,11 @@
         typeId="DATATYPE_SHIFTING_BATTERY_PERCENTAGE" />
 
     <DataType
-        description="@string/datatype_switch_battery_description"
-        displayName="@string/datatype_switch_battery_name"
+        description="@string/datatype_wireless_switch_battery_description"
+        displayName="@string/datatype_wireless_switch_battery_name"
         graphical="true"
         icon="@drawable/ic_hh_battery"
-        typeId="DATATYPE_SWITCH_BATTERY" />
+        typeId="DATATYPE_WIRELESS_SWITCH_BATTERY" />
 
     <DataType
         description="@string/datatype_shifting_mode_description"
@@ -97,18 +97,18 @@
         typeId="DATATYPE_REAR_SHIFT_COUNT" />
 
     <DataType
-        description="@string/datatype_visual_switch_batteries_description"
-        displayName="@string/datatype_visual_switch_batteries_name"
+        description="@string/datatype_visual_wireless_switch_batteries_description"
+        displayName="@string/datatype_visual_wireless_switch_batteries_name"
         graphical="true"
         icon="@drawable/ic_hh_battery"
-        typeId="DATATYPE_VISUAL_SWITCH_BATTERIES" />
+        typeId="DATATYPE_VISUAL_WIRELESS_SWITCH_BATTERIES" />
 
     <DataType
-        description="@string/datatype_visual_switch_battery_description"
-        displayName="@string/datatype_visual_switch_battery_name"
+        description="@string/datatype_visual_wireless_switch_battery_description"
+        displayName="@string/datatype_visual_wireless_switch_battery_name"
         graphical="true"
         icon="@drawable/ic_hh_battery"
-        typeId="DATATYPE_VISUAL_SWITCH_BATTERY" />
+        typeId="DATATYPE_VISUAL_WIRELESS_SWITCH_BATTERY" />
 
     <DataType
         description="@string/datatype_visual_gears_index_description"

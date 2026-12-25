@@ -35,10 +35,10 @@
     <string name="text_signal">Signal</string>
     <string name="text_connection_status">Connection Status</string>
     <string name="text_shifting_battery">Shifting Battery</string>
-    <string name="text_switch_batteries">Switch Batteries</string>
-    <string name="text_short_switch_batteries">Switches</string>
-    <string name="text_switch_battery">Switch Battery</string>
-    <string name="text_param_switch_battery">%1$s Battery</string>
+    <string name="text_wireless_switch_batteries">Switch Batteries</string>
+    <string name="text_short_wireless_switch_batteries">Switches</string>
+    <string name="text_wireless_switch_battery">Switch Battery</string>
+    <string name="text_param_wireless_switch_battery">%1$s Battery</string>
     <string name="text_param_side_switch">%1$s %2$s</string>
     <string name="text_left">Left</string>
     <string name="text_right">Right</string>
@@ -87,7 +87,7 @@
     <string name="text_dismiss">Dismiss</string>
     <string name="text_param_low_battery">Battery of %1$s at %2$d%%</string>
     <string name="text_di2_low_battery">Di2 low battery</string>
-    <plurals name="text_low_switch_battery_header">
+    <plurals name="text_low_wireless_switch_battery_header">
         <item quantity="one">Di2 low switch battery</item>
         <item quantity="other">Di2 low switch batteries</item>
     </plurals>
@@ -176,8 +176,8 @@
     <string name="text_unable_to_check_for_updates">Unable to check for updates</string>
     <string name="datatype_shifting_battery_percentage_description" formatted="false">Shifting battery %.</string>
     <string name="datatype_shifting_battery_percentage_name" formatted="false">Shifting Battery %</string>
-    <string name="datatype_switch_battery_description">Lowest known battery level of wireless switches.</string>
-    <string name="datatype_switch_battery_name">Switch Battery</string>
+    <string name="datatype_wireless_switch_battery_description">Lowest known battery level of wireless switches.</string>
+    <string name="datatype_wireless_switch_battery_name">Switch Battery</string>
     <string name="datatype_shifting_mode_description">Shifting mode. Pressing the text will change the shifting mode.</string>
     <string name="datatype_shifting_mode_name">Shifting Mode</string>
     <string name="datatype_gear_ratio_description">Gear ratio.</string>
@@ -200,10 +200,10 @@
     <string name="datatype_front_shift_count_name">F Shift Count</string>
     <string name="datatype_rear_shift_count_description">View with rear shift count.</string>
     <string name="datatype_rear_shift_count_name">R Shift Count</string>
-    <string name="datatype_visual_switch_batteries_description">Battery visual level of each paired wireless switch.</string>
-    <string name="datatype_visual_switch_batteries_name">Switch Batteries (visual)</string>
-    <string name="datatype_visual_switch_battery_description">Battery icon for the lowest known battery level of wireless switches.</string>
-    <string name="datatype_visual_switch_battery_name">Switch Battery (visual)</string>
+    <string name="datatype_visual_wireless_switch_batteries_description">Battery visual level of each paired wireless switch.</string>
+    <string name="datatype_visual_wireless_switch_batteries_name">Switch Batteries (visual)</string>
+    <string name="datatype_visual_wireless_switch_battery_description">Battery icon for the lowest known battery level of wireless switches.</string>
+    <string name="datatype_visual_wireless_switch_battery_name">Switch Battery (visual)</string>
     <string name="datatype_visual_gears_index_description">Gears visual view with gear index.</string>
     <string name="datatype_visual_gears_index_name">Gears Index (visual)</string>
     <string name="datatype_visual_gears_size_description">Gears visual view with gear size (teeth count).</string>

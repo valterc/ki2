@@ -10,7 +10,7 @@ import com.valterc.ki2.R;
 import com.valterc.ki2.karoo.overlay.view.BaseOverlayViewHolder;
 import com.valterc.ki2.views.GearsView;
 import com.valterc.ki2.views.battery.BatteryView;
-import com.valterc.ki2.views.battery.SwitchBatteriesRowView;
+import com.valterc.ki2.views.battery.WirelessSwitchBatteriesRowView;
 
 public class DefaultOverlayViewHolder extends BaseOverlayViewHolder {
 
@@ -18,7 +18,7 @@ public class DefaultOverlayViewHolder extends BaseOverlayViewHolder {
     private final TextView textViewDeviceName;
     private final BatteryView batteryView;
     private final TextView textViewBattery;
-    private final SwitchBatteriesRowView switchBatteriesRowView;
+    private final WirelessSwitchBatteriesRowView wirelessSwitchBatteriesRowView;
     private final GearsView gearsView;
     private final LinearLayout linearLayoutDetails;
     private final TextView textViewGearing;
@@ -33,7 +33,7 @@ public class DefaultOverlayViewHolder extends BaseOverlayViewHolder {
         this.textViewDeviceName = overlayView.findViewById(R.id.textView_karoo_overlay_device_name);
         this.batteryView = overlayView.findViewById(R.id.batteryview_karoo_overlay_battery);
         this.textViewBattery = overlayView.findViewById(R.id.textview_karoo_overlay_battery);
-        this.switchBatteriesRowView = overlayView.findViewById(R.id.switchbatteriesrowview_karoo_overlay);
+        this.wirelessSwitchBatteriesRowView = overlayView.findViewById(R.id.wirelessswitchbatteriesrowview_karoo_overlay);
         this.gearsView = overlayView.findViewById(R.id.gearsview_karoo_overlay_gearing);
         this.linearLayoutDetails = overlayView.findViewById(R.id.linearlayout_karoo_overlay_details);
         this.textViewGearing = overlayView.findViewById(R.id.textview_karoo_overlay_gearing);
@@ -58,8 +58,8 @@ public class DefaultOverlayViewHolder extends BaseOverlayViewHolder {
         return textViewBattery;
     }
 
-    public SwitchBatteriesRowView getSwitchBatteriesRowView() {
-        return switchBatteriesRowView;
+    public WirelessSwitchBatteriesRowView getWirelessSwitchBatteriesRowView() {
+        return wirelessSwitchBatteriesRowView;
     }
 
     public GearsView getGearsView() {
