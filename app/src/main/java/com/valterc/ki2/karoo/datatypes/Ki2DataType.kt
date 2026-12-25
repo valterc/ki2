@@ -23,6 +23,10 @@ class Ki2DataType {
         const val DI2_BATTERY = "FIELD_DI2_BATTERY"
         const val DI2_SHIFTING_MODE = "FIELD_DI2_SHIFTING_MODE"
 
+        fun di2SwitchBattery(slot: Int) = "FIELD_DI2_SWITCH_${slot}_BATTERY"
+        fun di2SwitchType(slot: Int) = "FIELD_DI2_SWITCH_${slot}_TYPE"
+        fun di2SwitchSide(slot: Int) = "FIELD_DI2_SWITCH_${slot}_SIDE"
+
         const val STEPS_BATTERY = "FIELD_STEPS_BATTERY"
     }
 

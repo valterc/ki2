@@ -7,6 +7,7 @@ import com.valterc.ki2.data.device.DeviceId
 import com.valterc.ki2.data.preferences.PreferencesView
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView
 import com.valterc.ki2.data.shifting.ShiftingInfo
+import com.valterc.ki2.data.switches.WirelessSwitchesInfo
 import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.karoo.datatypes.Ki2DataType
 import com.valterc.ki2.karoo.shifting.ShiftingGearingHelper
@@ -31,6 +32,7 @@ import java.util.concurrent.locks.ReentrantLock
 import java.util.function.BiConsumer
 import java.util.function.Consumer
 import kotlin.concurrent.withLock
+import kotlin.time.Duration.Companion.milliseconds
 
 class ShiftingDevice(
     private val extensionContext: Ki2ExtensionContext,
@@ -59,6 +61,7 @@ class ShiftingDevice(
     private var connectionInfo: ConnectionInfo? = null
     private var batteryStatus: BatteryStatus? = null
     private var batteryInfo: BatteryInfo? = null
+    private var wirelessSwitchesInfo: WirelessSwitchesInfo? = null
 
     private val lock: ReentrantLock = ReentrantLock()
     private var timestampLastEmittedDataPoints: Instant? = null
@@ -165,11 +168,23 @@ class ShiftingDevice(
                 }
             }
 
+        val wirelessSwitchesListener =
+            BiConsumer<DeviceId, WirelessSwitchesInfo> { deviceId: DeviceId, wirelessSwitchesInfo: WirelessSwitchesInfo ->
+                if (this@ShiftingDevice.deviceId != deviceId) {
+                    return@BiConsumer
+                }
+
+                lock.withLock {
+                    this.wirelessSwitchesInfo = wirelessSwitchesInfo
+                    emitDataPoints(emitter)
+                }
+            }
+
         Timber.i("[%s] Device connect", deviceId.uid)
 
         val job = CoroutineScope(Dispatchers.IO).launch {
             emitter.onNext(OnConnectionStatus(KarooConnectionStatus.SEARCHING))
-            delay(5_000)
+            delay(5_000.milliseconds)
             extensionContext.serviceClient.registerPreferencesWeakListener(preferencesListener)
             extensionContext.serviceClient.registerUnfilteredDevicePreferencesWeakListener(
                 devicePreferencesListener
@@ -183,6 +198,9 @@ class ShiftingDevice(
             extensionContext.serviceClient.registerUnfilteredShiftingInfoWeakListener(
                 shiftingInfoListener
             )
+            extensionContext.serviceClient.registerUnfilteredWirelessSwitchesWeakListener(
+                wirelessSwitchesListener
+            )
 
             while (true) {
                 lock.withLock {
@@ -193,7 +211,7 @@ class ShiftingDevice(
                     }
                 }
 
-                delay(10_000)
+                delay(10_000.milliseconds)
             }
         }
 
@@ -212,6 +230,9 @@ class ShiftingDevice(
             )
             extensionContext.serviceClient.unregisterUnfilteredShiftingInfoWeakListener(
                 shiftingInfoListener
+            )
+            extensionContext.serviceClient.unregisterUnfilteredWirelessSwitchesWeakListener(
+                wirelessSwitchesListener
             )
         }
     }
@@ -314,6 +335,15 @@ class ShiftingDevice(
 
         fieldMap[Ki2DataType.Field.DI2_SHIFTING_MODE] =
             shiftingGearingHelper.shiftingMode.value.toDouble()
+
+        wirelessSwitchesInfo?.switches?.forEach { switch ->
+            fieldMap[Ki2DataType.Field.di2SwitchBattery(switch.slot)] =
+                switch.batteryLevel.value.toDouble()
+            fieldMap[Ki2DataType.Field.di2SwitchType(switch.slot)] =
+                switch.type.value.toDouble()
+            fieldMap[Ki2DataType.Field.di2SwitchSide(switch.slot)] =
+                switch.side.value.toDouble()
+        }
 
         emitter.onNext(
             OnDataPoint(
