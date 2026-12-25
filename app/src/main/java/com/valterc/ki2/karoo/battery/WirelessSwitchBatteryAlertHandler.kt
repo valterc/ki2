@@ -155,7 +155,7 @@ class WirelessSwitchBatteryAlertHandler(extensionContext: Ki2ExtensionContext) :
 
     private fun getTitle(count: Int): String {
         return extensionContext.context.resources.getQuantityString(
-            R.plurals.text_low_switch_battery_header,
+            R.plurals.text_low_wireless_switch_battery_header,
             count,
             count
         )

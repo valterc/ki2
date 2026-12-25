@@ -36,7 +36,7 @@ import com.valterc.ki2.data.switches.WirelessSwitchesInfo
 import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.karoo.overlay.view.builder.OverlayViewBuilderRegistry
 import com.valterc.ki2.views.battery.BatteryView
-import com.valterc.ki2.views.battery.SwitchBatteriesRowView
+import com.valterc.ki2.views.battery.WirelessSwitchBatteriesRowView
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -46,7 +46,7 @@ import java.io.File
 import kotlin.math.roundToInt
 
 @RunWith(AndroidJUnit4::class)
-class OverlaySwitchBatteriesTest {
+class OverlayWirelessSwitchBatteriesTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val deviceId = DeviceId(1, 1, 1)
     private val switches = WirelessSwitchesInfo(
@@ -57,7 +57,7 @@ class OverlaySwitchBatteriesTest {
     )
 
     @Test
-    fun defaultOverlaysShowSwitchBatteriesAfterMainBattery() {
+    fun defaultOverlaysShowWirelessSwitchBatteriesAfterMainBattery() {
         val themes = mapOf(
             "default_light_gear_index" to R.color.battery_border_light,
             "default_dark_gear_size_ratio" to R.color.battery_border_dark,
@@ -65,13 +65,13 @@ class OverlaySwitchBatteriesTest {
             "simple_dark" to R.color.battery_border_dark
         )
         val density = context.resources.displayMetrics.density
-        val switchBatteryHeight = (10 * density).roundToInt()
+        val wirelessSwitchBatteryHeight = (10 * density).roundToInt()
         val spacing = 3 * density
         for ((theme, borderColor) in themes) {
             val view = render(theme, switches)
             val battery = view.findViewById<BatteryView>(R.id.batteryview_karoo_overlay_battery)
             val percentage = view.findViewById<View>(R.id.textview_karoo_overlay_battery)
-            val row = view.findViewById<SwitchBatteriesRowView>(R.id.switchbatteriesrowview_karoo_overlay)
+            val row = view.findViewById<WirelessSwitchBatteriesRowView>(R.id.wirelessswitchbatteriesrowview_karoo_overlay)
 
             assertEquals("$theme main battery background must be transparent", Color.TRANSPARENT, battery.backgroundColor)
             assertEquals(theme, View.VISIBLE, row.visibility)
@@ -94,7 +94,7 @@ class OverlaySwitchBatteriesTest {
                     batteryRect.bottom, childRect.bottom)
                 assertTrue("$theme switch batteries must be smaller than the main battery",
                     child.width in 1 until battery.width && child.height in 1 until battery.height)
-                assertEquals("$theme switch batteries must be 10dp tall", switchBatteryHeight, child.height)
+                assertEquals("$theme switch batteries must be 10dp tall", wirelessSwitchBatteryHeight, child.height)
                 assertEquals("$theme switch battery background must be transparent", Color.TRANSPARENT, child.backgroundColor)
                 assertEquals("$theme charged switch batteries must use the main battery border color",
                     context.getColor(borderColor), child.borderColor)
@@ -110,7 +110,7 @@ class OverlaySwitchBatteriesTest {
     }
 
     @Test
-    fun lowSwitchBatteryUsesCriticalColorsAndUnknownUsesThemeBorder() {
+    fun lowWirelessSwitchBatteryUsesCriticalColorsAndUnknownUsesThemeBorder() {
         val lowAndUnknown = WirelessSwitchesInfo(
             listOf(
                 WirelessSwitchInfo(1, SwitchType.ROAD_SHIFTER, SwitchSide.LEFT, WirelessSwitchBatteryLevel.LOW),
@@ -122,7 +122,7 @@ class OverlaySwitchBatteriesTest {
             "default_dark_gear_index" to R.color.battery_border_dark
         )) {
             val view = render("${theme}_low_unknown", lowAndUnknown, theme)
-            val row = view.findViewById<SwitchBatteriesRowView>(R.id.switchbatteriesrowview_karoo_overlay)
+            val row = view.findViewById<WirelessSwitchBatteriesRowView>(R.id.wirelessswitchbatteriesrowview_karoo_overlay)
             val (low, unknown) = (0 until row.childCount).map { row.getChildAt(it) as BatteryView }
 
             assertEquals("$theme low switch battery fill must be red", context.getColor(R.color.hh_red), low.foregroundColor)
@@ -135,11 +135,11 @@ class OverlaySwitchBatteriesTest {
     }
 
     @Test
-    fun switchBatteriesAreHiddenWithoutSwitches() {
+    fun wirelessSwitchBatteriesAreHiddenWithoutSwitches() {
         for (switchesInfo in listOf(null, WirelessSwitchesInfo(emptyList()))) {
             val name = "default_light_gear_index_no_switches_${if (switchesInfo == null) "null" else "empty"}"
             val view = render(name, switchesInfo, "default_light_gear_index")
-            val row = view.findViewById<View>(R.id.switchbatteriesrowview_karoo_overlay)
+            val row = view.findViewById<View>(R.id.wirelessswitchbatteriesrowview_karoo_overlay)
             assertEquals(name, View.GONE, row.visibility)
             assertEquals("$name hidden switch batteries must take no space", 0, row.width)
             assertEquals(name, View.VISIBLE, view.findViewById<View>(R.id.batteryview_karoo_overlay_battery).visibility)
@@ -147,9 +147,9 @@ class OverlaySwitchBatteriesTest {
     }
 
     @Test
-    fun switchBatteriesAreShownWithoutMainBattery() {
+    fun wirelessSwitchBatteriesAreShownWithoutMainBattery() {
         val view = render("default_dark_gear_index_no_battery", switches, "default_dark_gear_index", batteryInfo = null)
-        val row = view.findViewById<SwitchBatteriesRowView>(R.id.switchbatteriesrowview_karoo_overlay)
+        val row = view.findViewById<WirelessSwitchBatteriesRowView>(R.id.wirelessswitchbatteriesrowview_karoo_overlay)
         assertEquals(View.GONE, view.findViewById<View>(R.id.batteryview_karoo_overlay_battery).visibility)
         assertEquals(View.VISIBLE, row.visibility)
         assertTrue(row.getChildAt(0).height > 0)
@@ -194,7 +194,7 @@ class OverlaySwitchBatteriesTest {
                 parent.draw(Canvas(it))
             }
             context.getExternalFilesDir(null)?.let { dir ->
-                File(dir, "overlay_switch_batteries_$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                File(dir, "overlay_wireless_switch_batteries_$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
             }
             bitmap.recycle()
             return view

@@ -41,8 +41,8 @@ public abstract class DefaultOverlayView extends BaseOverlayView<DefaultOverlayV
         buzzerTracking = new BuzzerTracking();
         handler = new Handler(Looper.getMainLooper());
 
-        getViewHolder().getSwitchBatteriesRowView().setBatteryBorderStrokeWidth(getViewHolder().getBatteryView().getBorderStrokeWidth());
-        getViewHolder().getSwitchBatteriesRowView().setBatteryStyler(this::setSwitchBatteryColors);
+        getViewHolder().getWirelessSwitchBatteriesRowView().setBatteryBorderStrokeWidth(getViewHolder().getBatteryView().getBorderStrokeWidth());
+        getViewHolder().getWirelessSwitchBatteriesRowView().setBatteryStyler(this::setWirelessSwitchBatteryColors);
     }
 
     @Override
@@ -82,8 +82,8 @@ public abstract class DefaultOverlayView extends BaseOverlayView<DefaultOverlayV
         }
 
         List<WirelessSwitchInfo> switches = wirelessSwitchesInfo == null ? Collections.emptyList() : wirelessSwitchesInfo.getSwitches();
-        getViewHolder().getSwitchBatteriesRowView().setSwitches(switches);
-        getViewHolder().getSwitchBatteriesRowView().setVisibility(switches.isEmpty() ? View.GONE : View.VISIBLE);
+        getViewHolder().getWirelessSwitchBatteriesRowView().setSwitches(switches);
+        getViewHolder().getWirelessSwitchBatteriesRowView().setVisibility(switches.isEmpty() ? View.GONE : View.VISIBLE);
 
         if (shiftingGearingHelper.hasInvalidGearingInfo() || !connectionInfo.isConnected()) {
             getViewHolder().getGearsView().setVisibility(View.GONE);
@@ -182,7 +182,7 @@ public abstract class DefaultOverlayView extends BaseOverlayView<DefaultOverlayV
         }
     }
 
-    private void setSwitchBatteryColors(BatteryView batteryView, WirelessSwitchBatteryLevel level) {
+    private void setWirelessSwitchBatteryColors(BatteryView batteryView, WirelessSwitchBatteryLevel level) {
         switch (level) {
             case HIGH:
             case MID:

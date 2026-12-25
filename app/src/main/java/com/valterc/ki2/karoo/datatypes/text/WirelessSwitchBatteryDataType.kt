@@ -29,9 +29,9 @@ import kotlinx.coroutines.launch
 import java.util.function.BiConsumer
 
 @OptIn(ExperimentalGlanceRemoteViewsApi::class)
-class SwitchBatteryDataType(
+class WirelessSwitchBatteryDataType(
     private val extensionContext: Ki2ExtensionContext
-) : DataTypeImpl(extensionContext.extension, "DATATYPE_SWITCH_BATTERY") {
+) : DataTypeImpl(extensionContext.extension, "DATATYPE_WIRELESS_SWITCH_BATTERY") {
 
     private data class ViewState(
         val connectionDeviceId: DeviceId? = null,

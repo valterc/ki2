@@ -36,8 +36,8 @@ import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.karoo.datatypes.RenderedVisualDataType
 import com.valterc.ki2.karoo.datatypes.views.NotAvailable
 import com.valterc.ki2.karoo.datatypes.views.Waiting
-import com.valterc.ki2.karoo.datatypes.visual.SwitchBatteryVisualDataType
-import com.valterc.ki2.karoo.views.SwitchBatteriesExtensionView
+import com.valterc.ki2.karoo.datatypes.visual.WirelessSwitchBatteryVisualDataType
+import com.valterc.ki2.karoo.views.WirelessSwitchBatteriesExtensionView
 import io.hammerhead.karooext.models.ViewConfig
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -52,7 +52,7 @@ import kotlin.math.ceil
 import com.valterc.ki2.karoo.datatypes.views.TextView as DataTextView
 
 @RunWith(AndroidJUnit4::class)
-class SwitchBatteriesViewTest {
+class WirelessSwitchBatteriesViewTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val maximumWidth = (32 * context.resources.displayMetrics.density).roundToInt()
 
@@ -168,15 +168,15 @@ class SwitchBatteriesViewTest {
         for ((width, height) in listOf(478 to 642, 478 to 126, 238 to 126)) {
             val view = layoutWithBattery(width, height)
             val bitmap = render(view, width, height)
-            val header = view.findViewById<View>(R.id.linearlayout_karoo_switch_batteries_header)
-            val title = view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_header)
-            val icon = view.findViewById<ImageView>(R.id.imageview_karoo_switch_batteries_header)
-            val content = view.findViewById<View>(R.id.framelayout_karoo_switch_batteries_content)
-            val batteries = view.findViewById<SwitchBatteriesView>(R.id.switchbatteriesview_karoo)
-            val message = view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_message)
+            val header = view.findViewById<View>(R.id.linearlayout_karoo_wireless_switch_batteries_header)
+            val title = view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_header)
+            val icon = view.findViewById<ImageView>(R.id.imageview_karoo_wireless_switch_batteries_header)
+            val content = view.findViewById<View>(R.id.framelayout_karoo_wireless_switch_batteries_content)
+            val batteries = view.findViewById<WirelessSwitchBatteriesView>(R.id.wirelessswitchbatteriesview_karoo)
+            val message = view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_message)
             val battery = bounds(bitmap, R.color.hh_success_green_600)
 
-            assertEquals(context.getString(R.string.text_switch_batteries), title.text.toString())
+            assertEquals(context.getString(R.string.text_wireless_switch_batteries), title.text.toString())
             assertTrue(title.width > 0 && title.height > 0)
             assertTitleFits(title)
             assertTrue(icon.drawable != null && icon.width > 0 && icon.height > 0)
@@ -199,7 +199,7 @@ class SwitchBatteriesViewTest {
     }
 
     @Test
-    fun switchBatteriesPreserveLevelFillsAndColors() {
+    fun wirelessSwitchBatteriesPreserveLevelFillsAndColors() {
         val switchesView = view()
         val cases = listOf(
             Triple(WirelessSwitchBatteryLevel.HIGH, 1f, R.color.hh_success_green_600),
@@ -234,7 +234,7 @@ class SwitchBatteriesViewTest {
 
     @Test
     fun lowestBatteryVisualAlwaysUsesFullTitleAndBatteryView() {
-        assertTrue(RenderedVisualDataType::class.java.isAssignableFrom(SwitchBatteryVisualDataType::class.java))
+        assertTrue(RenderedVisualDataType::class.java.isAssignableFrom(WirelessSwitchBatteryVisualDataType::class.java))
         val cases = listOf(
             listOf(WirelessSwitchBatteryLevel.HIGH) to WirelessSwitchBatteryLevel.HIGH,
             listOf(WirelessSwitchBatteryLevel.HIGH, WirelessSwitchBatteryLevel.MID) to WirelessSwitchBatteryLevel.MID,
@@ -245,16 +245,16 @@ class SwitchBatteriesViewTest {
             for ((levels, expected) in cases) {
                 val view = layoutWithBattery(width, height, showLowestBatteryOnly = true, levels = levels)
                 val bitmap = render(view, width, height)
-                val title = view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_header)
-                val batteryView = view.findViewById<BatteryView>(R.id.batteryview_karoo_switch_battery)
-                assertEquals(context.getString(R.string.text_switch_battery), title.text.toString())
+                val title = view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_header)
+                val batteryView = view.findViewById<BatteryView>(R.id.batteryview_karoo_wireless_switch_battery)
+                assertEquals(context.getString(R.string.text_wireless_switch_battery), title.text.toString())
                 assertFalse(title.text.contains("(visual)"))
                 assertTitleFits(title)
                 assertEquals(View.VISIBLE, batteryView.visibility)
                 assertEquals(BatteryView.Orientation.VERTICAL_TOP, batteryView.orientation)
                 assertEquals(batteryView.width * 2, batteryView.height)
-                assertEquals(View.INVISIBLE, view.findViewById<View>(R.id.switchbatteriesview_karoo).visibility)
-                assertEquals(View.INVISIBLE, view.findViewById<View>(R.id.textview_karoo_switch_batteries_message).visibility)
+                assertEquals(View.INVISIBLE, view.findViewById<View>(R.id.wirelessswitchbatteriesview_karoo).visibility)
+                assertEquals(View.INVISIBLE, view.findViewById<View>(R.id.textview_karoo_wireless_switch_batteries_message).visibility)
                 val colorId = when (expected) {
                     WirelessSwitchBatteryLevel.HIGH, WirelessSwitchBatteryLevel.MID -> R.color.hh_success_green_600
                     WirelessSwitchBatteryLevel.LOW -> R.color.hh_red
@@ -271,7 +271,7 @@ class SwitchBatteriesViewTest {
                 assertEquals(expectedValue, batteryView.value, 0f)
                 assertEquals(if (expected == WirelessSwitchBatteryLevel.UNKNOWN) "Unknown" else expected.name, batteryView.contentDescription)
                 val battery = bounds(bitmap, colorId)
-                assertTrue(battery.top >= view.findViewById<View>(R.id.linearlayout_karoo_switch_batteries_header).bottom)
+                assertTrue(battery.top >= view.findViewById<View>(R.id.linearlayout_karoo_wireless_switch_batteries_header).bottom)
                 bitmap.recycle()
             }
         }
@@ -290,10 +290,10 @@ class SwitchBatteriesViewTest {
         )
         val threeRows = twoRows + switch(3, SwitchType.MTB_SWITCH, SwitchSide.RIGHT, WirelessSwitchBatteryLevel.MID)
         for (showLowestBatteryOnly in listOf(false, true)) {
-            val fullTitle = context.getString(if (showLowestBatteryOnly) R.string.text_switch_battery else R.string.text_switch_batteries)
-            val shortTitle = context.getString(R.string.text_short_switch_batteries)
+            val fullTitle = context.getString(if (showLowestBatteryOnly) R.string.text_wireless_switch_battery else R.string.text_wireless_switch_batteries)
+            val shortTitle = context.getString(R.string.text_short_wireless_switch_batteries)
             val reference = layoutWithBattery(showLowestBatteryOnly = showLowestBatteryOnly)
-            val header = reference.findViewById<TextView>(R.id.textview_karoo_switch_batteries_header)
+            val header = reference.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_header)
             val fullText = header.transformationMethod.getTransformation(fullTitle, header)
             val shortText = header.transformationMethod.getTransformation(shortTitle, header)
             val widthOutsideText = reference.width - header.width + header.compoundPaddingLeft + header.compoundPaddingRight
@@ -307,7 +307,7 @@ class SwitchBatteriesViewTest {
                             gridSize = gridSize, switches = switches
                         )
                         val bitmap = render(view, width, reference.height)
-                        val title = view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_header)
+                        val title = view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_header)
                         val rowCount = switches.map { it.type }.distinct().size
                         val shouldShorten = !showLowestBatteryOnly && rowCount > 1 && width < fullWidth
                         assertEquals(if (shouldShorten) shortTitle else fullTitle, title.text.toString())
@@ -329,9 +329,9 @@ class SwitchBatteriesViewTest {
         val twoRows = oneRow + switch(2, SwitchType.ROAD_SHIFTER, SwitchSide.LEFT, WirelessSwitchBatteryLevel.LOW)
         for (showLowestBatteryOnly in listOf(false, true)) {
             layoutWithBattery(238, showLowestBatteryOnly = showLowestBatteryOnly, switches = twoRows) { extensionView, view ->
-                val title = view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_header)
-                val fullTitle = context.getString(if (showLowestBatteryOnly) R.string.text_switch_battery else R.string.text_switch_batteries)
-                val multipleRowsTitle = if (showLowestBatteryOnly) fullTitle else context.getString(R.string.text_short_switch_batteries)
+                val title = view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_header)
+                val fullTitle = context.getString(if (showLowestBatteryOnly) R.string.text_wireless_switch_battery else R.string.text_wireless_switch_batteries)
+                val multipleRowsTitle = if (showLowestBatteryOnly) fullTitle else context.getString(R.string.text_short_wireless_switch_batteries)
                 assertEquals(multipleRowsTitle, title.text.toString())
 
                 val switchesConsumer = consumer<WirelessSwitchesInfo>(extensionView, "switchesConsumer")
@@ -394,7 +394,7 @@ class SwitchBatteriesViewTest {
             for ((width, gridSize, waitingTextId) in cases) {
                 layoutWithBattery(width, showLowestBatteryOnly = showLowestBatteryOnly, gridSize = gridSize) { extensionView, view ->
                     val connectionConsumer = consumer<ConnectionInfo>(extensionView, "connectionInfoConsumer")
-                    val message = view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_message)
+                    val message = view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_message)
                     val waitingText = context.getString(waitingTextId)
 
                     repeat(2) {
@@ -440,7 +440,7 @@ class SwitchBatteriesViewTest {
                     val view = extensionView.createView(
                         ViewConfig(gridSize = columns to 12, viewSize = 478 to 126, textSize = 30)
                     )
-                    val message = view.findViewById<TextView>(R.id.textview_karoo_switch_batteries_message)
+                    val message = view.findViewById<TextView>(R.id.textview_karoo_wireless_switch_batteries_message)
                     assertEquals(View.VISIBLE, message.visibility)
                     assertEquals(
                         context.getString(
@@ -459,7 +459,7 @@ class SwitchBatteriesViewTest {
         for (paired in listOf(false, true)) {
             val view = layoutWithBattery()
             if (paired) {
-                view.findViewById<SwitchBatteriesView>(R.id.switchbatteriesview_karoo).setSwitches(
+                view.findViewById<WirelessSwitchBatteriesView>(R.id.wirelessswitchbatteriesview_karoo).setSwitches(
                     listOf(
                         switch(1, SwitchType.ROAD_SHIFTER, SwitchSide.LEFT, WirelessSwitchBatteryLevel.HIGH),
                         switch(2, SwitchType.ROAD_SHIFTER, SwitchSide.RIGHT, WirelessSwitchBatteryLevel.LOW)
@@ -504,7 +504,7 @@ class SwitchBatteriesViewTest {
     private fun switch(slot: Int, type: SwitchType, side: SwitchSide, level: WirelessSwitchBatteryLevel) =
         WirelessSwitchInfo(slot, type, side, level)
 
-    private fun view(vararg switches: WirelessSwitchInfo) = SwitchBatteriesView(context).apply {
+    private fun view(vararg switches: WirelessSwitchInfo) = WirelessSwitchBatteriesView(context).apply {
         setSwitches(switches.toList())
     }
 
@@ -517,14 +517,14 @@ class SwitchBatteriesViewTest {
         switches: List<WirelessSwitchInfo> = levels.mapIndexed { index, level ->
             switch(index + 1, SwitchType.TT_SWITCH, SwitchSide.NONE, level)
         },
-        onCreated: (SwitchBatteriesExtensionView, View) -> Unit = { _, _ -> }
+        onCreated: (WirelessSwitchBatteriesExtensionView, View) -> Unit = { _, _ -> }
     ): View {
         val detachedContext = object : ContextWrapper(context) {
             override fun bindService(service: Intent, connection: ServiceConnection, flags: Int) = true
             override fun unbindService(connection: ServiceConnection) {}
         }
         val extensionContext = Ki2ExtensionContext("ki2", detachedContext)
-        val extensionView = SwitchBatteriesExtensionView(extensionContext, showLowestBatteryOnly)
+        val extensionView = WirelessSwitchBatteriesExtensionView(extensionContext, showLowestBatteryOnly)
         try {
             val deviceId = DeviceId(1, 1, 1)
             consumer<ConnectionInfo>(extensionView, "connectionInfoConsumer").accept(
@@ -562,8 +562,8 @@ class SwitchBatteriesViewTest {
     }
 
     @Suppress("UNCHECKED_CAST")
-    private fun <T> consumer(view: SwitchBatteriesExtensionView, name: String): BiConsumer<DeviceId, T> {
-        return SwitchBatteriesExtensionView::class.java.getDeclaredField(name).apply {
+    private fun <T> consumer(view: WirelessSwitchBatteriesExtensionView, name: String): BiConsumer<DeviceId, T> {
+        return WirelessSwitchBatteriesExtensionView::class.java.getDeclaredField(name).apply {
             isAccessible = true
         }.get(view) as BiConsumer<DeviceId, T>
     }

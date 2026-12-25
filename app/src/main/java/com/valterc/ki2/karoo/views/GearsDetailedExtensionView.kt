@@ -22,7 +22,7 @@ import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.karoo.shifting.ShiftingGearingHelper
 import com.valterc.ki2.views.GearsView
 import com.valterc.ki2.views.battery.BatteryView
-import com.valterc.ki2.views.battery.SwitchBatteriesRowView
+import com.valterc.ki2.views.battery.WirelessSwitchBatteriesRowView
 import io.hammerhead.karooext.models.ViewConfig
 import java.util.function.BiConsumer
 import java.util.function.Consumer
@@ -78,7 +78,7 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
     private var textViewWaitingForData: TextView? = null
     private var gearsView: GearsView? = null
     private var batteryView: BatteryView? = null
-    private var switchBatteriesRowView: SwitchBatteriesRowView? = null
+    private var wirelessSwitchBatteriesRowView: WirelessSwitchBatteriesRowView? = null
     private var textViewGears: TextView? = null
     private var textViewBattery: TextView? = null
     private var headerLayouts: List<LinearLayoutCompat> = emptyList()
@@ -129,7 +129,7 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
         textViewWaitingForData =
             inflatedView.findViewById(R.id.textview_karoo_gears_detailed_waiting_for_data)
         batteryView = inflatedView.findViewById(R.id.batteryview_karoo_gears_detailed)
-        switchBatteriesRowView = inflatedView.findViewById(R.id.switchbatteriesrowview_karoo_gears_detailed)
+        wirelessSwitchBatteriesRowView = inflatedView.findViewById(R.id.wirelessswitchbatteriesrowview_karoo_gears_detailed)
         textViewGears = inflatedView.findViewById(R.id.textview_karoo_gears_detailed)
         textViewBattery = inflatedView.findViewById(R.id.textview_karoo_gears_detailed_battery)
         gearsView = inflatedView.findViewById(R.id.gearsview_karoo_gears_detailed)
@@ -160,7 +160,7 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
     private fun updateView() {
         val gearsView = gearsView ?: return
         val batteryView = batteryView ?: return
-        val switchBatteriesRowView = switchBatteriesRowView ?: return
+        val wirelessSwitchBatteriesRowView = wirelessSwitchBatteriesRowView ?: return
         val textViewGears = textViewGears ?: return
         val textViewBattery = textViewBattery ?: return
         val textViewWaitingForData = textViewWaitingForData ?: return
@@ -168,7 +168,7 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
         if (connectionStatus != ConnectionStatus.ESTABLISHED || shiftingGearingHelper.hasInvalidGearingInfo() || preferencesView == null) {
             gearsView.visibility = View.INVISIBLE
             batteryView.visibility = View.INVISIBLE
-            switchBatteriesRowView.visibility = View.GONE
+            wirelessSwitchBatteriesRowView.visibility = View.GONE
             textViewGears.visibility = View.INVISIBLE
             textViewBattery.visibility = View.INVISIBLE
             textViewWaitingForData.visibility = View.VISIBLE
@@ -226,8 +226,8 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
         }
 
         val switches = switchesInfo?.takeIf { switchesDeviceId == connectionDeviceId }?.switches.orEmpty()
-        switchBatteriesRowView.setSwitches(switches)
-        switchBatteriesRowView.visibility = if (switches.isEmpty()) View.GONE else View.VISIBLE
+        wirelessSwitchBatteriesRowView.setSwitches(switches)
+        wirelessSwitchBatteriesRowView.visibility = if (switches.isEmpty()) View.GONE else View.VISIBLE
         updateHeaderLayout(switches.isNotEmpty())
 
         viewUpdated()
@@ -237,20 +237,20 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
      * When switch batteries are displayed, the header is bottom aligned with the text baseline on the bottom of the
      * battery graphics. Otherwise the header is vertically centered.
      */
-    private fun updateHeaderLayout(hasSwitchBatteries: Boolean) {
+    private fun updateHeaderLayout(hasWirelessSwitchBatteries: Boolean) {
         val textViewGears = textViewGears ?: return
         val batteryView = batteryView ?: return
-        val switchBatteriesRowView = switchBatteriesRowView ?: return
+        val wirelessSwitchBatteriesRowView = wirelessSwitchBatteriesRowView ?: return
 
         headerLayouts.forEach {
-            it.gravity = if (hasSwitchBatteries) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
+            it.gravity = if (hasWirelessSwitchBatteries) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
         }
 
         // Raise the battery graphics so the bottom of their outline is on the baseline of the texts, so that glyphs
         // below the baseline (brackets) are not clipped. The vertical battery outline is inset from the view bottom by
         // half the border stroke, scaled by the battery height / width ratio, minus half the stroke drawn outside of
         // the outline.
-        val graphicsBottomMargin = if (hasSwitchBatteries) {
+        val graphicsBottomMargin = if (hasWirelessSwitchBatteries) {
             textViewGears.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
             val belowBaseline = textViewGears.measuredHeight - textViewGears.baseline
             val batteryParams = batteryView.layoutParams
@@ -260,7 +260,7 @@ class GearsDetailedExtensionView(context: Ki2ExtensionContext,) : Ki2ExtensionVi
         } else {
             0
         }
-        listOf(batteryView, switchBatteriesRowView).forEach {
+        listOf(batteryView, wirelessSwitchBatteriesRowView).forEach {
             it.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = graphicsBottomMargin }
         }
     }

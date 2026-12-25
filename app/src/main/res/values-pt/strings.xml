@@ -29,10 +29,10 @@
     <string name="text_signal">Sinal</string>
     <string name="text_connection_status">Estado da ligação</string>
     <string name="text_shifting_battery">Bateria da transmissão</string>
-    <string name="text_switch_batteries">Baterias dos manípulos</string>
-    <string name="text_short_switch_batteries">Manípulos</string>
-    <string name="text_switch_battery">Bateria do manípulo</string>
-    <string name="text_param_switch_battery">Bateria do %1$s</string>
+    <string name="text_wireless_switch_batteries">Baterias dos manípulos</string>
+    <string name="text_short_wireless_switch_batteries">Manípulos</string>
+    <string name="text_wireless_switch_battery">Bateria do manípulo</string>
+    <string name="text_param_wireless_switch_battery">Bateria do %1$s</string>
     <string name="text_param_side_switch">%2$s %1$s</string>
     <string name="text_left">esquerdo</string>
     <string name="text_right">direito</string>
@@ -79,7 +79,7 @@
     <string name="text_dismiss">Fechar</string>
     <string name="text_param_low_battery">Bateria de %1$s a %2$d%%</string>
     <string name="text_di2_low_battery">Bateria Di2 fraca</string>
-    <plurals name="text_low_switch_battery_header">
+    <plurals name="text_low_wireless_switch_battery_header">
         <item quantity="one">%d manípulo com bateria fraca</item>
         <item quantity="many">%d manípulos com bateria fraca</item>
         <item quantity="other">%d manípulos com bateria fraca</item>
@@ -165,8 +165,8 @@
     <string name="text_unable_to_check_for_updates">Não foi possível procurar actualizações</string>
     <string name="datatype_shifting_battery_percentage_description" formatted="false">Percentagem da bateria da transmissão.</string>
     <string name="datatype_shifting_battery_percentage_name" formatted="false">Bateria transmissão %</string>
-    <string name="datatype_switch_battery_description">Nível mais baixo conhecido da bateria dos manípulos sem fios.</string>
-    <string name="datatype_switch_battery_name">Bateria dos manípulos</string>
+    <string name="datatype_wireless_switch_battery_description">Nível mais baixo conhecido da bateria dos manípulos sem fios.</string>
+    <string name="datatype_wireless_switch_battery_name">Bateria dos manípulos</string>
     <string name="datatype_shifting_mode_description">Modo de mudança. Prima o texto para alterar o modo.</string>
     <string name="datatype_shifting_mode_name">Modo de mudança</string>
     <string name="datatype_gear_ratio_description">Relação da transmissão.</string>
@@ -189,10 +189,10 @@
     <string name="datatype_front_shift_count_name">Mudanças diant.</string>
     <string name="datatype_rear_shift_count_description">Vista com o número de mudanças traseiras.</string>
     <string name="datatype_rear_shift_count_name">Mudanças tras.</string>
-    <string name="datatype_visual_switch_batteries_description">Nível visual da bateria de cada manípulo sem fios emparelhado.</string>
-    <string name="datatype_visual_switch_batteries_name">Baterias dos manípulos (visual)</string>
-    <string name="datatype_visual_switch_battery_description">Ícone com o nível mais baixo conhecido da bateria dos manípulos sem fios.</string>
-    <string name="datatype_visual_switch_battery_name">Bateria dos manípulos (visual)</string>
+    <string name="datatype_visual_wireless_switch_batteries_description">Nível visual da bateria de cada manípulo sem fios emparelhado.</string>
+    <string name="datatype_visual_wireless_switch_batteries_name">Baterias dos manípulos (visual)</string>
+    <string name="datatype_visual_wireless_switch_battery_description">Ícone com o nível mais baixo conhecido da bateria dos manípulos sem fios.</string>
+    <string name="datatype_visual_wireless_switch_battery_name">Bateria dos manípulos (visual)</string>
     <string name="datatype_visual_gears_index_description">Vista visual das mudanças com o índice da mudança.</string>
     <string name="datatype_visual_gears_index_name">Índice das mudanças (visual)</string>
     <string name="datatype_visual_gears_size_description">Vista visual das mudanças com o tamanho (número de dentes).</string>

@@ -60,8 +60,8 @@
                     tools:fontFamily="sans-serif-condensed"
                     tools:text="50%" />
 
-                <com.valterc.ki2.views.battery.SwitchBatteriesRowView
-                    android:id="@+id/switchbatteriesrowview_karoo_gears_detailed"
+                <com.valterc.ki2.views.battery.WirelessSwitchBatteriesRowView
+                    android:id="@+id/wirelessswitchbatteriesrowview_karoo_gears_detailed"
                     android:layout_width="wrap_content"
                     android:layout_height="20dp"
                     android:layout_marginStart="3dp"

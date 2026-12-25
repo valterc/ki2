@@ -14,7 +14,7 @@ import kotlin.math.roundToInt
  * Compact horizontal row of small battery graphics, one per wireless switch. Batteries are bottom aligned so the row
  * can be given the same height as a larger battery to align with its base.
  */
-class SwitchBatteriesRowView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
+class WirelessSwitchBatteriesRowView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
     LinearLayout(context, attrs) {
 
     /**
@@ -43,9 +43,9 @@ class SwitchBatteriesRowView @JvmOverloads constructor(context: Context, attrs: 
         orientation = HORIZONTAL
         gravity = Gravity.BOTTOM
 
-        val array = context.obtainStyledAttributes(attrs, R.styleable.SwitchBatteriesRowView)
+        val array = context.obtainStyledAttributes(attrs, R.styleable.WirelessSwitchBatteriesRowView)
         try {
-            batteryHeight = array.getDimensionPixelSize(R.styleable.SwitchBatteriesRowView_batteryHeight, dp(BATTERY_HEIGHT_DP))
+            batteryHeight = array.getDimensionPixelSize(R.styleable.WirelessSwitchBatteriesRowView_batteryHeight, dp(BATTERY_HEIGHT_DP))
         } finally {
             array.recycle()
         }
@@ -67,7 +67,7 @@ class SwitchBatteriesRowView @JvmOverloads constructor(context: Context, attrs: 
     private fun bindBatteries() {
         sortedSwitches.forEachIndexed { index, switch ->
             (getChildAt(index) as BatteryView).apply {
-                setSwitchBatteryLevel(switch.batteryLevel)
+                setWirelessSwitchBatteryLevel(switch.batteryLevel)
                 borderStrokeWidth = batteryBorderStrokeWidth
                 batteryStyler?.style(this, switch.batteryLevel)
             }

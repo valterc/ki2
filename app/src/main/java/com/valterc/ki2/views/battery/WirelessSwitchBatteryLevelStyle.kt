@@ -3,7 +3,7 @@ package com.valterc.ki2.views.battery
 import com.valterc.ki2.R
 import com.valterc.ki2.data.switches.WirelessSwitchBatteryLevel
 
-fun BatteryView.setSwitchBatteryLevel(level: WirelessSwitchBatteryLevel) {
+fun BatteryView.setWirelessSwitchBatteryLevel(level: WirelessSwitchBatteryLevel) {
     value = when (level) {
         WirelessSwitchBatteryLevel.HIGH -> 1f
         WirelessSwitchBatteryLevel.MID -> 0.5f

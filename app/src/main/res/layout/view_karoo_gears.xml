@@ -45,8 +45,8 @@
                     tools:value=".5"
                     tools:visibility="visible" />
 
-                <com.valterc.ki2.views.battery.SwitchBatteriesRowView
-                    android:id="@+id/switchbatteriesrowview_karoo_gears"
+                <com.valterc.ki2.views.battery.WirelessSwitchBatteriesRowView
+                    android:id="@+id/wirelessswitchbatteriesrowview_karoo_gears"
                     android:layout_width="wrap_content"
                     android:layout_height="20dp"
                     android:layout_marginStart="3dp"

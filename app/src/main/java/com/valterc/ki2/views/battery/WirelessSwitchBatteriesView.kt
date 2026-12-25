@@ -17,7 +17,7 @@ import kotlin.math.ceil
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-class SwitchBatteriesView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
+class WirelessSwitchBatteriesView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
     private data class Row(val typeName: String?, val columns: List<List<BatteryView>>)
 
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -116,7 +116,7 @@ class SwitchBatteriesView @JvmOverloads constructor(context: Context, attrs: Att
     private fun createBatteryView(level: WirelessSwitchBatteryLevel): BatteryView {
         return BatteryView(context, null).apply {
             orientation = BatteryView.Orientation.VERTICAL_TOP
-            setSwitchBatteryLevel(level)
+            setWirelessSwitchBatteryLevel(level)
         }
     }
 
