@@ -7,7 +7,8 @@
     <string name="category_preference_switch_ch2">D-Fly Can. 2</string>
     <string name="category_preference_switch_ch3">D-Fly Can. 3</string>
     <string name="category_preference_switch_ch4">D-Fly Can. 4</string>
-    <string name="category_preference_ant_recording">Grabación ANT</string>
+    <string name="category_preference_ant_recording">Depuración ANT</string>
+    <string name="category_preference_extension_data">Datos para otras extensiones</string>
     <string name="category_preference_fit_recording">Grabación FIT</string>
     <string name="category_preference_battery">Batería</string>
     <string name="category_preference_battery_notification">Notificación de batería</string>
@@ -24,6 +25,7 @@
     <string name="title_preference_switch_double_press">Pulsación doble</string>
     <string name="title_preference_switch_hold">Mantener pulsado</string>
     <string name="title_preference_ant_recording">Grabar comunicación ANT</string>
+    <string name="title_preference_extension_data">Proporcionar datos a otras extensiones</string>
     <string name="title_preference_fit_recording_device_info">Grabar información del dispositivo</string>
     <string name="title_preference_battery_level_low">Batería de cambios baja</string>
     <string name="title_preference_battery_level_critical">Batería de cambios crítica</string>
@@ -62,6 +64,7 @@
     <string name="title_preference_accent_color">Color de acento</string>
 
     <string name="summary_preference_ant_recording">Guarda todos los eventos y datos ANT en un archivo para depuración</string>
+    <string name="summary_preference_extension_data">Transmite datos de cambio, batería, interruptores inalámbricos y D-Fly a otras extensiones de Karoo. Aumenta ligeramente el uso de recursos</string>
     <string name="summary_preference_fit_recording_device_info">Guarda los identificadores del dispositivo Di2 en uso en el archivo FIT de la salida</string>
     <string name="summary_preference_battery_notification">Muestra notificaciones cuando el nivel de la batería de cambios está en un valor determinado o por debajo, o cuando la batería de una maneta inalámbrica es baja</string>
     <string name="summary_preference_wireless_switch_battery_notification">Muestra notificaciones cuando una maneta inalámbrica informa de batería baja</string>

@@ -1,7 +1,19 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
     app:title="@string/category_preference_general_settings">
 
-    <PreferenceCategory app:title="@string/category_preference_ant_recording">
+    <PreferenceCategory app:title="@string/category_preference_extension_data">
+
+        <SwitchPreference
+            app:defaultValue="@bool/default_preference_extension_data"
+            app:key="@string/preference_extension_data"
+            app:summary="@string/summary_preference_extension_data"
+            app:title="@string/title_preference_extension_data" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:allowDividerAbove="true"
+        app:title="@string/category_preference_ant_recording">
 
         <SwitchPreference
             app:defaultValue="@bool/default_preference_ant_recording"

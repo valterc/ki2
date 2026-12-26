@@ -7,7 +7,8 @@
     <string name="category_preference_switch_ch2">D-Fly Ch. 2</string>
     <string name="category_preference_switch_ch3">D-Fly Ch. 3</string>
     <string name="category_preference_switch_ch4">D-Fly Ch. 4</string>
-    <string name="category_preference_ant_recording">ANT Recording</string>
+    <string name="category_preference_ant_recording">ANT Debugging</string>
+    <string name="category_preference_extension_data">Data for other extensions</string>
     <string name="category_preference_fit_recording">FIT recording</string>
     <string name="category_preference_battery">Battery</string>
     <string name="category_preference_battery_notification">Battery Notification</string>
@@ -24,6 +25,7 @@
     <string name="title_preference_switch_double_press">Double Press</string>
     <string name="title_preference_switch_hold">Hold</string>
     <string name="title_preference_ant_recording">Record ANT communication</string>
+    <string name="title_preference_extension_data">Provide data to other extensions</string>
     <string name="title_preference_fit_recording_device_info">Record device information</string>
     <string name="title_preference_battery_level_low">Shifting battery low</string>
     <string name="title_preference_battery_level_critical">Shifting battery critical</string>
@@ -62,6 +64,7 @@
     <string name="title_preference_accent_color">Accent Color</string>
 
     <string name="summary_preference_ant_recording">Record all ANT events and data into a file for debugging</string>
+    <string name="summary_preference_extension_data">Stream shifting, battery, wireless switch and D-Fly data to other Karoo extensions. Slightly increases resource usage</string>
     <string name="summary_preference_fit_recording_device_info">Record identifiers of the Di2 device in use into the ride FIT file</string>
     <string name="summary_preference_battery_notification">Show notifications when the shifting battery level is at or below a certain value, or when a wireless switch battery is low</string>
     <string name="summary_preference_wireless_switch_battery_notification">Show notifications when a wireless switch reports a low battery</string>
@@ -110,6 +113,7 @@
     <bool name="default_preference_auto_update">true</bool>
     <bool name="default_preference_preview_updates">false</bool>
     <bool name="default_preference_ant_recording">false</bool>
+    <bool name="default_preference_extension_data">false</bool>
     <bool name="default_preference_fit_recording_device_info">false</bool>
     <bool name="default_preference_overlay_enabled">false</bool>
     <string name="default_preference_overlay_duration" translatable="false">3000</string>
@@ -141,6 +145,7 @@
     <string name="preference_switch_ch4_hold" translatable="false">SWITCH_CH4_HOLD</string>
     <string name="preference_switch_turn_screen_on" translatable="false">SWITCH_TURN_SCREEN_ON</string>
     <string name="preference_ant_recording" translatable="false">ANT_RECORDING</string>
+    <string name="preference_extension_data" translatable="false">EXTENSION_DATA</string>
     <string name="preference_battery_level_low" translatable="false">BATTERY_LEVEL_LOW</string>
     <string name="preference_battery_level_critical" translatable="false">BATTERY_LEVEL_CRITICAL</string>
     <string name="preference_wireless_switch_battery_notification" translatable="false">WIRELESS_SWITCH_BATTERY_NOTIFICATION</string>

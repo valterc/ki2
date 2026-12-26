@@ -211,6 +211,17 @@ public class PreferencesView implements Parcelable {
     }
 
     /**
+     * Indicates if Ki2 data should be provided to other Karoo extensions.
+     *
+     * @param context Ki2 application context. Cannot be a context generated from another package.
+     * @return True if Ki2 data should be provided to other extensions, false otherwise.
+     */
+    public boolean isExtensionDataEnabled(Context context) {
+        return getBoolean(context.getString(R.string.preference_extension_data),
+                () -> context.getResources().getBoolean(R.bool.default_preference_extension_data));
+    }
+
+    /**
      * Indicates if FIT recording of Ki2 device information is enabled.
      *
      * @param context Ki2 application context. Cannot be a context generated from another package.

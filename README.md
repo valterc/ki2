@@ -145,7 +145,9 @@ Please diagnose/troubleshoot the problem from your end first. If you exhausted a
 
 Each shifting device connected through Ki2 can be added as a Karoo sensor that provides the standard Karoo shifting data (front gear, rear gear and shifting battery) and additional Ki2 data that other Karoo extensions can stream.
 
-The data can be streamed from other extensions with [karoo-ext](https://github.com/hammerheadnav/karoo-ext) using the full data type id `DataType.dataTypeId("ki2", "<type id>")`. Every Ki2 data type holds a single numeric value, available in `DataPoint.singleValue` (`DataPoint.values[DataType.Field.SINGLE]`). Values are emitted when the device connects, on every update and periodically. Karoo keeps the latest value and delivers it immediately to new listeners. `DataPoint.sourceId` identifies the shifting device.
+The additional Ki2 data is disabled by default. To enable it, turn on `Provide data to other extensions` in `Ki2` > `Settings` > `General Settings`. When disabled, the standard Karoo shifting data is still provided, but the additional Ki2 data types receive no values and are not available to other extensions. Enabling this setting may slightly increase resource usage.
+
+The data can be streamed on other extensions with [karoo-ext](https://github.com/hammerheadnav/karoo-ext) using the full data type id `DataType.dataTypeId("ki2", "<type id>")`. Every Ki2 data type holds a single numeric value, available in `DataPoint.singleValue` (`DataPoint.values[DataType.Field.SINGLE]`). Values are emitted when the device connects, on every update and periodically. Karoo keeps the latest value and delivers it immediately to new listeners. `DataPoint.sourceId` identifies the shifting device.
 
 Example that streams the Di2 battery percentage:
 

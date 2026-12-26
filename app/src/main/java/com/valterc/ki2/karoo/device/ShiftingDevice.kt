@@ -42,8 +42,10 @@ import kotlin.time.Duration.Companion.milliseconds
  * Besides the standard Karoo shifting data types, the device exposes Ki2 data to other extensions
  * through the extension data types in [Ki2DataType.Type] (full data type id
  * `TYPE_EXT::ki2::<type id>`). Karoo only accepts a single value per extension data type, sent in
- * [DataType.Field.SINGLE]. Values are emitted once the device is connected, on every update, and
- * periodically; Karoo keeps the latest value and delivers it to new listeners.
+ * [DataType.Field.SINGLE]. The data types are always registered, but values are only emitted when
+ * `Provide data to other extensions` is enabled in Ki2 settings (disabled by default). Values are
+ * emitted once the device is connected, on every update, and periodically; Karoo keeps the latest
+ * value and delivers it to new listeners.
  *
  * D-Fly channels ([Ki2DataType.Type.dFlyChannel]) are events, encoded as
  * `value = eventCounter * 256 + switchCommand`:
@@ -91,11 +93,18 @@ class ShiftingDevice(
     private val lock: ReentrantLock = ReentrantLock()
     private var timestampLastEmittedDataPoints: Instant? = null
 
-    private val preferencesListener = Consumer<PreferencesView> { preferences: PreferencesView ->
-        preferencesView = preferences
-    }
-
     fun connect(emitter: Emitter<DeviceEvent>) {
+        val preferencesListener = Consumer<PreferencesView> { preferences: PreferencesView ->
+            lock.withLock {
+                val extensionDataEnabled = isExtensionDataEnabled()
+                preferencesView = preferences
+
+                if (!extensionDataEnabled && isExtensionDataEnabled()) {
+                    emitDataPoints(emitter)
+                }
+            }
+        }
+
         val devicePreferencesListener =
             BiConsumer<DeviceId, DevicePreferencesView> { deviceId: DeviceId, preferences: DevicePreferencesView ->
                 if (this@ShiftingDevice.deviceId != deviceId) {
@@ -289,6 +298,9 @@ class ShiftingDevice(
     private fun canEmitDataPoints(): Boolean =
         devicePreferencesView?.isEnabled(extensionContext.context) != false && connectionInfo?.isConnected != false
 
+    private fun isExtensionDataEnabled(): Boolean =
+        preferencesView?.isExtensionDataEnabled(extensionContext.context) == true
+
     private fun emitDataPoints(emitter: Emitter<DeviceEvent>) {
         if (!canEmitDataPoints()) {
             return
@@ -304,10 +316,11 @@ class ShiftingDevice(
 
     /**
      * Emit a Ki2 extension data type value. Karoo drops values received before the device is
-     * connected, so values are only emitted once the connection is established.
+     * connected, so values are only emitted once the connection is established. Values are only
+     * emitted when providing data to other extensions is enabled in Ki2 settings.
      */
     private fun emitExtensionValue(emitter: Emitter<DeviceEvent>, typeId: String, value: Double) {
-        if (connectionInfo?.isConnected != true) {
+        if (connectionInfo?.isConnected != true || !isExtensionDataEnabled()) {
             return
         }
 
