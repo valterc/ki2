@@ -140,6 +140,9 @@ Please diagnose/troubleshoot the problem from your end first. If you exhausted a
 
 ## Data for other Karoo extensions
 
+> [!NOTE]
+> The data types and values are provided as is, without any guarantees. This is not a main feature of Ki2, issues and requests related to it may be denied. The data is subject to change at any time without prior notice.
+
 Each shifting device connected through Ki2 can be added as a Karoo sensor that provides the standard Karoo shifting data (front gear, rear gear and shifting battery) and additional Ki2 data that other Karoo extensions can stream.
 
 The data can be streamed from other extensions with [karoo-ext](https://github.com/hammerheadnav/karoo-ext) using the full data type id `DataType.dataTypeId("ki2", "<type id>")`. Every Ki2 data type holds a single numeric value, available in `DataPoint.singleValue` (`DataPoint.values[DataType.Field.SINGLE]`). Values are emitted when the device connects, on every update and periodically. Karoo keeps the latest value and delivers it immediately to new listeners. `DataPoint.sourceId` identifies the shifting device.
@@ -186,8 +189,9 @@ D-Fly channel values are events encoded as `value = eventCounter * 256 + switchC
 - `floor(value / 256)` is a counter that increments on every event of that channel, so two identical consecutive presses produce different values.
 - React only when the value changes. An unchanged value (for example from the periodic update or when starting to listen) is not a new event.
 - When the device connects the value is reset to 240 (counter 0, no switch). The counter only increases while the device stays connected.
+- Ki2 still runs the action configured for the channel in `Ki2` > `Settings` > `Switches`. If your extension reacts to D-Fly events, ask users to set the `Single Press`, `Double Press` and `Hold` actions of that channel to `None`, otherwise both Ki2 and your extension will act on the same press.
 
-Ki2 data types are registered when the sensor is paired in Karoo. If a data type reports as not available, delete the shifting device in Karoo sensors and pair it again.
+Ki2 data types are registered in Karoo when the shifting device is paired as a sensor. New data types (for example after updating Ki2) are only available after pairing again: if a data type reports as not available, delete the shifting device in Karoo sensors and pair it again.
 
 ## License and notices
 
