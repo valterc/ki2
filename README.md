@@ -187,7 +187,7 @@ D-Fly channel values are events encoded as `value = eventCounter * 256 + switchC
 
 - `value % 256` is the switch command: 16 single press, 64 double press, 32 long press started, 48 long press continues, 0 long press released, 240 no switch.
 - `floor(value / 256)` is a counter that increments on every event of that channel, so two identical consecutive presses produce different values.
-- React only when the value changes. An unchanged value (for example from the periodic update or when starting to listen) is not a new event.
+- React only when the value changes. The first value received after starting to stream is not a new event; use it only as the baseline for comparison. Values equal to the previous one (for example from the periodic update) are not new events and should be ignored.
 - When the device connects the value is reset to 240 (counter 0, no switch). The counter only increases while the device stays connected.
 - Ki2 still runs the action configured for the channel in `Ki2` > `Settings` > `Switches`. If your extension reacts to D-Fly events, ask users to set the `Single Press`, `Double Press` and `Hold` actions of that channel to `None`, otherwise both Ki2 and your extension will act on the same press.
 
