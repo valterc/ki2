@@ -9,6 +9,7 @@ import com.valterc.ki2.data.device.BatteryInfo;
 import com.valterc.ki2.data.device.DeviceId;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
+import com.valterc.ki2.data.switches.SwitchEvent;
 import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 import com.valterc.ki2.karoo.service.listeners.KeyedDataStreamWeakListenerList;
 import com.valterc.ki2.karoo.service.listeners.BiDataStreamWeakListenerList;
@@ -34,6 +35,7 @@ public class DeviceDataRouter {
     private final KeyedDataStreamWeakListenerList<DeviceId, ShiftingInfo> shiftingInfoUnfilteredListeners;
     private final KeyedDataStreamWeakListenerList<DeviceId, DevicePreferencesView> devicePreferencesUnfilteredListener;
     private final KeyedDataStreamWeakListenerList<DeviceId, WirelessSwitchesInfo> wirelessSwitchesUnfilteredListeners;
+    private final KeyedDataStreamWeakListenerList<DeviceId, SwitchEvent> switchEventUnfilteredListeners;
 
     private final BiDataStreamWeakListenerList<DeviceId, KarooActionEvent> actionEventListeners;
 
@@ -55,6 +57,7 @@ public class DeviceDataRouter {
         shiftingInfoUnfilteredListeners = new KeyedDataStreamWeakListenerList<>();
         devicePreferencesUnfilteredListener = new KeyedDataStreamWeakListenerList<>();
         wirelessSwitchesUnfilteredListeners = new KeyedDataStreamWeakListenerList<>();
+        switchEventUnfilteredListeners = new KeyedDataStreamWeakListenerList<>();
 
         actionEventListeners = new BiDataStreamWeakListenerList<>();
 
@@ -119,6 +122,18 @@ public class DeviceDataRouter {
 
     public boolean hasWirelessSwitchesListeners() {
         return wirelessSwitchesListeners.hasListeners() || wirelessSwitchesUnfilteredListeners.hasListeners();
+    }
+
+    public void registerUnfilteredSwitchEventWeakListener(BiConsumer<DeviceId, SwitchEvent> switchEventConsumer) {
+        switchEventUnfilteredListeners.addListener(switchEventConsumer);
+    }
+
+    public void unregisterUnfilteredSwitchEventWeakListener(BiConsumer<DeviceId, SwitchEvent> switchEventConsumer) {
+        switchEventUnfilteredListeners.removeListener(switchEventConsumer);
+    }
+
+    public boolean hasSwitchEventListeners() {
+        return switchEventUnfilteredListeners.hasListeners();
     }
 
     public void registerShiftingInfoWeakListener(BiConsumer<DeviceId, ShiftingInfo> shiftingInfoConsumer) {
@@ -285,6 +300,10 @@ public class DeviceDataRouter {
         }
 
         wirelessSwitchesUnfilteredListeners.pushData(deviceId, wirelessSwitchesInfo);
+    }
+
+    public void onSwitchEvent(DeviceId deviceId, SwitchEvent switchEvent) {
+        switchEventUnfilteredListeners.pushData(deviceId, switchEvent, false);
     }
 
     public void onShifting(DeviceId deviceId, ShiftingInfo shiftingInfo) {

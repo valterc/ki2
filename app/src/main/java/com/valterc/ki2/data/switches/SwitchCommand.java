@@ -32,45 +32,24 @@ public enum SwitchCommand {
     }
 
     public final KeyAction getKeyAction() {
-        switch (this) {
+        return switch (this) {
+            case SINGLE_CLICK -> KeyAction.SINGLE_PRESS;
+            case DOUBLE_CLICK -> KeyAction.DOUBLE_PRESS;
+            case LONG_PRESS_DOWN -> KeyAction.LONG_PRESS_DOWN;
+            case LONG_PRESS_CONTINUE -> KeyAction.LONG_PRESS_CONTINUE;
+            case LONG_PRESS_UP -> KeyAction.LONG_PRESS_UP;
+            default -> KeyAction.NO_ACTION;
+        };
 
-            case SINGLE_CLICK:
-                return KeyAction.SINGLE_PRESS;
-
-            case DOUBLE_CLICK:
-                return KeyAction.DOUBLE_PRESS;
-
-            case LONG_PRESS_DOWN:
-                return KeyAction.LONG_PRESS_DOWN;
-
-            case LONG_PRESS_CONTINUE:
-                return KeyAction.LONG_PRESS_CONTINUE;
-
-            case LONG_PRESS_UP:
-                return KeyAction.LONG_PRESS_UP;
-
-        }
-
-        return KeyAction.NO_ACTION;
     }
 
     public final SwitchCommandType getCommandType() {
-        switch (this) {
-
-            case SINGLE_CLICK:
-                return SwitchCommandType.SINGLE_PRESS;
-
-            case DOUBLE_CLICK:
-                return SwitchCommandType.DOUBLE_PRESS;
-
-            case LONG_PRESS_DOWN:
-            case LONG_PRESS_CONTINUE:
-            case LONG_PRESS_UP:
-                return SwitchCommandType.HOLD;
-
-        }
-
-        return SwitchCommandType.NONE;
+        return switch (this) {
+            case SINGLE_CLICK -> SwitchCommandType.SINGLE_PRESS;
+            case DOUBLE_CLICK -> SwitchCommandType.DOUBLE_PRESS;
+            case LONG_PRESS_DOWN, LONG_PRESS_CONTINUE, LONG_PRESS_UP -> SwitchCommandType.HOLD;
+            default -> SwitchCommandType.NONE;
+        };
     }
 
 }

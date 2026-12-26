@@ -7,6 +7,8 @@ import com.valterc.ki2.data.device.DeviceId
 import com.valterc.ki2.data.preferences.PreferencesView
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView
 import com.valterc.ki2.data.shifting.ShiftingInfo
+import com.valterc.ki2.data.switches.SwitchCommand
+import com.valterc.ki2.data.switches.SwitchEvent
 import com.valterc.ki2.data.switches.WirelessSwitchesInfo
 import com.valterc.ki2.karoo.Ki2ExtensionContext
 import com.valterc.ki2.karoo.datatypes.Ki2DataType
@@ -34,10 +36,34 @@ import java.util.function.Consumer
 import kotlin.concurrent.withLock
 import kotlin.time.Duration.Companion.milliseconds
 
+/**
+ * Karoo device for a Ki2 shifting device.
+ *
+ * Besides the standard Karoo shifting data types, the device exposes Ki2 data to other extensions
+ * through the extension data types in [Ki2DataType.Type] (full data type id
+ * `TYPE_EXT::ki2::<type id>`). Karoo only accepts a single value per extension data type, sent in
+ * [DataType.Field.SINGLE]. Values are emitted once the device is connected, on every update, and
+ * periodically; Karoo keeps the latest value and delivers it to new listeners.
+ *
+ * D-Fly channels ([Ki2DataType.Type.dFlyChannel]) are events, encoded as
+ * `value = eventCounter * 256 + switchCommand`:
+ * - `value % 256` is the switch command number (see [SwitchCommand]): 16 single press,
+ *   32 long press down, 48 long press continue, 0 long press up, 64 double press,
+ *   240 no switch.
+ * - `floor(value / 256)` is a per channel counter that increments on every switch event, so two
+ *   identical consecutive presses produce different values. A listener should treat any change of
+ *   value as a new event and must not react to an unchanged value. The counter starts at 0 with
+ *   command 240 (no switch) when the device connects, which also replaces any stale value kept by
+ *   Karoo from a previous connection.
+ */
 class ShiftingDevice(
     private val extensionContext: Ki2ExtensionContext,
     val deviceId: DeviceId
 ) {
+    private companion object {
+        const val DFLY_EVENT_COUNTER_MULTIPLIER = 256
+    }
+
     val source by lazy {
         Device(
             extensionContext.extension,
@@ -46,10 +72,7 @@ class ShiftingDevice(
                 DataType.Source.SHIFTING_FRONT_GEAR,
                 DataType.Source.SHIFTING_REAR_GEAR,
                 DataType.Source.SHIFTING_BATTERY,
-                DataType.dataTypeId(extensionContext.extension, Ki2DataType.Type.DFLY),
-                DataType.dataTypeId(extensionContext.extension, Ki2DataType.Type.DI2),
-                DataType.dataTypeId(extensionContext.extension, Ki2DataType.Type.STEPS)
-            ),
+            ) + Ki2DataType.Type.all.map { DataType.dataTypeId(extensionContext.extension, it) },
             extensionContext.getDeviceName(deviceId)
         )
     }
@@ -62,6 +85,8 @@ class ShiftingDevice(
     private var batteryStatus: BatteryStatus? = null
     private var batteryInfo: BatteryInfo? = null
     private var wirelessSwitchesInfo: WirelessSwitchesInfo? = null
+    private val dFlyChannelCommands = Array(Ki2DataType.Type.DFLY_CHANNELS) { SwitchCommand.NO_SWITCH }
+    private val dFlyChannelEventCounters = LongArray(Ki2DataType.Type.DFLY_CHANNELS)
 
     private val lock: ReentrantLock = ReentrantLock()
     private var timestampLastEmittedDataPoints: Instant? = null
@@ -129,7 +154,9 @@ class ShiftingDevice(
                 }
 
                 if (connectionInfo.connectionStatus == ConnectionStatus.ESTABLISHED) {
-                    emitDataPoints(emitter)
+                    lock.withLock {
+                        emitDataPoints(emitter)
+                    }
                 }
             }
 
@@ -180,6 +207,22 @@ class ShiftingDevice(
                 }
             }
 
+        val switchEventListener =
+            BiConsumer<DeviceId, SwitchEvent> { deviceId: DeviceId, switchEvent: SwitchEvent ->
+                val channelIndex = switchEvent.channel.value - 1
+                if (this@ShiftingDevice.deviceId != deviceId || channelIndex !in dFlyChannelCommands.indices) {
+                    return@BiConsumer
+                }
+
+                lock.withLock {
+                    dFlyChannelCommands[channelIndex] = switchEvent.command
+                    dFlyChannelEventCounters[channelIndex]++
+                    if (canEmitDataPoints()) {
+                        emitDFlyChannel(emitter, channelIndex)
+                    }
+                }
+            }
+
         Timber.i("[%s] Device connect", deviceId.uid)
 
         val job = CoroutineScope(Dispatchers.IO).launch {
@@ -200,6 +243,9 @@ class ShiftingDevice(
             )
             extensionContext.serviceClient.registerUnfilteredWirelessSwitchesWeakListener(
                 wirelessSwitchesListener
+            )
+            extensionContext.serviceClient.registerUnfilteredSwitchEventWeakListener(
+                switchEventListener
             )
 
             while (true) {
@@ -234,11 +280,17 @@ class ShiftingDevice(
             extensionContext.serviceClient.unregisterUnfilteredWirelessSwitchesWeakListener(
                 wirelessSwitchesListener
             )
+            extensionContext.serviceClient.unregisterUnfilteredSwitchEventWeakListener(
+                switchEventListener
+            )
         }
     }
 
+    private fun canEmitDataPoints(): Boolean =
+        devicePreferencesView?.isEnabled(extensionContext.context) != false && connectionInfo?.isConnected != false
+
     private fun emitDataPoints(emitter: Emitter<DeviceEvent>) {
-        if (devicePreferencesView?.isEnabled(extensionContext.context) == false || connectionInfo?.isConnected == false) {
+        if (!canEmitDataPoints()) {
             return
         }
 
@@ -246,7 +298,28 @@ class ShiftingDevice(
 
         emitKarooDataPoints(emitter)
         emitDi2DataPoints(emitter)
+        emitDFlyDataPoints(emitter)
         emitSTEPSDataPoints(emitter)
+    }
+
+    /**
+     * Emit a Ki2 extension data type value. Karoo drops values received before the device is
+     * connected, so values are only emitted once the connection is established.
+     */
+    private fun emitExtensionValue(emitter: Emitter<DeviceEvent>, typeId: String, value: Double) {
+        if (connectionInfo?.isConnected != true) {
+            return
+        }
+
+        emitter.onNext(
+            OnDataPoint(
+                DataPoint(
+                    DataType.dataTypeId(extensionContext.extension, typeId),
+                    mapOf(DataType.Field.SINGLE to value),
+                    source.uid
+                )
+            )
+        )
     }
 
     private fun emitKarooDataPoints(emitter: Emitter<DeviceEvent>) {
@@ -311,70 +384,47 @@ class ShiftingDevice(
             return
         }
 
-        val fieldMap = mutableMapOf(
-            Ki2DataType.Field.DI2_FRONT_GEAR_INDEX to shiftingGearingHelper.frontGear.toDouble(),
-            Ki2DataType.Field.DI2_FRONT_GEAR_MAX to shiftingGearingHelper.frontGearMax.toDouble(),
-
-            Ki2DataType.Field.DI2_REAR_GEAR_INDEX to shiftingGearingHelper.rearGear.toDouble(),
-            Ki2DataType.Field.DI2_REAR_GEAR_MAX to shiftingGearingHelper.rearGearMax.toDouble(),
-        )
+        emitExtensionValue(emitter, Ki2DataType.Type.DI2_FRONT_GEAR_INDEX, shiftingGearingHelper.frontGear.toDouble())
+        emitExtensionValue(emitter, Ki2DataType.Type.DI2_FRONT_GEAR_MAX, shiftingGearingHelper.frontGearMax.toDouble())
+        emitExtensionValue(emitter, Ki2DataType.Type.DI2_REAR_GEAR_INDEX, shiftingGearingHelper.rearGear.toDouble())
+        emitExtensionValue(emitter, Ki2DataType.Type.DI2_REAR_GEAR_MAX, shiftingGearingHelper.rearGearMax.toDouble())
 
         if (shiftingGearingHelper.hasFrontGearSize()) {
-            fieldMap[Ki2DataType.Field.DI2_FRONT_GEAR_TEETH] =
-                shiftingGearingHelper.frontGearTeethCount.toDouble()
+            emitExtensionValue(emitter, Ki2DataType.Type.DI2_FRONT_GEAR_TEETH, shiftingGearingHelper.frontGearTeethCount.toDouble())
         }
 
         if (shiftingGearingHelper.hasRearGearSize()) {
-            fieldMap[Ki2DataType.Field.DI2_REAR_GEAR_TEETH] =
-                shiftingGearingHelper.rearGearTeethCount.toDouble()
+            emitExtensionValue(emitter, Ki2DataType.Type.DI2_REAR_GEAR_TEETH, shiftingGearingHelper.rearGearTeethCount.toDouble())
         }
 
         batteryInfo?.let { batteryInfo ->
-            fieldMap[Ki2DataType.Field.DI2_BATTERY] = batteryInfo.value.toDouble()
+            emitExtensionValue(emitter, Ki2DataType.Type.DI2_BATTERY, batteryInfo.value.toDouble())
         }
 
-        fieldMap[Ki2DataType.Field.DI2_SHIFTING_MODE] =
-            shiftingGearingHelper.shiftingMode.value.toDouble()
+        emitExtensionValue(emitter, Ki2DataType.Type.DI2_SHIFTING_MODE, shiftingGearingHelper.shiftingMode.value.toDouble())
 
-        wirelessSwitchesInfo?.switches?.forEach { switch ->
-            fieldMap[Ki2DataType.Field.di2WirelessSwitchBattery(switch.slot)] =
-                switch.batteryLevel.value.toDouble()
-            fieldMap[Ki2DataType.Field.di2WirelessSwitchType(switch.slot)] =
-                switch.type.value.toDouble()
-            fieldMap[Ki2DataType.Field.di2WirelessSwitchSide(switch.slot)] =
-                switch.side.value.toDouble()
-        }
+        wirelessSwitchesInfo?.switches
+            ?.filter { it.slot in 1..Ki2DataType.Type.WIRELESS_SWITCH_SLOTS }
+            ?.forEach { switch ->
+                emitExtensionValue(emitter, Ki2DataType.Type.di2WirelessSwitchBattery(switch.slot), switch.batteryLevel.value.toDouble())
+                emitExtensionValue(emitter, Ki2DataType.Type.di2WirelessSwitchType(switch.slot), switch.type.value.toDouble())
+                emitExtensionValue(emitter, Ki2DataType.Type.di2WirelessSwitchSide(switch.slot), switch.side.value.toDouble())
+            }
+    }
 
-        emitter.onNext(
-            OnDataPoint(
-                DataPoint(
-                    DataType.dataTypeId(extensionContext.extension, Ki2DataType.Type.DI2),
-                    fieldMap,
-                    source.uid
-                )
-            )
-        )
+    private fun emitDFlyDataPoints(emitter: Emitter<DeviceEvent>) {
+        dFlyChannelCommands.indices.forEach { emitDFlyChannel(emitter, it) }
+    }
+
+    private fun emitDFlyChannel(emitter: Emitter<DeviceEvent>, channelIndex: Int) {
+        val value = dFlyChannelEventCounters[channelIndex].toDouble() * DFLY_EVENT_COUNTER_MULTIPLIER +
+                dFlyChannelCommands[channelIndex].commandNumber
+        emitExtensionValue(emitter, Ki2DataType.Type.dFlyChannel(channelIndex + 1), value)
     }
 
     private fun emitSTEPSDataPoints(emitter: Emitter<DeviceEvent>) {
-        if (batteryInfo == null) {
-            return
-        }
-
-        val fieldMap = mutableMapOf<String, Double>()
-
         batteryInfo?.let { batteryInfo ->
-            fieldMap[Ki2DataType.Field.STEPS_BATTERY] = batteryInfo.value.toDouble()
+            emitExtensionValue(emitter, Ki2DataType.Type.STEPS_BATTERY, batteryInfo.value.toDouble())
         }
-
-        emitter.onNext(
-            OnDataPoint(
-                DataPoint(
-                    DataType.dataTypeId(extensionContext.extension, Ki2DataType.Type.STEPS),
-                    fieldMap,
-                    source.uid
-                )
-            )
-        )
     }
 }

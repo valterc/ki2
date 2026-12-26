@@ -138,6 +138,57 @@ Preview versions contain the newest features but may be unstable. By default Ki2
 
 Please diagnose/troubleshoot the problem from your end first. If you exhausted all troubleshooting steps and still cannot find a solution, please open an issue in this github repository. Explain what you are trying to achieve, explain the problem in detail and explain what you've tried so far. Keep in mind that there is no official support for this project.
 
+## Data for other Karoo extensions
+
+Each shifting device connected through Ki2 can be added as a Karoo sensor that provides the standard Karoo shifting data (front gear, rear gear and shifting battery) and additional Ki2 data that other Karoo extensions can stream.
+
+The data can be streamed from other extensions with [karoo-ext](https://github.com/hammerheadnav/karoo-ext) using the full data type id `DataType.dataTypeId("ki2", "<type id>")`. Every Ki2 data type holds a single numeric value, available in `DataPoint.singleValue` (`DataPoint.values[DataType.Field.SINGLE]`). Values are emitted when the device connects, on every update and periodically. Karoo keeps the latest value and delivers it immediately to new listeners. `DataPoint.sourceId` identifies the shifting device.
+
+Example that streams the Di2 battery percentage:
+
+```kotlin
+val karooSystem = KarooSystemService(context)
+
+karooSystem.connect { connected ->
+    if (connected) {
+        val dataTypeId = DataType.dataTypeId("ki2", "TYPE_DI2_BATTERY")
+        karooSystem.addConsumer(OnStreamState.StartStreaming(dataTypeId)) { event: OnStreamState ->
+            val state = event.state
+            if (state is StreamState.Streaming) {
+                val battery = state.dataPoint.singleValue
+            }
+        }
+    }
+}
+```
+
+Available data types:
+
+| Type id | Value |
+| --- | --- |
+| `TYPE_DI2_FRONT_GEAR_INDEX` | Current front gear, starting at 1 |
+| `TYPE_DI2_FRONT_GEAR_MAX` | Number of front gears |
+| `TYPE_DI2_FRONT_GEAR_TEETH` | Teeth count of the current front gear, only when the gearing is known |
+| `TYPE_DI2_REAR_GEAR_INDEX` | Current rear gear, starting at 1 |
+| `TYPE_DI2_REAR_GEAR_MAX` | Number of rear gears |
+| `TYPE_DI2_REAR_GEAR_TEETH` | Teeth count of the current rear gear, only when the gearing is known |
+| `TYPE_DI2_BATTERY` | Shifting battery percentage (0-100) |
+| `TYPE_DI2_SHIFTING_MODE` | 0 Normal (M), 1 Adjustment, 2 Resetting, 3 Synchronized S1, 4 Synchronized S2, 255 Invalid |
+| `TYPE_DI2_WIRELESS_SWITCH_<slot>_BATTERY` | Wireless switch battery level, slot 1 to 4: 0 Unknown, 1 Low, 2 Mid, 3 High |
+| `TYPE_DI2_WIRELESS_SWITCH_<slot>_TYPE` | Wireless switch type, slot 1 to 4: 0 None, 1 Road shifter, 2 TT shifter, 3 TT switch, 4 MTB switch, 5 Switch, 255 Unknown |
+| `TYPE_DI2_WIRELESS_SWITCH_<slot>_SIDE` | Wireless switch side, slot 1 to 4: 0 None, 1 Left, 2 Right, 3 Left or right |
+| `TYPE_DFLY_CHANNEL_<channel>` | D-Fly channel event, channel 1 to 4, see below |
+| `TYPE_STEPS_BATTERY` | STEPS battery percentage (0-100) |
+
+D-Fly channel values are events encoded as `value = eventCounter * 256 + switchCommand`:
+
+- `value % 256` is the switch command: 16 single press, 64 double press, 32 long press started, 48 long press continues, 0 long press released, 240 no switch.
+- `floor(value / 256)` is a counter that increments on every event of that channel, so two identical consecutive presses produce different values.
+- React only when the value changes. An unchanged value (for example from the periodic update or when starting to listen) is not a new event.
+- When the device connects the value is reset to 240 (counter 0, no switch). The counter only increases while the device stays connected.
+
+Ki2 data types are registered when the sensor is paired in Karoo. If a data type reports as not available, delete the shifting device in Karoo sensors and pair it again.
+
 ## License and notices
 
 Please review the LICENSE.txt and NOTICES.txt files.
