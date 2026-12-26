@@ -57,10 +57,11 @@ From that list:
 - `<previous>`: the newest published release of either kind: the latest `<previews>` tag, or `<stable>` if there are none.
 
 Also check for an existing draft. If a draft for the next preview already exists, ask the human whether to reuse it or replace it.
+If previews already exist for `<base>`, read the latest preview's release notes; later previews must carry forward all notes from earlier previews of the same base version.
 
 ### 3. Collect the changes
 
-The notes describe what is new **since the previous release** (`<previous>`), so preview users see what changed since their last update:
+The new changes to describe are those since the previous release (`<previous>`), so preview users see what changed since their last update. Preview notes are cumulative for the same base version: start with every note from the latest published preview, then add notes for new user-visible changes since that preview. For the first preview, start with the user-visible changes since the last stable release.
 
 ```powershell
 git --no-pager log <previous>..origin/main --first-parent --format='%h %s'
@@ -106,7 +107,7 @@ Several PRs often belong to the same feature. Group them before writing any note
    - **Fix for an existing feature**: write a `Fix` note. Several fixes for the same feature can share one note, for example `* Fix overlay position and size after screen off`.
 4. Never write a `Fix` note for a bug in a feature that is new in this release.
 
-A feature that appeared in an earlier preview of the same version already exists for preview users. Changes to it count as improvements or fixes in the next preview.
+A feature that appeared in an earlier preview of the same version already exists for preview users. Keep its original note in every later preview; describe any subsequent change to it with an additional improvement or fix note as appropriate. Do not drop earlier notes just because their changes are not in the latest commit range.
 
 Example:
 
