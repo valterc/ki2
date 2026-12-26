@@ -99,6 +99,8 @@ Several PRs often belong to the same feature. Group them before writing any note
 
 Compare against the last **stable** release, not against previews. A feature that first shipped in a preview such as `17.0-preview.1` is still new for stable users, so it gets a single `Add` note in `17.0`.
 
+If previews exist for the stable version being prepared, carry forward all notes from those previews into the stable release notes. Use the latest preview's cumulative notes as the starting point, then add any user-visible changes since that preview that are not already covered. Check the full changes since the last stable release to ensure nothing is missed or duplicated. Do not omit preview notes simply because their changes are no longer in the latest commit range.
+
 Example (16.0):
 
 ```markdown
