@@ -4,6 +4,7 @@ import com.valterc.ki2.data.connection.ConnectionInfo
 import com.valterc.ki2.data.connection.ConnectionStatus
 import com.valterc.ki2.data.device.BatteryInfo
 import com.valterc.ki2.data.device.DeviceId
+import com.valterc.ki2.data.device.DeviceType
 import com.valterc.ki2.data.preferences.PreferencesView
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView
 import com.valterc.ki2.data.shifting.ShiftingInfo
@@ -66,7 +67,10 @@ class ShiftingDevice(
         const val DFLY_EVENT_COUNTER_MULTIPLIER = 256
     }
 
+    private val isEBike = deviceId.deviceType == DeviceType.SHIMANO_EBIKE
+
     val source by lazy {
+        val ki2DataTypes = Ki2DataType.Type.shifting + if (isEBike) Ki2DataType.Type.eBike else emptyList()
         Device(
             extensionContext.extension,
             deviceId.uid,
@@ -74,7 +78,7 @@ class ShiftingDevice(
                 DataType.Source.SHIFTING_FRONT_GEAR,
                 DataType.Source.SHIFTING_REAR_GEAR,
                 DataType.Source.SHIFTING_BATTERY,
-            ) + Ki2DataType.Type.all.map { DataType.dataTypeId(extensionContext.extension, it) },
+            ) + ki2DataTypes.map { DataType.dataTypeId(extensionContext.extension, it) },
             extensionContext.getDeviceName(deviceId)
         )
     }
@@ -436,6 +440,10 @@ class ShiftingDevice(
     }
 
     private fun emitSTEPSDataPoints(emitter: Emitter<DeviceEvent>) {
+        if (!isEBike) {
+            return
+        }
+
         batteryInfo?.let { batteryInfo ->
             emitExtensionValue(emitter, Ki2DataType.Type.STEPS_BATTERY, batteryInfo.value.toDouble())
         }

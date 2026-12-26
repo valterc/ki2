@@ -183,7 +183,7 @@ Available data types:
 | `TYPE_DI2_WIRELESS_SWITCH_<slot>_TYPE` | Wireless switch type, slot 1 to 4: 0 None, 1 Road shifter, 2 TT shifter, 3 TT switch, 4 MTB switch, 5 Switch, 255 Unknown |
 | `TYPE_DI2_WIRELESS_SWITCH_<slot>_SIDE` | Wireless switch side, slot 1 to 4: 0 None, 1 Left, 2 Right, 3 Left or right |
 | `TYPE_DFLY_CHANNEL_<channel>` | D-Fly channel event, channel 1 to 4, see below |
-| `TYPE_STEPS_BATTERY` | STEPS battery percentage (0-100) |
+| `TYPE_STEPS_BATTERY` | STEPS battery percentage (0-100), only for STEPS (e-bike) devices |
 
 D-Fly channel values are events encoded as `value = eventCounter * 256 + switchCommand`:
 

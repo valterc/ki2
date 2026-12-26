@@ -29,7 +29,10 @@ class Ki2DataType {
 
         const val STEPS_BATTERY = "TYPE_STEPS_BATTERY"
 
-        val all: List<String> = listOf(
+        /**
+         * Data types provided by all shifting devices.
+         */
+        val shifting: List<String> = listOf(
             DI2_FRONT_GEAR_INDEX,
             DI2_FRONT_GEAR_TEETH,
             DI2_FRONT_GEAR_MAX,
@@ -40,7 +43,12 @@ class Ki2DataType {
             DI2_SHIFTING_MODE,
         ) + (1..WIRELESS_SWITCH_SLOTS).flatMap {
             listOf(di2WirelessSwitchBattery(it), di2WirelessSwitchType(it), di2WirelessSwitchSide(it))
-        } + (1..DFLY_CHANNELS).map { dFlyChannel(it) } + STEPS_BATTERY
+        } + (1..DFLY_CHANNELS).map { dFlyChannel(it) }
+
+        /**
+         * Data types only provided by STEPS (e-bike) devices.
+         */
+        val eBike: List<String> = listOf(STEPS_BATTERY)
     }
 
 }
