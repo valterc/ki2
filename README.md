@@ -141,7 +141,7 @@ Please diagnose/troubleshoot the problem from your end first. If you exhausted a
 ## Data for other Karoo extensions
 
 > [!NOTE]
-> The data types and values are provided as is, without any guarantees. This is not a main feature of Ki2, issues and requests related to it may be denied. The data is subject to change at any time without prior notice.
+> The data types and values are provided as is, without any guarantees. This is a secondary feature of Ki2, so issues and requests related to it may not always be addressed. The data is subject to change at any time without prior notice.
 
 Each shifting device connected through Ki2 can be added as a Karoo sensor that provides the standard Karoo shifting data (front gear, rear gear and shifting battery) and additional Ki2 data that other Karoo extensions can stream.
 
@@ -171,10 +171,10 @@ Available data types:
 
 | Type id | Value |
 | --- | --- |
-| `TYPE_DI2_FRONT_GEAR_INDEX` | Current front gear, starting at 1 |
+| `TYPE_DI2_FRONT_GEAR_INDEX` | Current front gear, starting at 1 (smallest chainring) |
 | `TYPE_DI2_FRONT_GEAR_MAX` | Number of front gears |
 | `TYPE_DI2_FRONT_GEAR_TEETH` | Teeth count of the current front gear, only when the gearing is known |
-| `TYPE_DI2_REAR_GEAR_INDEX` | Current rear gear, starting at 1 |
+| `TYPE_DI2_REAR_GEAR_INDEX` | Current rear gear, starting at 1 (largest cog) |
 | `TYPE_DI2_REAR_GEAR_MAX` | Number of rear gears |
 | `TYPE_DI2_REAR_GEAR_TEETH` | Teeth count of the current rear gear, only when the gearing is known |
 | `TYPE_DI2_BATTERY` | Shifting battery percentage (0-100) |
