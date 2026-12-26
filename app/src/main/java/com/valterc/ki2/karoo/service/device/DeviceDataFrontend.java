@@ -13,6 +13,7 @@ import com.valterc.ki2.data.device.BatteryInfo;
 import com.valterc.ki2.data.device.DeviceId;
 import com.valterc.ki2.data.preferences.device.DevicePreferencesView;
 import com.valterc.ki2.data.shifting.ShiftingInfo;
+import com.valterc.ki2.data.switches.SwitchEvent;
 import com.valterc.ki2.data.switches.WirelessSwitchesInfo;
 import com.valterc.ki2.karoo.service.listeners.ServiceCallbackRegistration;
 import com.valterc.ki2.services.IKi2Service;
@@ -21,6 +22,7 @@ import com.valterc.ki2.services.callbacks.IBatteryCallback;
 import com.valterc.ki2.services.callbacks.IConnectionInfoCallback;
 import com.valterc.ki2.services.callbacks.IDevicePreferencesCallback;
 import com.valterc.ki2.services.callbacks.IShiftingCallback;
+import com.valterc.ki2.services.callbacks.ISwitchCallback;
 import com.valterc.ki2.services.callbacks.IWirelessSwitchesCallback;
 
 import java.util.function.BiConsumer;
@@ -62,6 +64,16 @@ public class DeviceDataFrontend {
             });
         }
     }, callback -> service.registerWirelessSwitchesListener(callback), callback -> service.unregisterWirelessSwitchesListener(callback));
+
+    private final ServiceCallbackRegistration<ISwitchCallback> registrationSwitchEvent = new ServiceCallbackRegistration<>(new ISwitchCallback.Stub() {
+        @Override
+        public void onSwitchEvent(DeviceId deviceId, SwitchEvent switchEvent) {
+            handler.post(() -> {
+                dataRouter.onSwitchEvent(deviceId, switchEvent);
+                maybeStopSwitchEvents();
+            });
+        }
+    }, callback -> service.registerSwitchListener(callback), callback -> service.unregisterSwitchListener(callback));
 
     private final ServiceCallbackRegistration<IShiftingCallback> registrationShiftingInfo = new ServiceCallbackRegistration<>(new IShiftingCallback.Stub() {
         @Override
@@ -105,6 +117,7 @@ public class DeviceDataFrontend {
         registrationConnectionInfo.setUnregistered();
         registrationBatteryInfo.setUnregistered();
         registrationWirelessSwitches.setUnregistered();
+        registrationSwitchEvent.setUnregistered();
         registrationShiftingInfo.setUnregistered();
         registrationAction.setUnregistered();
         registrationDevicePreferences.setUnregistered();
@@ -118,6 +131,7 @@ public class DeviceDataFrontend {
         maybeStartConnectionEvents();
         maybeStartBatteryEvents();
         maybeStartWirelessSwitchesEvents();
+        maybeStartSwitchEvents();
         maybeStartActionEvents();
         maybeStartShiftingEvents();
         maybeStartDevicePreferencesEvents();
@@ -285,6 +299,44 @@ public class DeviceDataFrontend {
         }
 
         registrationWirelessSwitches.unregister();
+    }
+
+    public void registerUnfilteredSwitchEventWeakListener(BiConsumer<DeviceId, SwitchEvent> switchEventConsumer) {
+        handler.post(() -> {
+            dataRouter.registerUnfilteredSwitchEventWeakListener(switchEventConsumer);
+            maybeStartEvents();
+        });
+    }
+
+    public void unregisterUnfilteredSwitchEventWeakListener(BiConsumer<DeviceId, SwitchEvent> switchEventConsumer) {
+        handler.post(() -> {
+            dataRouter.unregisterUnfilteredSwitchEventWeakListener(switchEventConsumer);
+            maybeStopSwitchEvents();
+        });
+    }
+
+    private void maybeStartSwitchEvents() {
+        if (service == null) {
+            return;
+        }
+
+        if (!dataRouter.hasSwitchEventListeners()) {
+            return;
+        }
+
+        registrationSwitchEvent.register();
+    }
+
+    private void maybeStopSwitchEvents() {
+        if (service == null) {
+            return;
+        }
+
+        if (dataRouter.hasSwitchEventListeners()) {
+            return;
+        }
+
+        registrationSwitchEvent.unregister();
     }
 
     public void registerShiftingInfoWeakListener(BiConsumer<DeviceId, ShiftingInfo> shiftingInfoConsumer) {
